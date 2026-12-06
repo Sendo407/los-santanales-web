@@ -209,6 +209,14 @@ const current = Astro.url.pathname;
     transform: translateY(-8px);
     transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
   }
+  /* [hidden] debe ganar a display:flex: si no, el menú cerrado queda como una capa
+     invisible sobre la página y bloquea todos los toques en móvil. */
+  .menu[hidden] {
+    display: none;
+  }
+  .site-header:not(.menu-open) .menu {
+    pointer-events: none;
+  }
   .menu-open .menu {
     opacity: 1;
     transform: none;

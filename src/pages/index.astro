@@ -79,6 +79,11 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
         <p class="muted">Un patio tranquilo al fondo de la casa.</p>
       </a>
     </div>
+    <div class="spaces-nav" data-carousel-nav>
+      <div class="track" aria-hidden="true"><span class="thumb" data-thumb></span></div>
+      <button class="nav-btn" type="button" data-dir="-1" aria-label="Espacio anterior" disabled><Icon name="arrow" class="flip" /></button>
+      <button class="nav-btn" type="button" data-dir="1" aria-label="Espacio siguiente"><Icon name="arrow" /></button>
+    </div>
   </section>
 
   <section class="kitchen section" aria-labelledby="kitchen-title">
@@ -129,6 +134,35 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     </div>
   </section>
 </Base>
+
+<script>
+  // Carrusel de espacios en móvil: barra de progreso y flechas para que se vea que hay más fotos.
+  const grid = document.querySelector<HTMLElement>('.spaces-grid');
+  const nav = document.querySelector<HTMLElement>('[data-carousel-nav]');
+  if (grid && nav) {
+    const thumb = nav.querySelector<HTMLElement>('[data-thumb]')!;
+    const [prev, next] = nav.querySelectorAll<HTMLButtonElement>('.nav-btn');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const update = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = grid;
+      if (scrollWidth <= clientWidth + 1) return;
+      thumb.style.width = `${(clientWidth / scrollWidth) * 100}%`;
+      thumb.style.transform = `translateX(${(scrollLeft / clientWidth) * 100}%)`;
+      prev.disabled = scrollLeft < 8;
+      next.disabled = scrollLeft > scrollWidth - clientWidth - 8;
+    };
+    const step = () => {
+      const card = grid.querySelector<HTMLElement>('.space');
+      return card ? card.offsetWidth + parseFloat(getComputedStyle(grid).columnGap || '0') : grid.clientWidth;
+    };
+    [prev, next].forEach((btn) =>
+      btn.addEventListener('click', () => grid.scrollBy({ left: Number(btn.dataset.dir) * step(), behavior: reduce ? 'auto' : 'smooth' })),
+    );
+    grid.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
 
 <style>
   /* Hero */
@@ -281,6 +315,9 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(20px, 2.5vw, 36px);
     align-items: start;
+  }
+  .spaces-nav {
+    display: none;
   }
   .space {
     display: grid;
@@ -456,7 +493,7 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     .spaces-grid {
       grid-template-columns: none;
       grid-auto-flow: column;
-      grid-auto-columns: min(78%, 340px);
+      grid-auto-columns: min(80%, 340px);
       gap: 16px;
       margin-inline: calc(var(--gutter) * -1);
       padding-inline: var(--gutter);
@@ -471,6 +508,52 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     }
     .space {
       scroll-snap-align: start;
+    }
+    .spaces-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .track {
+      flex: 1;
+      height: 1px;
+      margin-right: 16px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .thumb {
+      display: block;
+      width: 33%;
+      height: 100%;
+      background: var(--gold);
+      transition: transform 120ms linear;
+    }
+    .nav-btn {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 160ms var(--ease-out), opacity 200ms ease;
+    }
+    .nav-btn:active {
+      transform: scale(0.97);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .nav-btn :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+    .nav-btn :global(.flip) {
+      transform: rotate(180deg);
     }
     .space :global(.photo) {
       max-height: 48svh;

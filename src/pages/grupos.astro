@@ -21,7 +21,7 @@ const ocasiones = [
   <PageIntro title="Grupos y celebraciones" text="Cuéntanos qué celebras, cuántos sois y qué día. Preparamos el salón y el menú contigo." />
 
   <div class="wrap">
-    <Photo src={salon} alt="Salón comedor de Los Santanales preparado para una celebración en Guadarrama" ratio="21 / 9" sizes="100vw" position="50% 55%" />
+    <Photo class="hero-photo" src={salon} alt="Salón comedor de Los Santanales preparado para una celebración en Guadarrama" ratio="21 / 9" sizes="100vw" position="50% 55%" />
   </div>
 
   <section class="section wrap occasions" aria-label="Ocasiones">
@@ -133,6 +133,9 @@ const ocasiones = [
     margin-top: 12px;
   }
   @media (max-width: 799px) {
+    .wrap :global(.hero-photo) {
+      aspect-ratio: 4 / 3 !important;
+    }
     .occasions ul {
       grid-template-columns: 1fr;
     }
