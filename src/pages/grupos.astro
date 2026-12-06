@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const ocasiones = [
+  { t: 'Comuniones y bautizos', d: 'Comidas familiares en el salón, con menú cerrado a vuestra medida.' },
+  { t: 'Comidas de empresa', d: 'Para equipos que suben a la sierra o cierran el año juntos.' },
+  { t: 'Navidad', d: 'Cenas y comidas de empresa y familia durante las fiestas.' },
+  { t: 'Cumpleaños y aniversarios', d: 'Una mesa larga, buen producto y sin prisas.' },
+];
+---
+<Base
+  title="Grupos, comuniones y comidas de empresa en Guadarrama · Los Santanales"
+  description="Celebraciones en Guadarrama: comuniones, bautizos, comidas de empresa y Navidad en el salón de Los Santanales. Llámanos al 918 54 28 15 y preparamos el menú contigo."
+>
+  <PageIntro title="Grupos y celebraciones" text="Cuéntanos qué celebras, cuántos sois y qué día. Preparamos el salón y el menú contigo." />
+
+  <div class="wrap">
+    <Photo alt="El salón preparado para una celebración" pending="Foto · Salón preparado para un evento" ratio="21 / 9" sizes="100vw" />
+  </div>
+
+  <section class="section wrap occasions" aria-label="Ocasiones">
+    <ul>
+      {ocasiones.map((o, i) => (
+        <li>
+          <h2>{o.t}</h2>
+          <p>{o.d}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-t">
+    <div class="wrap ask-inner">
+      <h2 id="ask-t">Pide tu menú por teléfono</h2>
+      <p class="muted">Te contamos opciones, precios y disponibilidad del salón en una llamada.</p>
+      <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .occasions ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(40px, 7vw, 120px);
+  }
+  .occasions li {
+    padding: 32px 0 36px;
+    border-top: 1px solid var(--line-gold);
+    display: grid;
+    gap: 12px;
+  }
+  .occasions h2 {
+    font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem);
+  }
+  .occasions p {
+    color: var(--muted);
+    max-width: 38ch;
+  }
+  .ask {
+    background: var(--ink-2);
+    border-top: 1px solid var(--line-soft);
+  }
+  .ask-inner {
+    padding-block: var(--section);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 22px;
+  }
+  .ask-inner p {
+    max-width: 40ch;
+  }
+  .ask-inner .btn {
+    margin-top: 12px;
+  }
+  @media (max-width: 799px) {
+    .occasions ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

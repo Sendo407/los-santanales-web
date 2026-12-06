@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T14:51:16+00:00",
+  "title": "Design System: Los Santanales de Casado",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(15.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Stone Shadow",
+        "canonical": "oklch(17.8% 0.003 68)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#252423",
+          "#413f3e",
+          "#5f5d5c",
+          "#7e7d7c",
+          "#9f9e9d",
+          "#c5c4c2",
+          "#f0eeed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Hearth Black",
+        "canonical": "oklch(20.6% 0.007 78)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#262420",
+          "#423f3c",
+          "#605d59",
+          "#7f7d79",
+          "#a19e9a",
+          "#c6c4bf",
+          "#f1eeea"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Mortar Line",
+        "canonical": "oklch(27.2% 0.009 67)",
+        "tonalRamp": [
+          "#0e0a07",
+          "#27231f",
+          "#433f3b",
+          "#615d58",
+          "#817c77",
+          "#a29d98",
+          "#c8c3be",
+          "#f3ede8"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Mortar",
+        "canonical": "oklch(23.2% 0.006 78)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#262421",
+          "#423f3c",
+          "#605d5a",
+          "#7f7d79",
+          "#a19e9a",
+          "#c6c4bf",
+          "#f1eeea"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "oklch(95.0% 0.011 85)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262420",
+          "#423f3b",
+          "#605d57",
+          "#807d76",
+          "#a19e97",
+          "#c7c4be",
+          "#f0eee9"
+        ]
+      },
+      "ivory-2": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "canonical": "oklch(86.6% 0.019 83)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27241e",
+          "#433f37",
+          "#625d53",
+          "#837c71",
+          "#a49e93",
+          "#c9c3ba",
+          "#f2eee6"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Field Stone",
+        "canonical": "oklch(71.2% 0.018 79)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27231e",
+          "#433f38",
+          "#625d54",
+          "#837c72",
+          "#a49d94",
+          "#c9c3bb",
+          "#f2eee7"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Antique Lamp Gold",
+        "canonical": "oklch(74.0% 0.086 82)",
+        "tonalRamp": [
+          "#130900",
+          "#302101",
+          "#503c14",
+          "#725929",
+          "#96783f",
+          "#b69a67",
+          "#d9c195",
+          "#ffecc9"
+        ]
+      },
+      "gold-hi": {
+        "role": "primary",
+        "displayName": "Candle Gold",
+        "canonical": "oklch(84.2% 0.077 85)",
+        "tonalRamp": [
+          "#120900",
+          "#2e2205",
+          "#4d3d19",
+          "#6f5b2f",
+          "#927a46",
+          "#b29c6d",
+          "#d5c29a",
+          "#fcedcc"
+        ]
+      },
+      "open-green": {
+        "role": "functional",
+        "displayName": "Open Green",
+        "canonical": "oklch(72.6% 0.100 144)",
+        "tonalRamp": [
+          "#001001",
+          "#0f2b10",
+          "#254a26",
+          "#3d6a3d",
+          "#578d57",
+          "#7cad7b",
+          "#a7d1a6",
+          "#d7fad6"
+        ]
+      },
+      "line-gold": {
+        "role": "primary",
+        "displayName": "Gold Hairline",
+        "canonical": "color-mix(in srgb, #c6a66b 28%, #0b0b0b)",
+        "tonalRamp": [
+          "#130900",
+          "#302101",
+          "#503c14",
+          "#725929",
+          "#96783f",
+          "#b69a67",
+          "#d9c195",
+          "#ffecc9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles, one H1 per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Space names and third-level headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The large serif paragraph that opens a section."
+      },
+      "list-item": {
+        "displayName": "List item",
+        "purpose": "Dish names in menu lists, on gold hairlines."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Fact labels and footer column heads, sentence case."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and arrow links only; tracked uppercase."
+      }
+    },
+    "shadows": [
+      {
+        "name": "open-halo",
+        "value": "0 0 0 4px color-mix(in srgb, #7fb77e 22%, transparent)",
+        "purpose": "Ring around the open-now dot; the only box-shadow in the system."
+      },
+      {
+        "name": "legibility-halo",
+        "value": "0 1px 18px rgba(11, 11, 11, 0.85)",
+        "purpose": "text-shadow on the hero tagline and locality line over the photograph, paired with a local radial darkening of the veil."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default for presses, hovers, arrivals and image settle."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "Clip-path image wipe."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) 160ms ease-out",
+        "purpose": "Every button and call bar action on :active."
+      },
+      {
+        "name": "image-reveal",
+        "value": "clip-path inset(0 0 100% 0) → inset(0) 1100ms ease-in-out; image scale 1.08 → 1 1600ms ease-out",
+        "purpose": "Photo frames entering the viewport."
+      },
+      {
+        "name": "title-rise",
+        "value": "opacity 0, translateY(12px), blur(6px) → none, 1000ms ease-out, 120ms stagger",
+        "purpose": "Page intro title and text, hero content."
+      },
+      {
+        "name": "page-crossfade",
+        "value": "Astro view transitions, fade on main",
+        "purpose": "Page-to-page navigation."
+      },
+      {
+        "name": "nav-underline",
+        "value": "scaleX 0 → 1 from left, 300ms ease-out",
+        "purpose": "Gold hairline under hovered or current nav link."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "899px"
+      },
+      {
+        "name": "desktop",
+        "value": "900px"
+      },
+      {
+        "name": "header-long-call",
+        "value": "1180px"
+      },
+      {
+        "name": "narrow",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Call Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold square button reserved for the phone call.",
+      "html": "<a class=\"ds-btn ds-btn-gold\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/></svg>Llamar · 918 54 28 15</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 30px; background: transparent; color: var(--ivory, #f2eee6); border: 1px solid color-mix(in srgb, #f2eee6 55%, transparent); border-radius: 0; font: 500 0.8125rem/1 'Jost', 'Avenir Next', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 200ms ease, border-color 200ms ease, color 200ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 1px solid #c6a66b; outline-offset: 4px; } .ds-btn-gold { background: #c6a66b; color: #0b0b0b; border-color: #c6a66b; } .ds-btn-gold:hover { background: #e2c891; border-color: #e2c891; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ivory outline button for secondary destinations such as the carta.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Ver la carta</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 0 30px; background: transparent; color: var(--ivory, #f2eee6); border: 1px solid color-mix(in srgb, #f2eee6 55%, transparent); border-radius: 0; font: 500 0.8125rem/1 'Jost', 'Avenir Next', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.23,1,0.32,1), background-color 200ms ease, border-color 200ms ease, color 200ms ease; } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 1px solid #c6a66b; outline-offset: 4px; } .ds-btn:hover { border-color: #f2eee6; background: color-mix(in srgb, #f2eee6 8%, transparent); }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "refersTo": "link-arrow",
+      "description": "Gold tracked link with a sliding arrow; moves from a section to its page.",
+      "html": "<a class=\"ds-link\" href=\"#\">Ver los espacios<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 12px; padding-block: 10px; color: #c6a66b; font: 500 0.8125rem/1 'Jost', 'Avenir Next', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; } .ds-link svg { transition: transform 240ms cubic-bezier(0.23,1,0.32,1); } .ds-link:hover { color: #e2c891; } .ds-link:hover svg { transform: translateX(4px); } .ds-link:focus-visible { outline: 1px solid #c6a66b; outline-offset: 4px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Tracked Linen links with a gold hairline that grows under the hovered or current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Carta</a><a href=\"#\">Espacios</a><a href=\"#\">Grupos</a><a href=\"#\">Cómo llegar</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 36px; background: #0b0b0b; padding: 24px; } .ds-nav a { position: relative; padding-block: 8px; font: 400 0.8125rem/1 'Jost', system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: #d9d2c5; transition: color 200ms ease; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #c6a66b; transform: scaleX(0); transform-origin: left; transition: transform 300ms cubic-bezier(0.23,1,0.32,1); } .ds-nav a:hover, .ds-nav a[aria-current='page'] { color: #f2eee6; } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 1px solid #c6a66b; outline-offset: 4px; }"
+    },
+    {
+      "name": "Menu List",
+      "kind": "custom",
+      "description": "Serif dish names on gold hairlines with optional small italic notes.",
+      "html": "<ul class=\"ds-menu\"><li><span>Jamón ibérico de bellota</span><em>Cortado a cuchillo</em></li><li><span>Quesos de la casa</span></li><li><span>Croquetas caseras</span></li></ul>",
+      "css": ".ds-menu { list-style: none; margin: 0; padding: 0; background: #0b0b0b; color: #f2eee6; } .ds-menu li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, #c6a66b 28%, #0b0b0b); } .ds-menu li:first-child { border-top: 1px solid color-mix(in srgb, #c6a66b 28%, #0b0b0b); } .ds-menu span { font: 400 clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem)/1.2 'Cormorant Garamond', Georgia, serif; } .ds-menu em { font: italic 400 0.875rem/1.7 'Jost', system-ui, sans-serif; color: #a8a196; }"
+    },
+    {
+      "name": "Mobile Call Bar",
+      "kind": "custom",
+      "refersTo": "callbar-call",
+      "description": "Fixed bottom bar on mobile: full-width gold call plus a square map button.",
+      "html": "<div class=\"ds-callbar\"><a class=\"ds-cb-call\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/></svg>Llamar</a><a class=\"ds-cb-map\" href=\"#\" aria-label=\"Cómo llegar\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/></svg></a></div>",
+      "css": ".ds-callbar { display: flex; padding: 10px 20px; background: rgba(11,11,11,0.9); backdrop-filter: blur(14px); border-top: 1px solid #1f1d1a; } .ds-callbar a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; text-decoration: none; font: 500 0.8125rem/1 'Jost', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); } .ds-callbar a:active { transform: scale(0.97); } .ds-callbar a:focus-visible { outline: 1px solid #c6a66b; outline-offset: 4px; } .ds-cb-call { flex: 1; background: #c6a66b; color: #0b0b0b; } .ds-cb-map { width: 56px; margin-left: 8px; border: 1px solid #2a2622; color: #f2eee6; }"
+    },
+    {
+      "name": "Open Status",
+      "kind": "chip",
+      "description": "Dot plus text: green with halo when open, gold when opening later, muted when closed.",
+      "html": "<p class=\"ds-status\" data-state=\"open\"><span class=\"ds-dot\"></span>Abierto ahora · hasta las 24:00</p>",
+      "css": ".ds-status { display: inline-flex; align-items: center; gap: 10px; margin: 0; font: 400 0.875rem/1.7 'Jost', system-ui, sans-serif; letter-spacing: 0.04em; color: #d9d2c5; } .ds-dot { width: 7px; height: 7px; border-radius: 50%; background: #a8a196; } [data-state='open'] .ds-dot { background: #7fb77e; box-shadow: 0 0 0 4px color-mix(in srgb, #7fb77e 22%, transparent); } [data-state='later'] .ds-dot { background: #c6a66b; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lamplit Mesón",
+    "overview": "**Creative North Star: \"The Lamplit Mesón\"**\n\nA stone house after dark: near-black ground, warm ivory type, and gold used the way a single lamp is used, sparingly, on the things you reach for. The photograph and the white script logo carry the welcome; the type is large, light Cormorant set with generous air, and everything else steps back. Density is low on purpose: few words per screen, long vertical breathing room between sections, one idea per band.\n\nStructure comes from hairlines rather than boxes. Lists are separated by faint gold rules, bands are separated by a one-tone shift of the ground and a soft border, and photographs sit full-bleed or in tall frameless frames. There are no cards, no rounded corners, and no shadows doing structural work. Motion is slow and cinematic for arrivals (images wipe open, titles rise out of a blur, pages crossfade) and quick and tactile for touch (buttons press to 0.97).\n\nThe base was pinned by the owner from the Claude Design file \"Los Santanales — Web demo\", dark version. Text-heavy section stacks with eyebrows, numbered sections and card grids were confirmed rejections.",
+    "keyCharacteristics": [
+      "Near-black warm ground with ivory text; gold is the only accent.",
+      "Cormorant Garamond at weight 400 for every heading and every menu-like list; Jost for body and tracked control labels.",
+      "Square corners everywhere; hairlines and tonal bands instead of cards and shadows.",
+      "Photography full-bleed under dark veils, or in tall frames with an offset, staggered rhythm.",
+      "A phone call is always one tap away: gold Llamar in the header, the hero, the visit band, and a fixed bottom bar on mobile."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Gold is the only accent and it marks what you can act on or where you are: calls, links, focus, the active page. A gold element that does nothing is a mistake.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gold-Hi Is Hover Rule",
+        "body": "Candle Gold exists only as the hover state of a gold element. Nothing rests in it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Labels Are For Controls Rule",
+        "body": "Tracked uppercase Jost appears on things you press (buttons, arrow links, nav, the carta index, the call bar). Headings, fact labels and column heads stay in sentence case without tracking. The single exception is the hero's locality line under the logo (\"Restaurante en Guadarrama · Sierra de Madrid\"): ivory, 0.75rem, 0.32em, uppercase, parts split by a bare \"·\" with a 0.9em gap, stacked into two lines without the separator below 560px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Regular Serif Rule",
+        "body": "Cormorant is set at 400 everywhere; scale, not weight, makes hierarchy. Italic is reserved for the house tagline (\"Trato y comida exquisitos\") and small annotations such as carta notes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Phone Number Is Type Rule",
+        "body": "The phone number, when shown as content rather than a button, is set in Cormorant at 1.75–2.25rem, ivory, no underline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Veil Not Shadow Rule",
+        "body": "When something must sit above a photograph, darken the photograph with a gradient veil in ink (rgba(11,11,11,…)) rather than lifting the content on a panel or shadow. Small text over a busy area gets a local radial darkening in the veil plus the legibility halo, never a box behind it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep gold on actions, focus and current-location marks only (The One Lamp Rule).",
+      "Do set every heading and menu-like list in Cormorant at 400, and let size carry hierarchy.",
+      "Do separate list items with 1px Gold Hairlines and separate bands with a ground step plus a Soft Mortar border.",
+      "Do put photographs full-bleed under an ink veil or in tall, square, staggered frames that wipe open on entry.",
+      "Do keep the call one tap away on every page: gold primary button in content, header call on desktop, bottom call bar on mobile.",
+      "Do press buttons to 0.97 and limit hover effects to fine pointers; honour reduced motion by removing wipes, blurs and scale."
+    ],
+    "donts": [
+      "Don't put content in cards, boxes or rounded containers; corners are square and surfaces are flat.",
+      "Don't add eyebrows, kickers or numbered labels above headings, or text-heavy section stacks.",
+      "Don't use tracked uppercase on headings or non-interactive labels; the hero locality line is the only exception.",
+      "Don't add drop shadows to lift content; use the ground steps and veils.",
+      "Don't introduce a second accent colour; Open Green is a status signal, not a palette colour."
+    ]
+  }
+}

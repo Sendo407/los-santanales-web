@@ -1,0 +1,432 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { site } from '../data/site';
+import logo from '../assets/brand/logo-blanco.png';
+import jamon from '../assets/photos/jamon-iberico.jpg';
+import sierra from '../assets/photos/siete-picos.jpg';
+
+const base = import.meta.env.BASE_URL;
+const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alcachofas confitadas', 'Ponche segoviano'];
+---
+<Base
+  title="Los Santanales de Casado · Restaurante en Guadarrama, Sierra de Madrid"
+  description="Restaurante en el centro de Guadarrama: ibéricos, quesos, carnes y cocina de producto a los pies de la Sierra de Guadarrama. Barra, salón y terraza. Reservas en el 918 54 28 15."
+  overlayHeader
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <Image src={jamon} alt="" widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1 id="hero-title" class="visually-hidden">Los Santanales de Casado, restaurante en Guadarrama</h1>
+      <Image class="hero-logo h-in" style="--d:0ms" src={logo} alt="" width={560} densities={[1, 1.4]} loading="eager" />
+      <p class="hero-tag h-in" style="--d:160ms">{site.tagline}</p>
+      <p class="hero-place h-in" style="--d:240ms"><span>Restaurante en Guadarrama</span><span class="sep" aria-hidden="true">·</span><span>Sierra de Madrid</span></p>
+      <div class="hero-actions h-in" style="--d:340ms">
+        <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+        <a class="btn" href={base + 'carta/'}>Ver la carta</a>
+      </div>
+    </div>
+    <OpenStatus class="hero-status h-in" />
+  </section>
+
+  <section class="intro section wrap" aria-labelledby="intro-title">
+    <h2 id="intro-title" class="visually-hidden">La casa</h2>
+    <p class="lead">Ibéricos, quesos, jamones y encurtidos que buscamos por todo el país, y cocina de siempre, en el centro de Guadarrama.</p>
+  </section>
+
+  <section class="spaces wrap" aria-labelledby="spaces-title">
+    <div class="spaces-head">
+      <h2 id="spaces-title">Tres maneras<br />de sentarse</h2>
+      <a class="link" href={base + 'espacios/'}>Ver los espacios <Icon name="arrow" /></a>
+    </div>
+    <div class="spaces-grid">
+      <a class="space s1" href={base + 'espacios/#barra'}>
+        <Photo alt="La barra de Los Santanales" pending="Foto · La barra" ratio="4 / 5" sizes="(min-width: 900px) 40vw, 100vw" />
+        <h3>La barra</h3>
+        <p class="muted">Raciones e ibéricos con una caña o un buen vino.</p>
+      </a>
+      <a class="space s2" href={base + 'espacios/#salon'}>
+        <Photo alt="El salón comedor de Los Santanales" pending="Foto · Salón comedor" ratio="3 / 4" sizes="(min-width: 900px) 30vw, 100vw" />
+        <h3>Salón comedor</h3>
+        <p class="muted">Para celebraciones y comidas sin prisa.</p>
+      </a>
+      <a class="space s3" href={base + 'espacios/#terraza'}>
+        <Photo alt="La terraza interior de Los Santanales" pending="Foto · Terraza interior" ratio="1 / 1" sizes="(min-width: 900px) 30vw, 100vw" />
+        <h3>Terraza interior</h3>
+        <p class="muted">Un patio tranquilo al fondo de la casa.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="kitchen section" aria-labelledby="kitchen-title">
+    <div class="wrap kitchen-inner">
+      <div class="kitchen-text">
+        <h2 id="kitchen-title">De la carta</h2>
+        <ul class="dishes">
+          {destacados.map((d, i) => <li>{d}</li>)}
+        </ul>
+        <a class="link" href={base + 'carta/'}>Ver la carta completa <Icon name="arrow" /></a>
+      </div>
+      <Photo class="kitchen-photo" src={jamon} alt="Jamón ibérico cortado a cuchillo" ratio="4 / 5" sizes="(min-width: 900px) 45vw, 100vw" position="40% 30%" />
+    </div>
+  </section>
+
+  <section class="sierra" aria-labelledby="sierra-title">
+    <Photo class="sierra-photo" src={sierra} alt="Granito de Siete Picos, en la Sierra de Guadarrama" ratio="auto" sizes="100vw" position="20% 70%" />
+    <div class="sierra-veil" aria-hidden="true"></div>
+    <div class="wrap sierra-text">
+      <h2 id="sierra-title">A los pies de la Sierra de Guadarrama</h2>
+      <p>Después de la ruta por Siete Picos o La Jarosa, una mesa en el centro del pueblo.</p>
+    </div>
+  </section>
+
+  <section class="groups section wrap" aria-labelledby="groups-title">
+    <h2 id="groups-title">Celebraciones, comuniones y comidas de empresa</h2>
+    <div class="groups-side">
+      <p class="muted">Cuéntanos qué celebras y preparamos el salón y el menú contigo.</p>
+      <a class="link" href={base + 'grupos/'}>Grupos y celebraciones <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <section class="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-inner">
+      <div class="visit-text">
+        <h2 id="visit-title">Te esperamos</h2>
+        <dl class="facts">
+          <div><dt>Dirección</dt><dd>{site.street}<br />{site.postalCode} {site.locality}, {site.region}</dd></div>
+          <div><dt>Horario</dt><dd>{site.hoursText}<br /><span class="muted">{site.closedText}</span></dd></div>
+          <div><dt>Reservas</dt><dd><a class="tel" href={site.phoneHref}>{site.phone}</a></dd></div>
+        </dl>
+        <div class="visit-actions">
+          <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar</a>
+          <a class="btn" href={site.mapsUrl} rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+      <MapEmbed />
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .hero-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+  :global(.js) .hero-media :global(img) {
+    animation: hero-settle 2400ms var(--ease-out) both;
+  }
+  .hero-veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(34% 22% at 50% 56%, rgba(11, 11, 11, 0.62) 0%, rgba(11, 11, 11, 0) 100%),
+      radial-gradient(60% 55% at 50% 48%, rgba(11, 11, 11, 0.42) 0%, rgba(11, 11, 11, 0.72) 100%),
+      linear-gradient(180deg, rgba(11, 11, 11, 0.55) 0%, rgba(11, 11, 11, 0) 28%, rgba(11, 11, 11, 0) 62%, rgba(11, 11, 11, 0.92) 100%);
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 26px;
+    padding: calc(var(--header-h) + 40px) var(--gutter) 120px;
+  }
+  .hero-place {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.9em;
+    margin-top: -8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ivory);
+  }
+  .hero-content :global(.hero-logo) {
+    width: min(560px, 78vw);
+    height: auto;
+  }
+  .hero-tag,
+  .hero-place {
+    text-shadow: 0 1px 18px rgba(11, 11, 11, 0.85);
+  }
+  .hero-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--ivory);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .hero :global(.hero-status) {
+    position: absolute;
+    left: 50%;
+    bottom: 36px;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  :global(.js) .h-in {
+    animation: hero-in 1100ms var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + 200ms);
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(8px);
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.08);
+      opacity: 0.4;
+    }
+  }
+
+  /* Intro */
+  .intro {
+    display: flex;
+    justify-content: center;
+  }
+  .intro .lead {
+    max-width: 24ch;
+    text-align: center;
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.25rem);
+    line-height: 1.25;
+  }
+
+  /* Espacios */
+  .spaces-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .spaces-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+  }
+  .space {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .space :global(.photo) {
+    margin-bottom: 14px;
+    transition: opacity 300ms ease;
+  }
+  .space p {
+    font-size: 0.9375rem;
+    max-width: 32ch;
+  }
+  .s2 {
+    margin-top: clamp(40px, 8vw, 120px);
+  }
+  .s3 {
+    margin-top: clamp(80px, 16vw, 240px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .space h3 {
+      transition: color 200ms ease;
+    }
+    .space:hover h3 {
+      color: var(--gold-hi);
+    }
+  }
+
+  /* Cocina */
+  .kitchen {
+    margin-top: var(--section);
+    background: var(--ink-2);
+    border-block: 1px solid var(--line-soft);
+  }
+  .kitchen-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 120px);
+    align-items: center;
+  }
+  .dishes {
+    list-style: none;
+    margin: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 40px);
+    padding: 0;
+  }
+  .dishes li {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    line-height: 1.2;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line-gold);
+  }
+  .dishes li:first-child {
+    border-top: 1px solid var(--line-gold);
+  }
+
+  /* Sierra */
+  .sierra {
+    position: relative;
+    min-height: clamp(520px, 80vh, 820px);
+    display: flex;
+    align-items: flex-end;
+    isolation: isolate;
+  }
+  .sierra :global(.sierra-photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    aspect-ratio: auto !important;
+  }
+  .sierra-veil {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(11, 11, 11, 0.82) 0%, rgba(11, 11, 11, 0.55) 40%, rgba(11, 11, 11, 0) 75%),
+      linear-gradient(180deg, rgba(11, 11, 11, 0.85) 0%, rgba(11, 11, 11, 0.1) 35%, rgba(11, 11, 11, 0.8) 100%);
+  }
+  .sierra :global(.sierra-photo img) {
+    filter: sepia(0.22) saturate(0.9) brightness(0.95);
+  }
+  .sierra-text {
+    padding-bottom: clamp(56px, 8vw, 110px);
+  }
+  .sierra-text h2 {
+    max-width: 13ch;
+  }
+  .sierra-text p {
+    margin-top: 22px;
+    max-width: 38ch;
+    font-size: 1.125rem;
+    color: var(--ivory-2);
+  }
+
+  /* Grupos */
+  .groups {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .groups h2 {
+    max-width: 16ch;
+  }
+  .groups-side {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+    max-width: 36ch;
+  }
+
+  /* Visita */
+  .visit {
+    border-top: 1px solid var(--line-soft);
+    background: var(--ink-2);
+  }
+  .visit-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: clamp(40px, 6vw, 96px);
+    padding-block: var(--section);
+    align-items: stretch;
+  }
+  .facts {
+    margin: clamp(28px, 4vw, 48px) 0 36px;
+    display: grid;
+    gap: 26px;
+  }
+  .facts dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .tel {
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    text-decoration: none;
+  }
+  .visit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .hero-place {
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hero-place .sep {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .spaces-grid,
+    .kitchen-inner,
+    .groups,
+    .visit-inner {
+      grid-template-columns: 1fr;
+    }
+    .s2,
+    .s3 {
+      margin-top: 24px;
+    }
+    .space :global(.photo) {
+      aspect-ratio: 4 / 3 !important;
+    }
+    .kitchen :global(.kitchen-photo) {
+      order: -1;
+      aspect-ratio: 4 / 3 !important;
+    }
+    .hero :global(.hero-status) {
+      bottom: calc(var(--callbar, 0px) + 24px);
+    }
+    .hero-content {
+      padding-bottom: calc(var(--callbar, 0px) + 110px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .h-in,
+    :global(.js) .hero-media :global(img) {
+      animation: none;
+    }
+  }
+</style>

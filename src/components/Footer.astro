@@ -1,0 +1,141 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-blanco.png';
+import Icon from './Icon.astro';
+import { site, nav } from '../data/site';
+const base = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <a href={base} class="f-logo" aria-label={`${site.shortName}, inicio`}>
+      <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
+    </a>
+    <div class="cols">
+      <div>
+        <p class="h">Visítanos</p>
+        <p>{site.street}<br />{site.postalCode} {site.locality}, {site.region}</p>
+      </div>
+      <div>
+        <p class="h">Horario</p>
+        <p>{site.hoursText}<br /><span class="muted">{site.closedText}</span></p>
+      </div>
+      <div>
+        <p class="h">Reservas</p>
+        <p><a href={site.phoneHref} class="tel">{site.phone}</a></p>
+        <p class="social">
+          <a href={site.instagram} rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href={site.facebook} rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <nav aria-label="Pie">
+      {nav.map((item) => <a href={base + item.href}>{item.label}</a>)}
+      <a href={base + 'aviso-legal/'}>Aviso legal y privacidad</a>
+    </nav>
+    <p class="muted small">© {year} {site.name} · Restaurante en Guadarrama, Sierra de Madrid</p>
+    <p class="muted small credit">Foto de Siete Picos: Carlos Teixidor Cadenas, CC BY 4.0.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line-soft);
+    padding-block: clamp(64px, 9vw, 112px) 40px;
+    padding-bottom: calc(40px + var(--callbar, 0px));
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) 2.2fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .f-logo :global(img) {
+    width: 180px;
+    height: auto;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--ivory-2);
+  }
+  .h {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .tel {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    text-decoration: none;
+    color: var(--ivory);
+  }
+  .social {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .social a {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-left: -10px;
+    margin-right: 6px;
+    color: var(--ivory-2);
+    transition: color 200ms ease;
+  }
+  .social :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  @media (hover: hover) {
+    .social a:hover {
+      color: var(--gold);
+    }
+  }
+  .bottom {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding-top: 28px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    align-items: center;
+  }
+  .bottom nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin-right: auto;
+  }
+  .bottom nav a {
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ivory-2);
+  }
+  .small {
+    font-size: 0.8125rem;
+  }
+  .credit {
+    width: 100%;
+    font-size: 0.75rem;
+  }
+  @media (max-width: 899px) {
+    .top {
+      grid-template-columns: 1fr;
+    }
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

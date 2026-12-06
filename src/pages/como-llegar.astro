@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="Cómo llegar · Los Santanales, C/ Recaredo Collar, Guadarrama"
+  description="Los Santanales está en la C/ Recaredo Collar, 28440 Guadarrama (Madrid), junto a la comisaría y muy cerca del centro. Abierto de miércoles a domingo de 12:00 a 24:00."
+>
+  <PageIntro title="Cómo llegar" text={site.addressNote}>
+    <OpenStatus />
+  </PageIntro>
+
+  <section class="wrap visit">
+    <dl class="facts">
+      <div><dt>Dirección</dt><dd>{site.street}<br />{site.postalCode} {site.locality}, {site.region}</dd></div>
+      <div><dt>Horario</dt><dd>{site.hoursText}<br /><span class="muted">{site.closedText}. {site.holidaysText}</span></dd></div>
+      <div><dt>Reservas</dt><dd><a class="tel" href={site.phoneHref}>{site.phone}</a></dd></div>
+      <div class="acts">
+        <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar</a>
+        <a class="btn" href={site.mapsUrl} rel="noopener"><Icon name="pin" />Abrir en Google Maps</a>
+      </div>
+    </dl>
+    <MapEmbed tall />
+  </section>
+  <div class="section"></div>
+</Base>
+
+<style>
+  .visit {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 30px;
+    align-content: start;
+  }
+  .facts dt {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .tel {
+    font-family: var(--serif);
+    font-size: 2.25rem;
+    text-decoration: none;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  @media (max-width: 899px) {
+    .visit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

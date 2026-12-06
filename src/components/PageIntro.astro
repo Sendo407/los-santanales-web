@@ -1,0 +1,43 @@
+---
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+---
+<section class="page-intro wrap">
+  <h1 class="pi-title">{title}</h1>
+  {text && <p class="pi-text">{text}</p>}
+  <slot />
+</section>
+
+<style>
+  .page-intro {
+    padding-top: calc(var(--header-h) + clamp(72px, 12vw, 160px));
+    padding-bottom: clamp(56px, 8vw, 104px);
+    display: grid;
+    gap: 26px;
+    justify-items: start;
+  }
+  :global(.js) .pi-title {
+    animation: pi-in 1000ms var(--ease-out) both;
+  }
+  .pi-text {
+    max-width: 44ch;
+    font-size: 1.125rem;
+    color: var(--ivory-2);
+  }
+  :global(.js) .pi-text {
+    animation: pi-in 1000ms var(--ease-out) 120ms both;
+  }
+  @keyframes pi-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pi-title,
+    .pi-text {
+      animation: none;
+    }
+  }
+</style>

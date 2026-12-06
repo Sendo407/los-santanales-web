@@ -1,0 +1,130 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallBar from '../components/CallBar.astro';
+import { site } from '../data/site';
+import ogDefault from '../assets/photos/jamon-iberico.jpg';
+import { getImage } from 'astro:assets';
+
+interface Props {
+  title: string;
+  description: string;
+  overlayHeader?: boolean;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, overlayHeader = false, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+const base = import.meta.env.BASE_URL;
+
+const restaurant = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': new URL(base, Astro.site).href + '#restaurante',
+  name: site.name,
+  alternateName: site.shortName,
+  url: new URL(base, Astro.site).href,
+  telephone: site.phoneIntl,
+  image: ogUrl.href,
+  servesCuisine: ['Española', 'Ibéricos', 'Carnes a la brasa', 'Tapas'],
+  acceptsReservations: 'True',
+  menu: new URL(base + 'carta/', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    postalCode: site.postalCode,
+    addressLocality: site.locality,
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+  areaServed: ['Guadarrama', 'Sierra de Guadarrama', 'Sierra de Madrid'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '12:00',
+      closes: '23:59',
+    },
+  ],
+  sameAs: [site.instagram, site.facebook],
+};
+const ld = [restaurant, ...schema];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
+    <link rel="sitemap" href={base + 'sitemap-index.xml'} />
+    <meta property="og:type" content="restaurant" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={ogUrl.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (!navigator.webdriver) { root.classList.add('js'); return; }
+        // Capturas automatizadas: sin animaciones de entrada e imágenes cargadas de inmediato.
+        if (location.search.indexOf('capture') > -1) root.classList.add('capture');
+        new MutationObserver(function (list) {
+          list.forEach(function (m) {
+            m.addedNodes.forEach(function (n) {
+              if (n.nodeName === 'IMG' || n.nodeName === 'IFRAME') n.setAttribute('loading', 'eager');
+            });
+          });
+        }).observe(root, { childList: true, subtree: true });
+      })();
+    </script>
+    <ClientRouter fallback="swap" />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header overlay={overlayHeader} />
+    <main id="contenido" transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+    <CallBar />
+    <script is:inline>
+      if (navigator.webdriver) document.querySelectorAll('img[loading="lazy"], iframe[loading="lazy"]').forEach((el) => el.setAttribute('loading', 'eager'));
+    </script>
+    <script>
+      function observe() {
+        const els = document.querySelectorAll('.reveal:not(.is-in)');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -12% 0px', threshold: 0.01 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+      document.addEventListener('astro:page-load', observe);
+    </script>
+  </body>
+</html>

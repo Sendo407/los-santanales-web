@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Página no encontrada · Los Santanales" description="Esta página no existe.">
+  <PageIntro title="Esta mesa no existe" text="La página que buscas se ha movido o ya no está.">
+    <a class="link" href={base}>Volver al inicio <Icon name="arrow" /></a>
+  </PageIntro>
+  <div class="section"></div>
+</Base>

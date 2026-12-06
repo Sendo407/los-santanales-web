@@ -1,0 +1,66 @@
+---
+import { site } from '../data/site';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<p class:list={['open-status', cls]} data-open-status data-days={site.openDays.join(',')}>
+  <span class="dot" aria-hidden="true"></span>
+  <span data-label>{site.hoursText}</span>
+</p>
+
+<script>
+  function update() {
+    const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+    document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+      const open = (el.dataset.days ?? '').split(',').map(Number);
+      const label = el.querySelector('[data-label]');
+      if (!label) return;
+      const d = now.getDay();
+      const h = now.getHours();
+      let text: string;
+      let state: string;
+      if (open.includes(d) && h >= 12) {
+        text = 'Abierto ahora · hasta las 24:00';
+        state = 'open';
+      } else if (open.includes(d)) {
+        text = 'Hoy abrimos a las 12:00';
+        state = 'later';
+      } else {
+        let n = 1;
+        while (!open.includes((d + n) % 7) && n < 7) n++;
+        text = `Hoy cerrado · abrimos el ${days[(d + n) % 7]} a las 12:00`;
+        state = 'closed';
+      }
+      label.textContent = text;
+      el.dataset.state = state;
+    });
+  }
+  update();
+  document.addEventListener('astro:page-load', update);
+</script>
+
+<style>
+  .open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: var(--ivory-2);
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex: none;
+  }
+  [data-state='open'] .dot {
+    background: #7fb77e;
+    box-shadow: 0 0 0 4px color-mix(in srgb, #7fb77e 22%, transparent);
+  }
+  [data-state='later'] .dot {
+    background: var(--gold);
+  }
+</style>

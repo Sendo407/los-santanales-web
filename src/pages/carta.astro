@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { carta } from '../data/carta';
+import { site } from '../data/site';
+import jamon from '../assets/photos/jamon-iberico.jpg';
+
+const menuSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Carta de Los Santanales',
+  inLanguage: 'es',
+  hasMenuSection: carta.map((s) => ({
+    '@type': 'MenuSection',
+    name: s.titulo,
+    hasMenuItem: s.platos.map((p) => ({ '@type': 'MenuItem', name: p.nombre, ...(p.nota ? { description: p.nota } : {}) })),
+  })),
+};
+---
+<Base
+  title="Carta · Los Santanales, restaurante en Guadarrama"
+  description="La carta de Los Santanales en Guadarrama: jamón ibérico, cecina, quesos, alcachofas confitadas, chuletón de vaca vieja, pescado de temporada y ponche segoviano."
+  schema={[menuSchema]}
+>
+  <PageIntro title="La carta" text="Producto de temporada, ibéricos al corte y carnes de siempre. La carta cambia con el mercado: pregúntanos por los platos del día." />
+
+  <div class="wrap carta">
+    <nav class="toc" aria-label="Secciones de la carta">
+      <ul>
+        {carta.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+      </ul>
+    </nav>
+    <div class="sections">
+      {carta.map((s) => (
+        <section id={s.id} class="sec" aria-labelledby={`${s.id}-t`}>
+          <h2 id={`${s.id}-t`}>{s.titulo}</h2>
+          <ul>
+            {s.platos.map((p, i) => (
+              <li>
+                <span class="name">{p.nombre}</span>
+                {p.nota && <span class="note">{p.nota}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <aside class="allergens">
+        <p>Si tienes alguna alergia o intolerancia, díselo a nuestro equipo y te indicaremos los alérgenos de cada plato.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section class="cta section wrap">
+    <Photo src={jamon} alt="Jamón ibérico cortado a cuchillo" ratio="16 / 9" sizes="100vw" position="50% 40%" />
+    <div class="cta-row">
+      <h2>¿Te guardamos mesa?</h2>
+      <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .carta {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: clamp(40px, 8vw, 140px);
+    align-items: start;
+  }
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+  .toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .toc a {
+    display: block;
+    padding: 8px 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) {
+    .toc a:hover {
+      color: var(--gold);
+    }
+  }
+  .sections {
+    display: grid;
+    gap: clamp(72px, 10vw, 128px);
+    max-width: 760px;
+  }
+  .sec h2 {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    margin-bottom: 28px;
+  }
+  .sec ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sec li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-gold);
+  }
+  .sec li:first-child {
+    border-top: 1px solid var(--line-gold);
+  }
+  .name {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.2;
+  }
+  .note {
+    font-size: 0.875rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .allergens {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .cta {
+    display: grid;
+    gap: clamp(32px, 5vw, 56px);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  @media (max-width: 899px) {
+    .carta {
+      grid-template-columns: 1fr;
+    }
+    .toc {
+      position: static;
+    }
+    .toc ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 22px;
+    }
+  }
+</style>

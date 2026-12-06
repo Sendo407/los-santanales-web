@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL;
+const espacios = [
+  { id: 'barra', nombre: 'La barra', texto: 'Raciones e ibéricos con una caña o un buen vino, viendo cómo se cortan el jamón y la cecina.', foto: 'Foto · La barra' },
+  { id: 'salon', nombre: 'Salón comedor', texto: 'Un salón cuidado al detalle para celebraciones, comidas de empresa y sobremesas largas.', foto: 'Foto · Salón comedor' },
+  { id: 'terraza', nombre: 'Terraza interior', texto: 'Al fondo de la casa, un patio amplio y tranquilo para comer y cenar al aire libre.', foto: 'Foto · Terraza interior' },
+];
+---
+<Base
+  title="Espacios: barra, salón y terraza · Los Santanales, Guadarrama"
+  description="Barra de tapeo, salón comedor para celebraciones y terraza interior en el centro de Guadarrama. Restaurante con terraza en la Sierra de Madrid."
+>
+  <PageIntro title="Los espacios" text="Del tapeo informal en barra a la comida larga y tranquila en la terraza." />
+
+  <div class="wrap list">
+    {espacios.map((e, i) => (
+      <section id={e.id} class:list={['item', { flip: i % 2 === 1 }]} aria-labelledby={`${e.id}-t`}>
+        <Photo alt={e.nombre} pending={e.foto} ratio={i === 0 ? '5 / 4' : '4 / 5'} sizes="(min-width: 900px) 55vw, 100vw" />
+        <div class="txt">
+          <h2 id={`${e.id}-t`}>{e.nombre}</h2>
+          <p>{e.texto}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section wrap close">
+    <h2>¿Celebras algo?</h2>
+    <div class="actions">
+      <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+      <a class="link" href={base + 'grupos/'}>Grupos y celebraciones <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    gap: clamp(96px, 14vw, 180px);
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: end;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .item.flip {
+    grid-template-columns: 1fr 1.35fr;
+  }
+  .item.flip :global(.photo) {
+    order: 2;
+  }
+  .txt {
+    display: grid;
+    gap: 20px;
+    padding-bottom: 8px;
+  }
+  .txt p {
+    max-width: 34ch;
+    font-size: 1.125rem;
+    color: var(--ivory-2);
+  }
+  .close {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px 32px;
+  }
+  @media (max-width: 899px) {
+    .item,
+    .item.flip {
+      grid-template-columns: 1fr;
+    }
+    .item.flip :global(.photo) {
+      order: 0;
+    }
+  }
+</style>
