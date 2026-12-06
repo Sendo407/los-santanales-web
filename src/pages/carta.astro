@@ -72,7 +72,7 @@ const menuSchema = {
   </div>
 
   <div class="wrap cta-photo">
-    <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="3 / 2" sizes="(min-width: 1200px) 1100px, 100vw" position="50% 45%" />
+    <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="16 / 9" sizes="(min-width: 1400px) 1320px, 100vw" position="50% 45%" />
   </div>
 
   <section class="cta section wrap">
@@ -203,7 +203,7 @@ const menuSchema = {
   }
   /* Centrada y sin deformar: el ancho se limita para que la foto quepa entera en pantalla */
   .cta-photo :global(.photo) {
-    width: min(100%, 1100px, calc(var(--fit) * 1.5));
+    width: min(100%, calc(var(--fit) * 16 / 9));
     margin-inline: auto;
   }
   .cta {
