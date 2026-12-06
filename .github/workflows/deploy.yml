@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
       - name: Build
         # Mientras la web viva en https://<usuario>.github.io/<repo>/.
         # Cuando apunte a lossantanales.com: SITE_URL=https://lossantanales.com y BASE_PATH=/
