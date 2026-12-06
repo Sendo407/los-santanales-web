@@ -4,24 +4,39 @@ import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import barra from '../assets/photos/barra-restaurante-guadarrama.jpg';
+import salon from '../assets/photos/salon-escalera.jpg';
+import terraza from '../assets/photos/terraza-patio-vertical.jpg';
+import placa from '../assets/photos/placa-fachada.jpg';
+import terrazaMesa from '../assets/photos/terraza-mesa.jpg';
+import canas from '../assets/photos/canas-cerveza.jpg';
+import salon2 from '../assets/photos/salon-comedor.jpg';
+import terraza2 from '../assets/photos/terraza-interior.jpg';
 
 const base = import.meta.env.BASE_URL;
 const espacios = [
-  { id: 'barra', nombre: 'La barra', texto: 'Raciones e ibéricos con una caña o un buen vino, viendo cómo se cortan el jamón y la cecina.', foto: 'Foto · La barra' },
-  { id: 'salon', nombre: 'Salón comedor', texto: 'Un salón cuidado al detalle para celebraciones, comidas de empresa y sobremesas largas.', foto: 'Foto · Salón comedor' },
-  { id: 'terraza', nombre: 'Terraza interior', texto: 'Al fondo de la casa, un patio amplio y tranquilo para comer y cenar al aire libre.', foto: 'Foto · Terraza interior' },
+  { id: 'barra', nombre: 'La barra', texto: 'Raciones e ibéricos con una caña o un buen vino, viendo cómo preparamos al momento cada comanda.', src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
+  { id: 'salon', nombre: 'Salón comedor', texto: 'Para los eventos más especiales y las comidas y cenas sin prisa.', src: salon, alt: 'Salón comedor de Los Santanales con mesas vestidas y escalera de forja', pos: '50% 50%' },
+  { id: 'terraza', nombre: 'Terraza interior', texto: 'Un patio amplio y tranquilo en la parte trasera, para esas comidas que se alargan.', src: terraza, alt: 'Terraza interior con hiedra y mesa preparada en Los Santanales, Guadarrama', pos: '50% 60%' },
+];
+const galeria = [
+  { src: placa, alt: 'Placa de Los Santanales en la fachada de granito', cls: 'g1', pos: '50% 50%' },
+  { src: salon2, alt: 'Salón comedor con mesas redondas preparadas', cls: 'g2', pos: '50% 50%' },
+  { src: canas, alt: 'Cañas de cerveza bien tiradas en la barra', cls: 'g3', pos: '50% 40%' },
+  { src: terraza2, alt: 'Terraza interior cubierta con toldo y plantas', cls: 'g4', pos: '50% 50%' },
+  { src: terrazaMesa, alt: 'Copas y pan en una mesa de la terraza', cls: 'g5', pos: '50% 50%' },
 ];
 ---
 <Base
   title="Espacios: barra, salón y terraza · Los Santanales, Guadarrama"
-  description="Barra de tapeo, salón comedor para celebraciones y terraza interior en el centro de Guadarrama. Restaurante con terraza en la Sierra de Madrid."
+  description="Fotos de la barra, el salón comedor y la terraza interior de Los Santanales, restaurante con terraza en el centro de Guadarrama, Sierra de Madrid."
 >
   <PageIntro title="Los espacios" text="Del tapeo informal en barra a la comida larga y tranquila en la terraza." />
 
   <div class="wrap list">
     {espacios.map((e, i) => (
       <section id={e.id} class:list={['item', { flip: i % 2 === 1 }]} aria-labelledby={`${e.id}-t`}>
-        <Photo alt={e.nombre} pending={e.foto} ratio={i === 0 ? '5 / 4' : '4 / 5'} sizes="(min-width: 900px) 55vw, 100vw" />
+        <Photo src={e.src} alt={e.alt} ratio={i === 0 ? '5 / 4' : '4 / 5'} sizes="(min-width: 900px) 55vw, 100vw" position={e.pos} />
         <div class="txt">
           <h2 id={`${e.id}-t`}>{e.nombre}</h2>
           <p>{e.texto}</p>
@@ -29,6 +44,15 @@ const espacios = [
       </section>
     ))}
   </div>
+
+  <section class="section wrap gallery-sec" aria-labelledby="gal-t">
+    <h2 id="gal-t">Galería</h2>
+    <div class="gallery">
+      {galeria.map((g) => (
+        <Photo class={g.cls} src={g.src} alt={g.alt} ratio="auto" sizes="(min-width: 900px) 33vw, 50vw" position={g.pos} />
+      ))}
+    </div>
+  </section>
 
   <section class="section wrap close">
     <h2>¿Celebras algo?</h2>
@@ -66,6 +90,35 @@ const espacios = [
     max-width: 34ch;
     font-size: 1.125rem;
     color: var(--ivory-2);
+  }
+  .gallery-sec {
+    display: grid;
+    gap: clamp(32px, 5vw, 56px);
+    padding-bottom: 0;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: clamp(120px, 14vw, 200px);
+    gap: clamp(8px, 1.2vw, 16px);
+  }
+  .gallery :global(.photo) {
+    height: 100%;
+  }
+  .gallery :global(.g1) { grid-column: span 2; grid-row: span 2; }
+  .gallery :global(.g2) { grid-column: span 4; grid-row: span 2; }
+  .gallery :global(.g3) { grid-column: span 2; grid-row: span 2; }
+  .gallery :global(.g4) { grid-column: span 2; grid-row: span 2; }
+  .gallery :global(.g5) { grid-column: span 2; grid-row: span 2; }
+  @media (max-width: 699px) {
+    .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .gallery :global(.g1),
+    .gallery :global(.g3),
+    .gallery :global(.g4),
+    .gallery :global(.g5) { grid-column: span 1; }
+    .gallery :global(.g2) { grid-column: span 2; }
   }
   .close {
     display: flex;

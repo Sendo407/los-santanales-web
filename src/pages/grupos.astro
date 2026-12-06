@@ -4,6 +4,8 @@ import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
+import { menuGrupos } from '../data/carta';
+import salon from '../assets/photos/salon-comedor-2.jpg';
 
 const ocasiones = [
   { t: 'Comuniones y bautizos', d: 'Comidas familiares en el salón, con menú cerrado a vuestra medida.' },
@@ -14,12 +16,12 @@ const ocasiones = [
 ---
 <Base
   title="Grupos, comuniones y comidas de empresa en Guadarrama · Los Santanales"
-  description="Celebraciones en Guadarrama: comuniones, bautizos, comidas de empresa y Navidad en el salón de Los Santanales. Llámanos al 918 54 28 15 y preparamos el menú contigo."
+  description="Comuniones, bautizos, comidas de empresa y cenas de Navidad en Guadarrama. Menú para grupos con chuletón de la Sierra de Guadarrama en el salón de Los Santanales. Llama al 918 54 28 15."
 >
   <PageIntro title="Grupos y celebraciones" text="Cuéntanos qué celebras, cuántos sois y qué día. Preparamos el salón y el menú contigo." />
 
   <div class="wrap">
-    <Photo alt="El salón preparado para una celebración" pending="Foto · Salón preparado para un evento" ratio="21 / 9" sizes="100vw" />
+    <Photo src={salon} alt="Salón comedor de Los Santanales preparado para una celebración en Guadarrama" ratio="21 / 9" sizes="100vw" position="50% 55%" />
   </div>
 
   <section class="section wrap occasions" aria-label="Ocasiones">
@@ -31,6 +33,16 @@ const ocasiones = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="section wrap menu" aria-labelledby="menu-t">
+    <div class="menu-head">
+      <h2 id="menu-t">Menú para grupos</h2>
+      <p class="muted">{menuGrupos.nota}</p>
+    </div>
+    <ol class="menu-list">
+      {menuGrupos.platos.map((p) => <li>{p}</li>)}
+    </ol>
   </section>
 
   <section class="ask" aria-labelledby="ask-t">
@@ -63,6 +75,45 @@ const ocasiones = [
   .occasions p {
     color: var(--muted);
     max-width: 38ch;
+  }
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(32px, 7vw, 120px);
+    align-items: start;
+    padding-top: 0;
+  }
+  .menu-head {
+    display: grid;
+    gap: 18px;
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+  .menu-head p {
+    max-width: 32ch;
+  }
+  .menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .menu-list li {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+    line-height: 1.2;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-gold);
+  }
+  .menu-list li:first-child {
+    border-top: 1px solid var(--line-gold);
+  }
+  @media (max-width: 799px) {
+    .menu {
+      grid-template-columns: 1fr;
+    }
+    .menu-head {
+      position: static;
+    }
   }
   .ask {
     background: var(--ink-2);

@@ -6,11 +6,22 @@ import sitemap from '@astrojs/sitemap';
 // (https://usuario.github.io/repo/) y la web final en lossantanales.com sin tocar código.
 const site = process.env.SITE_URL ?? 'https://lossantanales.com';
 const base = process.env.BASE_PATH ?? '/';
+const to = (/** @type {string} */ path) => base.replace(/\/$/, '') + path;
 
 export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  // URLs de la web anterior (WordPress) → páginas nuevas, para conservar enlaces y posicionamiento.
+  redirects: {
+    '/el-restaurante': to('/espacios/'),
+    '/carta-del-restaurante': to('/carta/'),
+    '/nuestra-bodega': to('/carta/#bodega'),
+    '/eventos-y-comuniones': to('/grupos/'),
+    '/galeria': to('/espacios/'),
+    '/aviso-legal-y-politica-de-cookies': to('/aviso-legal/'),
+    '/quieres-trabajar-con-nosotros': to('/'),
+  },
   integrations: [sitemap()],
   build: { format: 'directory' },
 });

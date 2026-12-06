@@ -7,11 +7,15 @@ import OpenStatus from '../components/OpenStatus.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import { site } from '../data/site';
 import logo from '../assets/brand/logo-blanco.png';
-import jamon from '../assets/photos/jamon-iberico.jpg';
+import heroImg from '../assets/photos/barra-restaurante-guadarrama.jpg';
+import barra from '../assets/photos/barra-jamones-ibericos.jpg';
+import salon from '../assets/photos/salon-comedor.jpg';
+import terraza from '../assets/photos/terraza-interior.jpg';
+import mesa from '../assets/photos/mesa-salon.jpg';
 import sierra from '../assets/photos/siete-picos.jpg';
 
 const base = import.meta.env.BASE_URL;
-const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alcachofas confitadas', 'Ponche segoviano'];
+const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jabugo', 'Judiones de La Granja', 'Chuletón de vaca', 'Ponche segoviano'];
 ---
 <Base
   title="Los Santanales de Casado · Restaurante en Guadarrama, Sierra de Madrid"
@@ -20,7 +24,7 @@ const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alc
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media" aria-hidden="true">
-      <Image src={jamon} alt="" widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <Image src={heroImg} alt="" widths={[800, 1200, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="hero-veil" aria-hidden="true"></div>
     <div class="hero-content">
@@ -38,7 +42,7 @@ const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alc
 
   <section class="intro section wrap" aria-labelledby="intro-title">
     <h2 id="intro-title" class="visually-hidden">La casa</h2>
-    <p class="lead">Ibéricos, quesos, jamones y encurtidos que buscamos por todo el país, y cocina de siempre, en el centro de Guadarrama.</p>
+    <p class="lead">Buscamos por todo el país la mejor calidad: quesos, jamones y encurtidos, y cocina de siempre en el centro de Guadarrama.</p>
   </section>
 
   <section class="spaces wrap" aria-labelledby="spaces-title">
@@ -48,17 +52,17 @@ const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alc
     </div>
     <div class="spaces-grid">
       <a class="space s1" href={base + 'espacios/#barra'}>
-        <Photo alt="La barra de Los Santanales" pending="Foto · La barra" ratio="4 / 5" sizes="(min-width: 900px) 40vw, 100vw" />
+        <Photo src={barra} alt="Barra de Los Santanales con jamones ibéricos y vitrina de quesos" position="60% 50%" ratio="4 / 5" sizes="(min-width: 900px) 40vw, 100vw" />
         <h3>La barra</h3>
         <p class="muted">Raciones e ibéricos con una caña o un buen vino.</p>
       </a>
       <a class="space s2" href={base + 'espacios/#salon'}>
-        <Photo alt="El salón comedor de Los Santanales" pending="Foto · Salón comedor" ratio="3 / 4" sizes="(min-width: 900px) 30vw, 100vw" />
+        <Photo src={salon} alt="Salón comedor de Los Santanales en Guadarrama" ratio="3 / 4" sizes="(min-width: 900px) 30vw, 100vw" />
         <h3>Salón comedor</h3>
         <p class="muted">Para celebraciones y comidas sin prisa.</p>
       </a>
       <a class="space s3" href={base + 'espacios/#terraza'}>
-        <Photo alt="La terraza interior de Los Santanales" pending="Foto · Terraza interior" ratio="1 / 1" sizes="(min-width: 900px) 30vw, 100vw" />
+        <Photo src={terraza} alt="Terraza interior de Los Santanales con toldo y plantas" ratio="1 / 1" sizes="(min-width: 900px) 30vw, 100vw" />
         <h3>Terraza interior</h3>
         <p class="muted">Un patio tranquilo al fondo de la casa.</p>
       </a>
@@ -74,7 +78,7 @@ const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alc
         </ul>
         <a class="link" href={base + 'carta/'}>Ver la carta completa <Icon name="arrow" /></a>
       </div>
-      <Photo class="kitchen-photo" src={jamon} alt="Jamón ibérico cortado a cuchillo" ratio="4 / 5" sizes="(min-width: 900px) 45vw, 100vw" position="40% 30%" />
+      <Photo class="kitchen-photo" src={mesa} alt="Mesa vestida con pan y copas en el salón de Los Santanales" ratio="4 / 5" sizes="(min-width: 900px) 45vw, 100vw" position="35% 50%" />
     </div>
   </section>
 
@@ -133,7 +137,7 @@ const destacados = ['Jamón ibérico', 'Cecina', 'Chuletón de vaca vieja', 'Alc
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 12%;
+    object-position: 50% 55%;
   }
   :global(.js) .hero-media :global(img) {
     animation: hero-settle 2400ms var(--ease-out) both;
