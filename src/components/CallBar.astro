@@ -3,13 +3,14 @@ import Icon from './Icon.astro';
 import { site } from '../data/site';
 const base = import.meta.env.BASE_URL;
 ---
-<div class="callbar" transition:persist="callbar">
+<div class="callbar">
   <a class="cb-call" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
   <a class="cb-map" href={base + 'como-llegar/'}><Icon name="pin" /><span class="visually-hidden">Cómo llegar</span></a>
 </div>
 
 <style>
   .callbar {
+    view-transition-name: callbar;
     display: none;
   }
   :global(.capture) .callbar {

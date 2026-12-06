@@ -64,17 +64,17 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     </div>
     <div class="spaces-grid">
       <a class="space s1" href={base + 'espacios/#barra'}>
-        <Photo src={barra} alt="Barra de Los Santanales con jamones ibéricos y vitrina de quesos" position="60% 50%" ratio="4 / 5" sizes="(min-width: 900px) 40vw, 100vw" />
+        <Photo src={barra} alt="Barra de Los Santanales con jamones ibéricos y vitrina de quesos" position="60% 50%" ratio="4 / 5" sizes="(min-width: 900px) 33vw, 80vw" />
         <h3>La barra</h3>
         <p class="muted">Raciones e ibéricos con una caña o un buen vino.</p>
       </a>
       <a class="space s2" href={base + 'espacios/#salon'}>
-        <Photo src={salon} alt="Salón comedor de Los Santanales en Guadarrama" ratio="3 / 4" sizes="(min-width: 900px) 30vw, 100vw" />
+        <Photo src={salon} alt="Salón comedor de Los Santanales en Guadarrama" ratio="4 / 5" sizes="(min-width: 900px) 33vw, 80vw" />
         <h3>Salón comedor</h3>
         <p class="muted">Para celebraciones y comidas sin prisa.</p>
       </a>
       <a class="space s3" href={base + 'espacios/#terraza'}>
-        <Photo src={terraza} alt="Terraza interior de Los Santanales con toldo y plantas" ratio="1 / 1" sizes="(min-width: 900px) 30vw, 100vw" />
+        <Photo src={terraza} alt="Terraza interior de Los Santanales con toldo y plantas" ratio="4 / 5" sizes="(min-width: 900px) 33vw, 80vw" />
         <h3>Terraza interior</h3>
         <p class="muted">Un patio tranquilo al fondo de la casa.</p>
       </a>
@@ -278,8 +278,8 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
   }
   .spaces-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
-    gap: clamp(20px, 3vw, 40px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.5vw, 36px);
     align-items: start;
   }
   .space {
@@ -295,14 +295,8 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     font-size: 0.9375rem;
     max-width: 32ch;
   }
-  .s2 {
-    margin-top: min(clamp(32px, 6vw, 88px), 9svh);
-  }
-  .s3 {
-    margin-top: min(clamp(64px, 12vw, 176px), 14svh);
-  }
   .space :global(.photo) {
-    max-height: 46svh;
+    max-height: 54svh;
   }
   @media (hover: hover) and (pointer: fine) {
     .space h3 {
@@ -477,10 +471,6 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     }
     .space {
       scroll-snap-align: start;
-    }
-    .s2,
-    .s3 {
-      margin-top: 0;
     }
     .space :global(.photo) {
       max-height: 48svh;

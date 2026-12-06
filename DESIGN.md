@@ -122,7 +122,7 @@ components:
 
 A stone house after dark: near-black ground, warm ivory type, and gold used the way a single lamp is used, sparingly, on the things you reach for. The photograph and the white script logo carry the welcome; the type is large, light Cormorant set with generous air, and everything else steps back. Density is low on purpose: few words per screen, long vertical breathing room between sections, one idea per band.
 
-Structure comes from hairlines rather than boxes. Lists are separated by faint gold rules, bands are separated by a one-tone shift of the ground and a soft border, and photographs sit full-bleed or in tall frameless frames. There are no cards, no rounded corners, and no shadows doing structural work. Motion is slow and cinematic for arrivals (images wipe open, titles rise out of a blur, pages crossfade) and quick and tactile for touch (buttons press to 0.97).
+Structure comes from hairlines rather than boxes. Lists are separated by faint gold rules, bands are separated by a one-tone shift of the ground and a soft border, and photographs sit full-bleed or in tall frameless frames. There are no cards, no rounded corners, and no shadows doing structural work. Motion is slow and cinematic for arrivals (images wipe open, titles rise out of a blur, pages crossfade with native cross-document View Transitions, no client router) and quick and tactile for touch (buttons press to 0.97).
 
 The base was pinned by the owner from the Claude Design file "Los Santanales — Web demo", dark version. Text-heavy section stacks with eyebrows, numbered sections and card grids were confirmed rejections.
 
@@ -130,7 +130,7 @@ The base was pinned by the owner from the Claude Design file "Los Santanales —
 - Near-black warm ground with ivory text; gold is the only accent.
 - Cormorant Garamond at weight 400 for every heading and every menu-like list; Jost for body and tracked control labels.
 - Square corners everywhere; hairlines and tonal bands instead of cards and shadows.
-- Photography full-bleed under dark veils, or in tall frames with an offset, staggered rhythm.
+- Photography full-bleed under dark veils, or in tall frames aligned on an even grid.
 - A phone call is always one tap away: gold Llamar in the header, the hero, the visit band, and a fixed bottom bar on mobile.
 
 ## Colors
@@ -188,11 +188,13 @@ A warm-black and ivory palette lit by one muted antique gold.
 
 A single centred container (max 1320px) with a fluid gutter (20px → 48px). Sections breathe with a fluid vertical rhythm (96px → 180px); bands that change ground (ink-2) use the same rhythm inside. The header is fixed at 76px, transparent over a hero photo and turning to a blurred 78% ink panel once scrolled or on pages without a hero; anchor scrolling offsets by the header height plus 16px.
 
-Grids are asymmetric two- or three-column splits (1.25fr 1fr 1fr, 1.4fr 1fr, 1fr 1.25fr) rather than equal columns. Photo columns are staggered vertically (second and third frames dropped by increasing offsets) so a row of images reads as a sequence, not a gallery. The carta uses a 220px sticky index beside a 760px reading column.
+Text-and-photo splits are asymmetric (1.4fr 1fr, 1fr 1.25fr); rows of photos are equal columns with tops aligned (the user rejected the staggered version as "descuadrado"). The carta uses a 220px sticky index beside a reading column of up to 1000px, with dish and wine lists in two columns from 1000px.
+
+Viewport-fit rule: no section and no photo may be taller than one screen. Vertical rhythm is `--section: min(clamp(72px, 10vw, 140px), 14svh)` and every photo frame is capped at `--fit: calc(100svh - var(--header-h) - 48px)`.
 
 Page intros sit below the header with clamp(72px → 160px) of top air, a left-aligned title and a 44ch paragraph. The home hero is full viewport height with centred content.
 
-At 899px and below every grid collapses to one column, staggers flatten to 24px, image frames switch to 4:3, the nav becomes a full-screen menu sheet with large serif links, and a fixed 72px call bar sits at the bottom; footer and hero padding reserve that height.
+At 899px and below every grid collapses to one column (the home spaces row becomes a horizontal snap scroller instead), the nav becomes a full-screen menu sheet with large serif links, and a fixed 72px call bar sits at the bottom; footer and hero padding reserve that height.
 
 ## Elevation & Depth
 
@@ -250,7 +252,7 @@ Tall, square, quietly tracked; they feel engraved rather than inflated.
 - **Do** keep gold on actions, focus and current-location marks only (The One Lamp Rule).
 - **Do** set every heading and menu-like list in Cormorant at 400, and let size carry hierarchy.
 - **Do** separate list items with 1px Gold Hairlines and separate bands with a ground step plus a Soft Mortar border.
-- **Do** put photographs full-bleed under an ink veil or in tall, square, staggered frames that wipe open on entry.
+- **Do** put photographs full-bleed under an ink veil or in tall, square frames that wipe open on entry (the clip-path lives on the image, never on the observed frame).
 - **Do** keep the call one tap away on every page: gold primary button in content, header call on desktop, bottom call bar on mobile.
 - **Do** press buttons to 0.97 and limit hover effects to fine pointers; honour reduced motion by removing wipes, blurs and scale.
 

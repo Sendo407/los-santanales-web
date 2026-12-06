@@ -236,33 +236,45 @@ p {
   }
 }
 
-/* Revelado de imágenes al entrar en pantalla */
-.js .reveal {
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 1100ms var(--ease-in-out);
+/* Revelado de imágenes al entrar en pantalla.
+   El recorte va en la imagen, no en el marco: IntersectionObserver tiene en cuenta el
+   clip-path del propio elemento observado y un marco recortado nunca "entraría" en pantalla. */
+.js .reveal:not(.is-in) {
+  background: transparent;
 }
 .js .reveal > img,
 .js .reveal > .ph-inner {
+  clip-path: inset(0 0 100% 0);
   transform: scale(1.08);
-  transition: transform 1600ms var(--ease-out);
-}
-.js .reveal.is-in {
-  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 1100ms var(--ease-in-out),
+    transform 1600ms var(--ease-out);
 }
 .js .reveal.is-in > img,
 .js .reveal.is-in > .ph-inner {
+  clip-path: inset(0 0 0 0);
   transform: none;
 }
 
+/* Transición entre páginas: View Transitions nativas entre documentos (sin router JS).
+   Cabecera y barra de llamada se quedan quietas; solo funde el contenido. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(site-header),
+::view-transition-group(callbar) {
+  animation: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal,
-  .js .reveal.is-in {
-    clip-path: none;
-    transition: none;
-  }
   .js .reveal > img,
   .js .reveal > .ph-inner {
+    clip-path: none;
     transform: none;
     transition: none;
   }

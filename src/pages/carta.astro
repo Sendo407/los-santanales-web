@@ -71,12 +71,13 @@ const menuSchema = {
     </div>
   </div>
 
+  <div class="wrap cta-photo">
+    <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="3 / 2" sizes="(min-width: 1200px) 1100px, 100vw" position="50% 45%" />
+  </div>
+
   <section class="cta section wrap">
-    <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="16 / 9" sizes="100vw" position="50% 45%" />
-    <div class="cta-row">
-      <h2>¿Te guardamos mesa?</h2>
-      <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
-    </div>
+    <h2>¿Te guardamos mesa?</h2>
+    <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
   </section>
 </Base>
 
@@ -197,19 +198,19 @@ const menuSchema = {
     color: var(--muted);
     max-width: 52ch;
   }
-  .cta :global(.photo) {
-    max-height: 50svh;
+  .cta-photo {
+    margin-top: var(--section);
+  }
+  /* Centrada y sin deformar: el ancho se limita para que la foto quepa entera en pantalla */
+  .cta-photo :global(.photo) {
+    width: min(100%, 1100px, calc(var(--fit) * 1.5));
+    margin-inline: auto;
   }
   .cta {
     display: grid;
-    gap: clamp(32px, 5vw, 56px);
-  }
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    justify-items: center;
+    text-align: center;
+    gap: 28px;
   }
   @media (max-width: 899px) {
     .carta {
