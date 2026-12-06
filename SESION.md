@@ -29,6 +29,7 @@
 4. Contenido rescatado de lossantanales.com: fotos de barra, salón y terraza; carta completa transcrita de las cartas del salón; carta de vinos por D.O.; menú para grupos; textos «El mejor ambiente», «Nuestra oferta», «Servicio».
 5. Inicio: bloque tras el hero con los tres pilares; espacios en rejilla de 3 columnas (carrusel con flechas y barra de progreso en móvil).
 6. Carta: dos columnas en escritorio; foto final grande y centrada.
+8. Modo día / noche: botón sol/luna en la cabecera; sigue el modo del sistema y recuerda la elección (`localStorage`). Colores en `global.css` (`:root` noche, `[data-theme='light']` día). Portada, sierra y cabecera transparente van siempre en oscuro (`.on-dark`) porque están sobre foto. Logo negro en modo día.
 7. Corregidos: fotos que no aparecían al cambiar de página (el recorte iba en el marco observado); menú móvil cerrado que bloqueaba todos los toques en móvil.
 
 ## Pendiente del cliente

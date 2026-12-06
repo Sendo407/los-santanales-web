@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-blanco.png';
+import logoBlack from '../assets/brand/logo-negro.png';
 import Icon from './Icon.astro';
 import { site, nav } from '../data/site';
 interface Props { overlay?: boolean }
@@ -11,7 +12,8 @@ const current = Astro.url.pathname;
 <header class="site-header" data-overlay={overlay ? 'true' : 'false'}>
   <div class="bar wrap">
     <a class="brand" href={base} aria-label={`${site.shortName}, inicio`}>
-      <Image src={logo} alt={site.shortName} width={180} densities={[1, 2]} loading="eager" />
+      <Image class="logo-white" src={logo} alt={site.shortName} width={180} densities={[1, 2]} loading="eager" />
+      <Image class="logo-black" src={logoBlack} alt={site.shortName} width={180} densities={[1, 2]} loading="eager" />
     </a>
     <nav class="nav" aria-label="Principal">
       <ul>
@@ -20,6 +22,9 @@ const current = Astro.url.pathname;
         ))}
       </ul>
     </nav>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar a modo día">
+      <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
+    </button>
     <a class="btn btn--gold call" href={site.phoneHref}>
       <Icon name="phone" /><span class="call-short">Llamar</span><span class="call-long">Llamar · {site.phone}</span>
     </a>
@@ -50,6 +55,29 @@ const current = Astro.url.pathname;
 
     const btn = header.querySelector<HTMLButtonElement>('[data-menu-toggle]');
     const menu = header.querySelector<HTMLElement>('[data-menu]');
+    const themeBtn = header.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const syncThemeBtn = () => {
+      const light = document.documentElement.dataset.theme === 'light';
+      themeBtn?.setAttribute('aria-label', light ? 'Cambiar a modo noche' : 'Cambiar a modo día');
+    };
+    syncThemeBtn();
+    if (themeBtn && !themeBtn.dataset.bound) {
+      themeBtn.dataset.bound = '1';
+      themeBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+        const apply = () => {
+          root.dataset.theme = next;
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f6f2ea' : '#0b0b0b');
+          syncThemeBtn();
+        };
+        try { localStorage.setItem('theme', next); } catch {}
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('startViewTransition' in document && !reduce) (document as any).startViewTransition(apply);
+        else apply();
+      });
+    }
+
     if (!btn || !menu || btn.dataset.bound) return;
     btn.dataset.bound = '1';
     const close = () => {
@@ -84,13 +112,13 @@ const current = Astro.url.pathname;
   }
   .site-header[data-overlay='false'],
   .site-header.is-scrolled {
-    background: rgba(11, 11, 11, 0.92);
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
     border-bottom-color: var(--line-soft);
   }
   @supports (backdrop-filter: blur(1px)) {
     .site-header[data-overlay='false'],
     .site-header.is-scrolled {
-      background: rgba(11, 11, 11, 0.78);
+      background: color-mix(in srgb, var(--ink) 78%, transparent);
       backdrop-filter: blur(14px) saturate(1.1);
     }
   }
@@ -153,6 +181,42 @@ const current = Astro.url.pathname;
     }
     .nav a:hover::after {
       transform: scaleX(1);
+    }
+  }
+  .theme-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -16px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--ivory-2);
+    cursor: pointer;
+    transition: color 200ms ease, transform 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-btn:active {
+    transform: scale(0.92);
+  }
+  .theme-btn :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  /* Se muestra el modo al que se cambia: luna de día, sol de noche. */
+  .theme-btn :global(.i-moon),
+  :global(:root[data-theme='light']) .theme-btn :global(.i-sun) {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .theme-btn :global(.i-moon) {
+    display: block;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .theme-btn:hover {
+      color: var(--gold);
     }
   }
   .call {
@@ -249,6 +313,11 @@ const current = Astro.url.pathname;
     }
     .menu-btn {
       display: inline-flex;
+      margin-left: 0;
+    }
+    .theme-btn {
+      margin-left: auto;
+      margin-right: -12px;
     }
     .site-header.menu-open {
       background: var(--ink);

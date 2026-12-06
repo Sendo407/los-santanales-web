@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-blanco.png';
+import logoBlack from '../assets/brand/logo-negro.png';
 import Icon from './Icon.astro';
 import { site, nav } from '../data/site';
 const base = import.meta.env.BASE_URL;
@@ -9,7 +10,8 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap top">
     <a href={base} class="f-logo" aria-label={`${site.shortName}, inicio`}>
-      <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
+      <Image class="logo-white" src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
+      <Image class="logo-black" src={logoBlack} alt={site.shortName} width={220} densities={[1, 2]} />
     </a>
     <div class="cols">
       <div>

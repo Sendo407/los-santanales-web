@@ -4,18 +4,6 @@
 @import '@fontsource/jost/latin-500.css';
 
 :root {
-  --ink: #0b0b0b;
-  --ink-2: #121110;
-  --ink-3: #191714;
-  --line: #2a2622;
-  --line-soft: #1f1d1a;
-  --line-gold: color-mix(in srgb, #c6a66b 28%, #0b0b0b);
-  --ivory: #f2eee6;
-  --ivory-2: #d9d2c5;
-  --muted: #a8a196;
-  --gold: #c6a66b;
-  --gold-hi: #e2c891;
-
   --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
   --sans: 'Jost', 'Avenir Next', system-ui, sans-serif;
 
@@ -29,8 +17,66 @@
   /* Alto máximo de una foto: lo visible bajo la cabecera. */
   --fit: calc(100svh - var(--header-h) - 48px);
   --header-h: 76px;
+}
 
+/* Modo noche (por defecto). `.on-dark` lo fuerza en lo que va sobre foto (portada, sierra,
+   cabecera transparente), sea cual sea el modo elegido. */
+:root,
+.on-dark,
+.site-header[data-overlay='true']:not(.is-scrolled):not(.menu-open) {
+  --ink: #0b0b0b;
+  --ink-2: #121110;
+  --ink-3: #191714;
+  --line: #2a2622;
+  --line-soft: #1f1d1a;
+  --line-gold: color-mix(in srgb, #c6a66b 28%, #0b0b0b);
+  --ivory: #f2eee6;
+  --ivory-2: #d9d2c5;
+  --muted: #a8a196;
+  --gold: #c6a66b;
+  --gold-hi: #e2c891;
+  --on-gold: #0b0b0b;
+  --ph-glow: #2a2520;
+  --ph-label: #8c857a;
+  --map-filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.95);
+  /* Logos: el blanco sobre fondo oscuro, el negro sobre fondo claro. */
+  --logo-white: block;
+  --logo-black: none;
   color-scheme: dark;
+}
+
+/* Modo día: papel cálido, tinta casi negra y un dorado más hondo para que se lea. */
+:root[data-theme='light'] {
+  --ink: #f6f2ea;
+  --ink-2: #efe9de;
+  --ink-3: #e7e0d2;
+  --line: #d3c9b8;
+  --line-soft: #e2dacb;
+  --line-gold: color-mix(in srgb, #8a6a30 30%, #f6f2ea);
+  --ivory: #17140f;
+  --ivory-2: #3a342b;
+  --muted: #6b6357;
+  --gold: #8a6a30;
+  --gold-hi: #6e5424;
+  --on-gold: #fbf8f2;
+  --ph-glow: #ddd4c4;
+  --ph-label: #7d7568;
+  --map-filter: grayscale(1) sepia(0.12) contrast(0.95);
+  --logo-white: none;
+  --logo-black: block;
+  color-scheme: light;
+}
+
+/* El color de texto se hereda ya calculado del body: hay que volver a fijarlo en las zonas forzadas a oscuro. */
+.on-dark {
+  color: var(--ivory);
+}
+
+.logo-white {
+  display: var(--logo-white) !important;
+}
+.logo-black {
+  display: var(--logo-black) !important;
 }
 
 *,
@@ -48,6 +94,7 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--ivory);
+  transition: background-color 300ms ease, color 300ms ease;
   font-family: var(--sans);
   font-weight: 400;
   font-size: 1.0625rem;
@@ -72,7 +119,7 @@ a {
 
 ::selection {
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
 }
 
 :focus-visible {
@@ -81,7 +128,7 @@ a {
 }
 
 html {
-  scrollbar-color: #3a352e var(--ink);
+  scrollbar-color: var(--line) var(--ink);
 }
 
 h1,
@@ -151,7 +198,7 @@ p {
   top: -60px;
   z-index: 100;
   background: var(--gold);
-  color: var(--ink);
+  color: var(--on-gold);
   padding: 10px 16px;
   text-decoration: none;
   transition: top 160ms var(--ease-out);
@@ -191,7 +238,7 @@ p {
 }
 .btn--gold {
   --btn-bg: var(--gold);
-  --btn-fg: var(--ink);
+  --btn-fg: var(--on-gold);
   --btn-bd: var(--gold);
 }
 .btn svg {

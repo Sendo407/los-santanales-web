@@ -47,13 +47,13 @@ const { src, alt, pending, ratio = '4 / 5', class: cls, sizes = '(min-width: 100
     align-items: flex-end;
     padding: 22px;
     background:
-      radial-gradient(120% 80% at 70% 20%, #2a2520 0%, transparent 60%),
-      linear-gradient(180deg, #1c1a17 0%, #141311 100%);
+      radial-gradient(120% 80% at 70% 20%, var(--ph-glow) 0%, transparent 60%),
+      linear-gradient(180deg, var(--ink-3) 0%, var(--ink-2) 100%);
   }
   .ph-inner span {
     font-size: 0.6875rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #8c857a;
+    color: var(--ph-label);
   }
 </style>

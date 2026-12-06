@@ -1,5 +1,5 @@
 ---
-interface Props { name: 'phone' | 'arrow' | 'pin' | 'menu' | 'close' | 'clock' | 'instagram' | 'facebook'; class?: string }
+interface Props { name: 'phone' | 'arrow' | 'pin' | 'menu' | 'close' | 'clock' | 'instagram' | 'facebook' | 'sun' | 'moon'; class?: string }
 const { name, class: cls } = Astro.props;
 ---
 <svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -11,4 +11,6 @@ const { name, class: cls } = Astro.props;
   {name === 'clock' && <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></>}
   {name === 'instagram' && <><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.9" cy="7.1" r=".6" fill="currentColor" /></>}
   {name === 'facebook' && <path d="M13.5 20v-7h2.4l.4-2.8h-2.8V8.5c0-.8.3-1.4 1.4-1.4h1.5V4.6c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2H8.2V13h2.4v7" />}
+  {name === 'sun' && <><circle cx="12" cy="12" r="3.8" /><path d="M12 3v1.8M12 19.2V21M3 12h1.8M19.2 12H21M5.6 5.6l1.3 1.3M17.1 17.1l1.3 1.3M5.6 18.4l1.3-1.3M17.1 6.9l1.3-1.3" /></>}
+  {name === 'moon' && <path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z" />}
 </svg>

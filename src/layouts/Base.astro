@@ -71,6 +71,16 @@ const ld = [restaurant, ...schema];
     <link rel="canonical" href={canonical.href} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#0b0b0b" />
+    <script is:inline>
+      // Modo día / noche: lo elegido se recuerda; si no, se sigue el del sistema. Va antes de pintar.
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f6f2ea');
+      })();
+    </script>
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
     <link rel="sitemap" href={base + 'sitemap-index.xml'} />
     <meta property="og:type" content="restaurant" />
