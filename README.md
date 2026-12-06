@@ -18,10 +18,14 @@ npm run build    # genera dist/
 
 ## Pendiente del cliente
 
-- Fotos propias: barra, salón, terraza, platos (hay huecos marcados «Foto · …»).
-- Carta definitiva (platos y, si se quieren mostrar, precios).
-- Historia de la casa y año de apertura.
+Lista completa y estado de la última sesión en [SESION.md](SESION.md).
+
+- Confirmar el uso de las fotos tomadas de su web actual.
+- Vídeo original del hero (el actual está en YouTube, de la productora «Look Around»).
+- Fotos de platos en buena resolución; precios de la carta, si se quieren mostrar.
+- Razón social y CIF para el aviso legal.
 - Logo en vectorial (SVG); ahora es PNG de 780 px.
+- Historia de la casa y año de apertura.
 - Reconocimientos (Solete Repsol, reseñas): no se muestran hasta que el cliente lo confirme.
 
 ## Publicación

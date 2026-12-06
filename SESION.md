@@ -1,0 +1,56 @@
+# Sesión de trabajo · Los Santanales web
+
+Última actualización: 6 de diciembre de 2026.
+
+## Dónde está
+
+- Web publicada (demo): https://sendo407.github.io/los-santanales-web/
+- Repositorio (público): https://github.com/Sendo407/los-santanales-web
+- Cada push a `main` publica solo (GitHub Actions → Pages), en menos de un minuto.
+- En local: `npm run dev` (http://localhost:4321/) · `npm run build` · `npx astro preview`.
+
+## Decisiones tomadas (no reabrir sin el cliente)
+
+- Es una demo pero construida como la web final; destino: lossantanales.com.
+- Objetivo principal: SEO local («restaurante Guadarrama», «sierra de Guadarrama», comuniones, terraza).
+- Reservas solo por teléfono (918 54 28 15). Sin formulario ni sistema de reservas.
+- No mostrar Solete Repsol, reseñas ni puntuaciones hasta que el cliente lo confirme.
+- Diseño: el de Claude Design «Los Santanales — Web demo», versión oscura (negro + dorado #C6A66B, Cormorant Garamond + Jost). Elegante, poco texto, moderno y fluido. Skills: impeccable + emil-design-eng.
+- Regla de maquetación: ninguna sección ni foto puede ser más alta que una pantalla (`--section`, `--fit` en `global.css`).
+- Filas de fotos alineadas en rejilla (el escalonado se descartó por «descuadrado»).
+- Transiciones entre páginas con View Transitions nativas; sin router JS (el ClientRouter daba problemas al navegar).
+- No inventar historia, precios ni premios.
+
+## Hecho en esta sesión
+
+1. Web multipágina en Astro: Inicio, Carta (con Bodega), Espacios (con Galería), Grupos (con menú para grupos), Cómo llegar, Aviso legal, 404.
+2. SEO: título y descripción por página, canonical, sitemap, robots.txt, datos estructurados Restaurant (horario, dirección, imágenes 16:9/4:3/1:1) y Menu (carta + vinos), textos alternativos con «Guadarrama».
+3. Redirecciones desde las URLs de la web WordPress actual (`/carta-del-restaurante/`, `/el-restaurante/`, `/eventos-y-comuniones/`, `/nuestra-bodega/`, `/galeria/`, `/aviso-legal-y-politica-de-cookies/`, `/quieres-trabajar-con-nosotros/`).
+4. Contenido rescatado de lossantanales.com: fotos de barra, salón y terraza; carta completa transcrita de las cartas del salón; carta de vinos por D.O.; menú para grupos; textos «El mejor ambiente», «Nuestra oferta», «Servicio».
+5. Inicio: bloque tras el hero con los tres pilares; espacios en rejilla de 3 columnas (carrusel con flechas y barra de progreso en móvil).
+6. Carta: dos columnas en escritorio; foto final grande y centrada.
+7. Corregidos: fotos que no aparecían al cambiar de página (el recorte iba en el marco observado); menú móvil cerrado que bloqueaba todos los toques en móvil.
+
+## Pendiente del cliente
+
+- Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).
+- Vídeo del hero: el de la web actual está en YouTube y es de la productora «Look Around» (ID `SK-6SyqMZtc`). Pedir el archivo original; se puede poner en el hero con la foto de la barra como imagen de carga.
+- Fotos de platos en buena resolución (las de la web son de 720×300). Sesión de fotos profesional prevista.
+- Precios: ¿se muestran en la carta?
+- Aviso legal: razón social y CIF.
+- Logo en SVG (ahora PNG).
+- Historia de la casa / año de apertura (no hay página de historia para no inventar).
+- Solete Repsol y reseñas: confirmar si se muestran.
+
+## Siguientes pasos propuestos
+
+1. Seguir con los ajustes que pida el usuario sobre la demo (revisión de móvil hecha; queda repasar Cómo llegar y Aviso legal en detalle).
+2. Cuando el cliente apruebe: publicar en lossantanales.com (cambiar `SITE_URL` y `BASE_PATH` en `.github/workflows/deploy.yml` y añadir el dominio en Settings › Pages). Es lo que más acelera el posicionamiento: hoy el dominio tiene la web vieja con noindex.
+3. Alta en Google Search Console y envío del sitemap el mismo día del cambio de dominio.
+4. Ficha de Google Business coherente con la web (nombre, dirección, teléfono, horario y enlace).
+5. Opcional: actualizar las acciones del workflow (aviso de Node 20 obsoleto en GitHub Actions) e Impeccable a v4.13.2 (`npx impeccable update`).
+
+## Herramientas y notas técnicas
+
+- Capturas y mediciones con Playwright (`playwright-core` en devDependencies). Con `navigator.webdriver` la web desactiva animaciones de entrada y `?capture` oculta la barra de llamada; para probar como un visitante real, lanzar Chromium con `--disable-blink-features=AutomationControlled`.
+- `DESIGN.md` y `.impeccable/design.json` recogen el sistema visual; `PRODUCT.md` el contexto del producto.

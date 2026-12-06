@@ -38,7 +38,7 @@ A classic stone-house mesón in the centre of Guadarrama: product-led cooking, i
 
 - SEO is the primary requirement: semantic HTML, one H1 per page, meta titles/descriptions, canonical, Restaurant/LocalBusiness schema (address, phone, hours, menu), sitemap, descriptive alt text, optimized images, fast loading.
 - Call-to-action is phone only (plus "how to get there" via map). No forms that promise bookings.
-- Menu must be HTML text (not images). Prices and dish descriptions: undecided, pending client.
+- Menu must be HTML text (not images). The full carta, wine list and group menu were transcribed from the current site's menu images (2026); prices undecided, pending client.
 - Spanish only for now; English version possibly later.
 - Undecided / pending client: founding year and family history ("de Casado"), signature dishes list, prices, capacities, parking, group menu details, email on domain, real photography (a professional shoot is planned; placeholders until then).
 
@@ -53,7 +53,7 @@ A classic stone-house mesón in the centre of Guadarrama: product-led cooking, i
 ## Evidence on Hand
 
 - Real copy from the current site and the Claude Design demo (welcome text, spaces descriptions, gastronomy text, dishes named: solomillo de ternera, ensalada de ventresca, ponche segoviano).
-- No photography yet: placeholders until the shoot.
+- Photography: real photos of bar, dining room and terrace taken from the current site (pending client confirmation of use); dish photos there are too low-res. A professional shoot is still planned. Hero video on the current site is a YouTube video by a third-party producer: original file pending.
 - Do NOT use, until the client confirms: Guía Repsol Solete, review counts or ratings, press mentions, testimonials. Do not invent history, founding year, prices or awards.
 
 ## Product Principles
