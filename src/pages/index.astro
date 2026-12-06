@@ -15,6 +15,11 @@ import mesa from '../assets/photos/mesa-salon.jpg';
 import sierra from '../assets/photos/siete-picos.jpg';
 
 const base = import.meta.env.BASE_URL;
+const pilares = [
+  { t: 'El mejor ambiente', d: 'Hemos cuidado hasta el último detalle para que disfrutes de cada segundo en la casa.' },
+  { t: 'Nuestra oferta', d: 'Buscamos por todo el país la mejor calidad: quesos, jamones y encurtidos de lo mejor que hayas probado.' },
+  { t: 'Servicio', d: 'Los mejores cortadores de jamón y tiradores de cerveza, para que disfrutes aún más.' },
+];
 const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jabugo', 'Judiones de La Granja', 'Chuletón de vaca', 'Ponche segoviano'];
 ---
 <Base
@@ -41,8 +46,15 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
   </section>
 
   <section class="intro section wrap" aria-labelledby="intro-title">
-    <h2 id="intro-title" class="visually-hidden">La casa</h2>
-    <p class="lead">Buscamos por todo el país la mejor calidad: quesos, jamones y encurtidos, y cocina de siempre en el centro de Guadarrama.</p>
+    <h2 id="intro-title">Un referente entre los restaurantes de Guadarrama</h2>
+    <ul class="pillars">
+      {pilares.map((p) => (
+        <li>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="spaces wrap" aria-labelledby="spaces-title">
@@ -219,14 +231,40 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
 
   /* Intro */
   .intro {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    gap: clamp(48px, 7vw, 96px);
   }
-  .intro .lead {
-    max-width: 24ch;
-    text-align: center;
-    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.25rem);
-    line-height: 1.25;
+  .intro h2 {
+    max-width: 17ch;
+  }
+  .pillars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 64px);
+  }
+  .pillars li {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-gold);
+  }
+  .pillars h3 {
+    color: var(--ivory);
+    font-size: clamp(1.6rem, 1.35rem + 0.7vw, 2.1rem);
+  }
+  .pillars p {
+    color: var(--ivory-2);
+    max-width: 32ch;
+  }
+  @media (max-width: 799px) {
+    .pillars {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
   }
 
   /* Espacios */
@@ -236,7 +274,7 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    margin-bottom: clamp(40px, 6vw, 72px);
+    margin-bottom: min(clamp(32px, 5vw, 64px), 6svh);
   }
   .spaces-grid {
     display: grid;
@@ -258,10 +296,13 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     max-width: 32ch;
   }
   .s2 {
-    margin-top: clamp(40px, 8vw, 120px);
+    margin-top: min(clamp(32px, 6vw, 88px), 9svh);
   }
   .s3 {
-    margin-top: clamp(80px, 16vw, 240px);
+    margin-top: min(clamp(64px, 12vw, 176px), 14svh);
+  }
+  .space :global(.photo) {
+    max-height: 46svh;
   }
   @media (hover: hover) and (pointer: fine) {
     .space h3 {
@@ -278,6 +319,13 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     background: var(--ink-2);
     border-block: 1px solid var(--line-soft);
   }
+  .kitchen {
+    --kpad: min(var(--section), 11svh);
+    padding-block: var(--kpad);
+  }
+  .kitchen :global(.kitchen-photo) {
+    max-height: calc(100svh - 2 * var(--kpad) - 8px);
+  }
   .kitchen-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -286,14 +334,14 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
   }
   .dishes {
     list-style: none;
-    margin: clamp(28px, 4vw, 48px) 0 clamp(28px, 4vw, 40px);
+    margin: min(clamp(24px, 3vw, 40px), 4svh) 0 min(clamp(24px, 3vw, 36px), 4svh);
     padding: 0;
   }
   .dishes li {
     font-family: var(--serif);
-    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+    font-size: clamp(1.45rem, 1.2rem + 0.8vw, 1.95rem);
     line-height: 1.2;
-    padding-block: 16px;
+    padding-block: min(15px, 1.5svh);
     border-bottom: 1px solid var(--line-gold);
   }
   .dishes li:first-child {
@@ -303,12 +351,13 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
   /* Sierra */
   .sierra {
     position: relative;
-    min-height: clamp(520px, 80vh, 820px);
+    min-height: min(clamp(520px, 80vh, 820px), 100svh);
     display: flex;
     align-items: flex-end;
     isolation: isolate;
   }
   .sierra :global(.sierra-photo) {
+    max-height: none;
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -409,16 +458,50 @@ const destacados = ['Jamón ibérico de bellota', 'Croquetas de paletilla de Jab
     .visit-inner {
       grid-template-columns: 1fr;
     }
+    /* En móvil los espacios se deslizan en horizontal en vez de apilarse */
+    .spaces-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(78%, 340px);
+      gap: 16px;
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      scrollbar-width: none;
+    }
+    .spaces-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .space {
+      scroll-snap-align: start;
+    }
     .s2,
     .s3 {
-      margin-top: 24px;
+      margin-top: 0;
     }
     .space :global(.photo) {
-      aspect-ratio: 4 / 3 !important;
+      max-height: 48svh;
+    }
+    .kitchen-inner {
+      gap: 32px;
+    }
+    /* El mapa vive en Cómo llegar; en el móvil basta el botón de Google Maps */
+    .visit :global(.map) {
+      display: none;
     }
     .kitchen :global(.kitchen-photo) {
       order: -1;
-      aspect-ratio: 4 / 3 !important;
+      aspect-ratio: 16 / 10 !important;
+    }
+    .dishes {
+      margin-block: 20px 20px;
+    }
+    .dishes li {
+      font-size: 1.35rem;
+      padding-block: 11px;
     }
     .hero :global(.hero-status) {
       bottom: calc(var(--callbar, 0px) + 24px);

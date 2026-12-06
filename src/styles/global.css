@@ -24,7 +24,10 @@
 
   --gutter: clamp(20px, 5vw, 48px);
   --max: 1320px;
-  --section: clamp(96px, 14vw, 180px);
+  /* El aire vertical también escala con la altura de pantalla: ninguna sección debe pasar de una pantalla. */
+  --section: min(clamp(72px, 10vw, 140px), 14svh);
+  /* Alto máximo de una foto: lo visible bajo la cabecera. */
+  --fit: calc(100svh - var(--header-h) - 48px);
   --header-h: 76px;
 
   color-scheme: dark;
