@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
 import { carta, bodega, alergenos } from '../data/carta';
 import { site } from '../data/site';
 import barra from '../assets/photos/barra-jamones-ibericos.jpg';
@@ -25,6 +26,8 @@ const menuSchema = {
     },
   ],
 };
+const conFoto = carta.flatMap((s) => s.platos.filter((p) => p.foto).map((p, i) => ({ ...p, id: `foto-${s.id}-${i}` })));
+const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
 ---
 <Base
   title="Carta y bodega · Los Santanales, restaurante en Guadarrama"
@@ -45,9 +48,15 @@ const menuSchema = {
         <section id={s.id} class="sec" aria-labelledby={`${s.id}-t`}>
           <h2 id={`${s.id}-t`}>{s.titulo}</h2>
           <ul>
-            {s.platos.map((p, i) => (
+            {s.platos.map((p) => (
               <li>
-                <span class="name">{p.nombre}</span>
+                {p.foto ? (
+                  <button type="button" class="name dish" data-foto={fotoId(p.nombre)} aria-haspopup="dialog">
+                    {p.nombre}<Icon name="camera" class="dish-ico" /><span class="visually-hidden">. Ver foto</span>
+                  </button>
+                ) : (
+                  <span class="name">{p.nombre}</span>
+                )}
                 {p.nota && <span class="note">{p.nota}</span>}
               </li>
             ))}
@@ -71,6 +80,21 @@ const menuSchema = {
     </div>
   </div>
 
+  {conFoto.map((p) => (
+    <dialog class="dish-dialog" id={p.id} aria-label={p.nombre}>
+      <figure>
+        <Image src={p.foto!.src} alt={p.foto!.alt} widths={[640, 1000, 1400]} sizes="(min-width: 1000px) 900px, 100vw" loading="lazy" />
+        <figcaption>
+          <span class="dd-name">{p.nombre}</span>
+          {p.nota && <span class="note">{p.nota}</span>}
+        </figcaption>
+      </figure>
+      <form method="dialog">
+        <button class="dd-close" aria-label="Cerrar"><Icon name="close" /></button>
+      </form>
+    </dialog>
+  ))}
+
   <div class="wrap cta-photo">
     <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="16 / 9" sizes="(min-width: 1400px) 1320px, 100vw" position="50% 45%" />
   </div>
@@ -80,6 +104,26 @@ const menuSchema = {
     <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
   </section>
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('button.dish').forEach((btn) => {
+    const dialog = document.getElementById(btn.dataset.foto!) as HTMLDialogElement | null;
+    if (!dialog) return;
+    const img = dialog.querySelector('img');
+    // Se pide la foto en cuanto el visitante se acerca al plato, para que al abrir ya esté.
+    const preload = () => img?.setAttribute('loading', 'eager');
+    btn.addEventListener('pointerenter', preload, { once: true });
+    btn.addEventListener('focus', preload, { once: true });
+    btn.addEventListener('click', () => {
+      preload();
+      dialog.showModal();
+    });
+    // Pulsar fuera de la foto (en el fondo) la cierra.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>
 
 <style>
   .carta {
@@ -155,6 +199,155 @@ const menuSchema = {
     font-family: var(--serif);
     font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
     line-height: 1.2;
+  }
+  /* Plato con foto: el nombre se puede pulsar; un icono dorado lo anuncia. */
+  .dish {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    transition: color 200ms ease;
+  }
+  .dish:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+  .dish :global(.dish-ico) {
+    width: 0.8em;
+    height: 0.8em;
+    flex: none;
+    align-self: center;
+    color: var(--gold);
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .dish:hover {
+      color: var(--gold-hi);
+    }
+    .dish:hover :global(.dish-ico) {
+      transform: scale(1.12);
+    }
+  }
+  .dish:active :global(.dish-ico) {
+    transform: scale(0.92);
+  }
+
+  /* Ventana con la foto del plato */
+  .dish-dialog {
+    padding: 0;
+    border: 1px solid var(--line-gold);
+    background: var(--ink-2);
+    color: var(--ivory);
+    width: min(900px, calc(100vw - 2 * var(--gutter)));
+    max-width: none;
+    max-height: calc(100svh - 2 * var(--gutter));
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 240ms var(--ease-out),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .dish-dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .dish-dialog[open] {
+      opacity: 0;
+      transform: scale(0.96) translateY(8px);
+    }
+  }
+  .dish-dialog::backdrop {
+    background: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background 240ms ease,
+      backdrop-filter 240ms ease,
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .dish-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(6px);
+  }
+  @starting-style {
+    .dish-dialog[open]::backdrop {
+      background: rgb(0 0 0 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+  .dish-dialog figure {
+    margin: 0;
+    display: grid;
+  }
+  .dish-dialog img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100svh - 2 * var(--gutter) - 92px);
+    object-fit: cover;
+    background: var(--ink-3);
+  }
+  .dish-dialog figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding: 22px clamp(20px, 3vw, 32px) 24px;
+  }
+  .dd-name {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .dd-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(11 11 11 / 0.55);
+    backdrop-filter: blur(8px);
+    color: #f2eee6;
+    cursor: pointer;
+    transition: background 200ms ease, transform 160ms var(--ease-out);
+  }
+  .dd-close :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  @media (hover: hover) {
+    .dd-close:hover {
+      background: rgb(11 11 11 / 0.8);
+    }
+  }
+  .dd-close:active {
+    transform: scale(0.94);
+  }
+  .dd-close:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dish-dialog,
+    .dish-dialog[open] {
+      transform: none;
+    }
   }
   .note {
     font-size: 0.875rem;

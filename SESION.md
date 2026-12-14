@@ -1,13 +1,13 @@
 # Sesión de trabajo · Los Santanales web
 
-Última actualización: 6 de diciembre de 2026.
+Última actualización: 14 de diciembre de 2026.
 
 ## Dónde está
 
 - Web publicada (demo): https://sendo407.github.io/los-santanales-web/
 - Repositorio (público): https://github.com/Sendo407/los-santanales-web
 - Cada push a `main` publica solo (GitHub Actions → Pages), en menos de un minuto.
-- En local: `npm run dev` (http://localhost:4321/) · `npm run build` · `npx astro preview`.
+- En local: `npm run dev` (http://localhost:4321/; si el puerto está ocupado, `npx astro dev --port 4322`. Ojo: un `astro preview` viejo en 4321 sirve la versión compilada, no los cambios) · `npm run build` · `npx astro preview`.
 
 ## Decisiones tomadas (no reabrir sin el cliente)
 
@@ -50,6 +50,20 @@
 3. Alta en Google Search Console y envío del sitemap el mismo día del cambio de dominio.
 4. Ficha de Google Business coherente con la web (nombre, dirección, teléfono, horario y enlace).
 5. Opcional: actualizar las acciones del workflow (aviso de Node 20 obsoleto en GitHub Actions) e Impeccable a v4.13.2 (`npx impeccable update`).
+
+## Métricas «antes» (13 dic 2026)
+
+- Ver `METRICAS-ANTES.md`. La web actual tiene noindex desde 2023 o antes y solo Universal Analytics (muerto), así que no hay datos de tráfico. Hay que pedir al cliente las estadísticas de Google Business Profile y verificar Search Console antes del lanzamiento.
+- Para volver a medir: `node scripts/medir-rendimiento.mjs <url>`.
+- Documento para el cliente (Claude Docs): «Los Santanales · Punto de partida de la web» https://claude.ai/artifact/GjADRpTCHvFhmyAHVF1PQ7 — resumen, visibilidad, medición, velocidad, qué pedimos al cliente y cómo mediremos el después.
+- **Próxima sesión:** repasar juntos el informe y el documento, terminar de verlo todo y decidir si se hace commit de `METRICAS-ANTES.md` y `scripts/` (aún sin commit).
+
+## Foto al pulsar un plato de la carta (14 dic 2026) — en prueba
+
+- Al pulsar un plato con foto se abre una ventana (`<dialog>` nativo) con la foto, el nombre y la nota; se cierra con la X, Esc o pulsando fuera. El plato lleva un icono dorado de cámara.
+- De momento solo las **ostras francesas Gillardeau**. Foto provisional de Wikimedia Commons (CC0, sin GPS), anotada en `src/assets/photos/CREDITOS.md`; no se ha metido en los datos estructurados porque no es del restaurante.
+- Para añadir foto a otro plato: en `src/data/carta.ts`, importar la imagen y poner `foto: { src, alt }` en el plato. La página (`src/pages/carta.astro`) hace el resto.
+- **Próxima sesión:** que el usuario lo revise; decidir si se extiende a más platos y pedir al cliente las fotos reales de los platos.
 
 ## Herramientas y notas técnicas
 

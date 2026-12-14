@@ -1,6 +1,10 @@
 // Carta transcrita de las cartas del salón publicadas en lossantanales.com (2026).
 // Sin precios: pendiente de que el cliente decida si mostrarlos.
-export type Plato = { nombre: string; nota?: string };
+import type { ImageMetadata } from 'astro';
+import ostras from '../assets/photos/ostras-gillardeau.jpg';
+
+/** `foto`: si el plato la tiene, en la carta se puede pulsar para verla. */
+export type Plato = { nombre: string; nota?: string; foto?: { src: ImageMetadata; alt: string } };
 export type Seccion = { id: string; titulo: string; platos: Plato[] };
 
 export const carta: Seccion[] = [
@@ -8,7 +12,11 @@ export const carta: Seccion[] = [
     id: 'entrantes-frios',
     titulo: 'Entrantes fríos',
     platos: [
-      { nombre: 'Ostras francesas Gillardeau', nota: 'Por unidad' },
+      {
+        nombre: 'Ostras francesas Gillardeau',
+        nota: 'Por unidad',
+        foto: { src: ostras, alt: 'Ostras francesas Gillardeau sobre hielo con medio limón' },
+      },
       { nombre: 'Combinado de la casa', nota: 'Jamón, lomo y queso' },
       { nombre: 'Jamón ibérico de bellota' },
       { nombre: 'Lomo ibérico de bellota' },
