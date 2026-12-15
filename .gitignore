@@ -8,3 +8,7 @@ dist/
 .impeccable/questions/
 .impeccable/config.local.json
 reference/
+
+# graphify (local, no se publica)
+graphify-out/
+.claude/
