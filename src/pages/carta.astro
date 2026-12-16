@@ -253,6 +253,10 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
     opacity: 1;
     transform: none;
   }
+  .dish-dialog:not([open]),
+  .dish-dialog:not([open])::backdrop {
+    transition-duration: 180ms;
+  }
   @starting-style {
     .dish-dialog[open] {
       opacity: 0;

@@ -300,12 +300,21 @@ const carta = [
       background: rgba(245, 245, 245, 0.1);
     }
   }
+  .hbox a > :global(*),
+  .hbox-label {
+    transition: transform 160ms var(--ease-out);
+  }
+  .hbox a:active > :global(svg),
+  .hbox-tel:active,
+  .hbox-label:active {
+    transform: scale(0.97);
+  }
   .hbox a:active {
     background: rgba(245, 245, 245, 0.16);
   }
   :global(.js) .h-in {
-    animation: hero-in 1200ms var(--ease-out) both;
-    animation-delay: calc(var(--d, 0ms) + 250ms);
+    animation: hero-in 1000ms var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + 120ms);
   }
   @keyframes hero-in {
     from {
@@ -415,7 +424,7 @@ const carta = [
   .slides {
     display: flex;
     height: 100%;
-    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform 450ms var(--ease-out);
   }
   .slides :global(img) {
     flex: 0 0 100%;
@@ -564,7 +573,10 @@ const carta = [
     font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
     font-weight: 300;
     text-decoration: none;
-    transition: background-color 350ms ease, padding 350ms var(--ease-out), color 250ms ease;
+    transition: background-color 240ms ease, color 200ms ease;
+  }
+  .mrow span {
+    transition: transform 240ms var(--ease-out);
   }
   .mrow:first-child {
     border-top: 1px solid var(--line);
@@ -574,12 +586,14 @@ const carta = [
     height: 18px;
     flex: none;
     color: var(--accent);
-    transition: transform 350ms var(--ease-out);
+    transition: transform 240ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
     .mrow:hover {
       background: var(--tint);
-      padding-left: 14px;
+    }
+    .mrow:hover span {
+      transform: translateX(14px);
     }
     .mrow:hover :global(svg) {
       transform: translateX(4px);

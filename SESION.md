@@ -55,6 +55,8 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
   - Arreglado en local (sin subir): botón de llamar granate (`.btn--primary` apuntaba a `--accent` desde la ronda 1, también en la web publicada), foto 2 del salón en blanco (recorte en `.sl-frame`), «Abierto ahora» bajo la caja de la portada, número visible en el botón Reserva ≥1180 px, barra de llamar móvil oculta mientras se ve la caja, Gastronomía a todo el ancho, carta con sus 7 secciones reales y texto propio, rótulos 0.75rem y enlaces 0.8125rem, texto secundario a 400, velo de portada más ligero, bienvenida con menos espaciado en móvil, La carta más baja en móvil, `text-wrap: pretty`, Siete Picos menos gris, DESIGN.md regenerado.
   - No cerrado el informe de la crítica: F4 y F7 (final del inicio) quedan abiertos por decisión del usuario.
 
+- emil-design-eng (16 dic, en local hasta revisión): animaciones solo con transform/opacity (filas de la carta, enlaces del menú móvil, logo al bajar), menú móvil con curva de iOS y cierre más rápido que la apertura, escalonado más corto, entrada de la portada y fotos más ágiles, carrusel 450ms, respuesta al pulsar en enlaces y caja de la portada, ventana de plato cierra en 180ms, barra de llamar sin desplazamiento con movimiento reducido.
+
 ## Pendiente del cliente
 
 - Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).
