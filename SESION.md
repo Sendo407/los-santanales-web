@@ -85,7 +85,36 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
 - Carrusel de platos (16 dic, en local): justo debajo de Gastronomía, tira con desplazamiento nativo e imán (dedo, trackpad, teclado), flechas solo con ratón y barra de progreso. 5 fotos de la web actual (`src/assets/photos/platos/`, 720×300, en CREDITOS.md): tarjetas de máx. 560 px para que no se pixelen. Sin nombres de plato bajo las fotos para no inventar; añadirlos cuando el cliente confirme qué plato es cada uno. Sustituir por la sesión profesional.
 - Gastronomía + carrusel (16 dic, en local, en prueba): bordes de la foto fundidos con el fondo de página (`--page` en `global.css`, que `.on-dark` no pisa; en modo día se descartó el fundido a blanco por quedar gris: la foto mantiene bordes limpios con viñeteado interior, `box-shadow: inset`). El carrusel sube y queda montado sobre el borde inferior (`--overlap`, ~55 % de la altura de la tarjeta), con sombra en las tarjetas.
 - La carta → Celebraciones (16 dic, en local): la banda de La carta tenía altura fija de 680 px y su texto (7 filas) medía 787: se desbordaba y dejaba ~20 px de separación. Ahora es `min-height` y, en portátiles de ≤820 px de alto, filas más compactas; cabe en una pantalla en 1024×700, 1280×720, 1366×768, 1280×800 y 1440×900. Separación con Celebraciones: 126 px (la normal entre secciones).
-- Siguiente después de break-ui: design:accessibility-review y marketing:seo-audit.
+- **Publicado el 16 dic (commit c1cce7d)**: todo lo anterior está en la web de la demo.
+- Siguiente: design:accessibility-review. El SEO ya tiene análisis (abajo).
+
+## Análisis SEO (16 dic 2026) — pendiente de trabajar en la próxima sesión
+
+Documento completo (Claude Docs, editable, con tareas para marcar): «Los Santanales · Análisis SEO de la web» https://claude.ai/artifact/KRShEKdPJZfwdSdRBiRUaE
+
+Resumen: base técnica muy bien; lo que frena está fuera de la web (dominio con la web vieja en noindex, ficha de Google, reseñas, directorios).
+
+Problemas:
+| Página | Problema | Gravedad | Arreglo |
+|---|---|---|---|
+| Todo el dominio | lossantanales.com sigue con la web vieja en noindex | Crítica | Publicar en el dominio + Search Console el mismo día |
+| Datos de contacto | Dirección sin número («C/ Recaredo Collar») | Alta | Pedir el número; igual que en la ficha de Google |
+| 404 | Indexable, canonical a /404/ | Media | noindex |
+| Inicio, Carta, Grupos | Descripciones de 177–197 caracteres (se cortan ~155) | Media | Acortar |
+| Datos estructurados | Faltan coordenadas y rango de precios | Media | Coordenadas ya; precio cuando confirme el cliente |
+| Inicio, Grupos | Títulos de 70 caracteres (~60) | Baja | Acortar |
+| Cómo llegar, Espacios | ~180 palabras; Cómo llegar sin subtítulos | Baja | Aparcamiento, desde Madrid, desde las rutas |
+
+Competencia («restaurante Guadarrama»): no domina nadie; directorios (TripAdvisor, Gastroranking, Trip.com) y Ruge (Michelin), Sala, La Chimenea, El Madrileño, Carande. Los Santanales solo sale por Guía del Ocio. Comuniones: casi sin competencia (Asador de Esther en Bodas.net).
+
+Búsquedas objetivo: restaurante Guadarrama (Inicio + ficha) · comuniones Guadarrama (Grupos, oportunidad alta) · comida de empresa / cena de Navidad Guadarrama (Grupos) · restaurante con terraza Guadarrama (Espacios) · dónde comer después de Siete Picos / La Jarosa (Cómo llegar) · ibéricos / jamón ibérico Guadarrama (Carta) · judiones / croquetas Guadarrama (Carta).
+
+Plan:
+- Esta semana (web, <1 h): noindex en 404; acortar descripciones y títulos; coordenadas en datos estructurados.
+- Al publicar: dominio + Search Console + sitemap; ficha de Google Business coherente con la web; pedir reseñas.
+- Trimestre: reforzar Grupos para comuniones (aforo, menú, temporada, preguntas); ampliar Cómo llegar; revisar NAP en TripAdvisor, Gastroranking, Guía del Ocio, Bodas.net, Páginas Amarillas.
+
+Del cliente: número de la calle, acceso a la ficha de Google, rango de precios, aforo y menú de comuniones, fechas de festivos abiertos y vacaciones.
 
 ## Pendiente del cliente
 
