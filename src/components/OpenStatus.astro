@@ -3,40 +3,79 @@ import { site } from '../data/site';
 interface Props { class?: string }
 const { class: cls } = Astro.props;
 ---
-<p class:list={['open-status', cls]} data-open-status data-days={site.openDays.join(',')}>
+<p
+  class:list={['open-status', cls]}
+  data-open-status
+  data-days={site.openDays.join(',')}
+  data-opens={site.opens}
+  data-closes={site.closes}
+  data-open-dates={site.openDates.join(',')}
+  data-closed-dates={site.closedDates.join(',')}
+>
   <span class="dot" aria-hidden="true"></span>
   <span data-label>{site.hoursText}</span>
 </p>
 
 <script>
+  const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const list = (v?: string) => (v ? v.split(',').filter(Boolean) : []);
+  const mins = (hhmm: string) => {
+    const [h, m] = hhmm.split(':').map(Number);
+    return h * 60 + (m || 0);
+  };
+  const iso = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  function now() {
+    // Solo desarrollo: ?now=2026-12-21T13:00 simula otra hora (break-ui).
+    const fake = import.meta.env.DEV ? new URLSearchParams(location.search).get('now') : null;
+    return fake ? new Date(fake) : new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+  }
+
   function update() {
-    const days = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-    const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Madrid' }));
+    const t = now();
     document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
-      const open = (el.dataset.days ?? '').split(',').map(Number);
       const label = el.querySelector('[data-label]');
       if (!label) return;
-      const d = now.getDay();
-      const h = now.getHours();
+      const days = list(el.dataset.days).map(Number);
+      const openDates = list(el.dataset.openDates);
+      const closedDates = list(el.dataset.closedDates);
+      const opens = el.dataset.opens ?? '12:00';
+      const closes = el.dataset.closes ?? '24:00';
+      const isOpenDay = (d: Date) =>
+        !closedDates.includes(iso(d)) && (openDates.includes(iso(d)) || days.includes(d.getDay()));
+
+      const m = t.getHours() * 60 + t.getMinutes();
       let text: string;
       let state: string;
-      if (open.includes(d) && h >= 12) {
-        text = 'Abierto ahora · hasta las 24:00';
+      if (isOpenDay(t) && m >= mins(opens) && m < mins(closes)) {
+        text = `Abierto ahora · hasta las ${closes}`;
         state = 'open';
-      } else if (open.includes(d)) {
-        text = 'Hoy abrimos a las 12:00';
+      } else if (isOpenDay(t) && m < mins(opens)) {
+        text = `Hoy abrimos a las ${opens}`;
         state = 'later';
       } else {
-        let n = 1;
-        while (!open.includes((d + n) % 7) && n < 7) n++;
-        text = `Hoy cerrado · abrimos el ${days[(d + n) % 7]} a las 12:00`;
+        const next = new Date(t);
+        let n = 0;
+        do {
+          next.setDate(next.getDate() + 1);
+          n++;
+        } while (!isOpenDay(next) && n < 60);
+        const when = n === 1 ? 'mañana' : n < 7 ? `el ${DAYS[next.getDay()]}` : `el ${next.getDate()}/${next.getMonth() + 1}`;
+        text = `${isOpenDay(t) ? 'Ya hemos cerrado' : 'Hoy cerrado'} · abrimos ${when} a las ${opens}`;
         state = 'closed';
       }
       label.textContent = text;
       el.dataset.state = state;
     });
   }
+
   update();
+  // Se recalcula cada minuto y al volver a la pestaña (p. ej. pasada la medianoche).
+  setInterval(update, 60_000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') update();
+  });
 </script>
 
 <style>

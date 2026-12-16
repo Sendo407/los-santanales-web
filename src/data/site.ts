@@ -1,4 +1,6 @@
-export const site = {
+import { worstSite } from './worst';
+
+const demoSite = {
   name: 'Los Santanales de Casado',
   shortName: 'Los Santanales',
   tagline: 'Trato y comida exquisitos',
@@ -22,7 +24,16 @@ export const site = {
   hoursText: 'Miércoles a domingo, de 12:00 a 24:00',
   closedText: 'Lunes y martes cerrado',
   holidaysText: 'Abrimos festivos y vísperas de festivo.',
+  // Excepciones al horario, en formato AAAA-MM-DD (hora de Madrid). Hay que mantenerlas a mano.
+  // Festivos que caen en lunes o martes y en los que abrimos:
+  openDates: [] as string[],
+  // Días de vacaciones o cierre puntual:
+  closedDates: [] as string[],
 };
+
+/** Solo en desarrollo con PUBLIC_DATA=worst se sustituyen los datos (break-ui). */
+const worst = import.meta.env.DEV && import.meta.env.PUBLIC_DATA === 'worst';
+export const site = worst ? { ...demoSite, ...worstSite } : demoSite;
 
 export const nav = [
   { href: 'carta/', label: 'Carta' },

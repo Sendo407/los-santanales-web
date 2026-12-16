@@ -7,13 +7,16 @@ import { Image } from 'astro:assets';
 import { carta, bodega, alergenos } from '../data/carta';
 import barra from '../assets/photos/barra-jamones-ibericos.jpg';
 
+// Una sección sin platos no se muestra (ni en el índice ni en los datos estructurados).
+const secciones = carta.filter((s) => s.platos.length > 0);
+
 const menuSchema = {
   '@context': 'https://schema.org',
   '@type': 'Menu',
   name: 'Carta de Los Santanales',
   inLanguage: 'es',
   hasMenuSection: [
-    ...carta.map((s) => ({
+    ...secciones.map((s) => ({
       '@type': 'MenuSection',
       name: s.titulo,
       hasMenuItem: s.platos.map((p) => ({ '@type': 'MenuItem', name: p.nombre, ...(p.nota ? { description: p.nota } : {}) })),
@@ -21,11 +24,11 @@ const menuSchema = {
     {
       '@type': 'MenuSection',
       name: 'Bodega',
-      hasMenuItem: bodega.flatMap((d) => d.vinos.map((v) => ({ '@type': 'MenuItem', name: v, description: `D.O. ${d.do}` }))),
+      hasMenuItem: bodega.flatMap((d) => d.vinos.map((v) => ({ '@type': 'MenuItem', name: v, description: d.do }))),
     },
   ],
 };
-const conFoto = carta.flatMap((s) => s.platos.filter((p) => p.foto).map((p, i) => ({ ...p, id: `foto-${s.id}-${i}` })));
+const conFoto = secciones.flatMap((s) => s.platos.filter((p) => p.foto).map((p, i) => ({ ...p, id: `foto-${s.id}-${i}` })));
 const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
 ---
 <Base
@@ -38,12 +41,12 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
   <div class="wrap carta">
     <nav class="toc" aria-label="Secciones de la carta">
       <ul>
-        {carta.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
+        {secciones.map((s) => <li><a href={`#${s.id}`}>{s.titulo}</a></li>)}
         <li><a href="#bodega">Bodega</a></li>
       </ul>
     </nav>
     <div class="sections">
-      {carta.map((s) => (
+      {secciones.map((s) => (
         <section id={s.id} class="sec" aria-labelledby={`${s.id}-t`}>
           <h2 id={`${s.id}-t`}>{s.titulo}</h2>
           <ul>
@@ -67,7 +70,7 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
         <dl class="wines">
           {bodega.map((d) => (
             <div>
-              <dt>D.O. {d.do}</dt>
+              <dt>{d.do}</dt>
               <dd>{d.vinos.join(' · ')}</dd>
             </div>
           ))}
@@ -166,12 +169,12 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
     margin: 0;
     padding: 0;
   }
+  /* La nota va siempre debajo del nombre, sea corta o larga. */
   .sec li {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
     padding: min(16px, 1.7svh) 0;
     border-bottom: 1px solid var(--line-accent);
   }

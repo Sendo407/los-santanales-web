@@ -7,7 +7,7 @@ import ostras from '../assets/photos/ostras-gillardeau.jpg';
 export type Plato = { nombre: string; nota?: string; foto?: { src: ImageMetadata; alt: string } };
 export type Seccion = { id: string; titulo: string; platos: Plato[] };
 
-export const carta: Seccion[] = [
+const demoCarta: Seccion[] = [
   {
     id: 'entrantes-frios',
     titulo: 'Entrantes fríos',
@@ -108,7 +108,7 @@ export const carta: Seccion[] = [
 
 export type Vino = { do: string; vinos: string[] };
 
-export const bodega: Vino[] = [
+const demoBodega: Vino[] = [
   { do: 'Castilla-La Mancha', vinos: ['El Vínculo'] },
   { do: 'Castilla y León', vinos: ['Abadía Retuerta Selección Especial', 'Mauro'] },
   { do: 'Somontano', vinos: ['Enate Crianza', 'Viñas del Vero Gewürztraminer'] },
@@ -124,7 +124,7 @@ export const alergenos =
   'Todos los platos pueden contener trazas de cereales con gluten, huevo, pescado, soja, leche, cacahuetes, frutos secos, apio, mostaza, sésamo, crustáceos, moluscos, altramuces y sulfitos. Pregúntanos por los alérgenos de cada plato.';
 
 /** Menú para grupos (cartel "Menú para Grupos" de la web actual). */
-export const menuGrupos = {
+const demoMenuGrupos = {
   platos: [
     'Matrimonio de boquerón con anchoa',
     'Croquetas de paletilla',
@@ -139,3 +139,10 @@ export const menuGrupos = {
   ],
   nota: 'Bebidas incluidas durante 2 horas desde la hora de la reserva.',
 };
+
+/** Solo en desarrollo con PUBLIC_DATA=worst se sustituyen los datos (break-ui). */
+import { worstCarta, worstBodega, worstMenuGrupos } from './worst';
+const worst = import.meta.env.DEV && import.meta.env.PUBLIC_DATA === 'worst';
+export const carta = worst ? worstCarta : demoCarta;
+export const bodega = worst ? worstBodega : demoBodega;
+export const menuGrupos = worst ? worstMenuGrupos : demoMenuGrupos;

@@ -1,0 +1,64 @@
+---
+// SOLO DESARROLLO (break-ui). Base.astro lo incluye solo con import.meta.env.DEV.
+const worst = import.meta.env.PUBLIC_DATA === 'worst';
+const path = Astro.url.pathname;
+const times = [
+  ['Ahora', ''],
+  ['Lun. festivo 13:00', '2026-12-07T13:00'],
+  ['Mar. 22:00', '2026-12-15T22:00'],
+  ['Dom. 00:30', '2026-12-20T00:30'],
+  ['Mié. 11:59', '2026-12-16T11:59'],
+];
+---
+<nav class="dt" aria-label="Datos de prueba (solo desarrollo)">
+  <div class="seg">
+    <a href={`http://localhost:4322${path}`} class:list={{ on: !worst }}>Demo data</a>
+    <a href={`http://localhost:4323${path}`} class:list={{ on: worst }}>Worst case</a>
+  </div>
+  <div class="seg" data-times>
+    {times.map(([l, v]) => <a href={v ? `?now=${v}` : '?'} data-now={v}>{l}</a>)}
+  </div>
+</nav>
+<script>
+  const now = new URLSearchParams(location.search).get('now') ?? '';
+  document.querySelectorAll<HTMLAnchorElement>('[data-times] a').forEach((a) => {
+    if ((a.dataset.now ?? '') === now) a.classList.add('on');
+  });
+</script>
+<style>
+  .dt {
+    position: fixed;
+    left: 50%;
+    bottom: 96px;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: max-content;
+    max-width: calc(100vw - 16px);
+    font: 500 11px/1 system-ui, sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: #d9d9d9;
+  }
+  .seg a {
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: #333;
+    text-decoration: none;
+  }
+  .seg a.on {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+</style>

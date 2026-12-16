@@ -8,7 +8,6 @@ import OpenStatus from '../components/OpenStatus.astro';
 import { site } from '../data/site';
 import logo from '../assets/brand/logo-blanco.png';
 import heroImg from '../assets/photos/barra-restaurante-guadarrama.jpg';
-import sierra from '../assets/photos/siete-picos.jpg';
 import barra from '../assets/photos/canas-cerveza.jpg';
 import salon from '../assets/photos/salon-comedor.jpg';
 import salon2 from '../assets/photos/salon-comedor-2.jpg';
@@ -16,8 +15,22 @@ import terraza from '../assets/photos/terraza-interior.jpg';
 import jamones from '../assets/photos/barra-jamones-ibericos.jpg';
 import mesa from '../assets/photos/mesa-salon.jpg';
 import escalera from '../assets/photos/salon-escalera.jpg';
+import solomillo from '../assets/photos/platos/solomillo.jpg';
+import pimientos from '../assets/photos/platos/pimientos-ventresca.jpg';
+import postrePlancha from '../assets/photos/platos/postre-plancha.jpg';
+import ensalada from '../assets/photos/platos/ensalada-ventresca.jpg';
+import postreCopa from '../assets/photos/platos/postre-copa.jpg';
 
 const base = import.meta.env.BASE_URL;
+
+// Fotos de platos de la web actual (720×300). Provisionales hasta la sesión de fotos profesional.
+const platos = [
+  { src: solomillo, alt: 'Solomillo a la plancha con sal en escamas, patatas fritas y pimientos de Padrón' },
+  { src: pimientos, alt: 'Pimientos rojos asados con ventresca, cebolla y aceitunas' },
+  { src: postrePlancha, alt: 'Postre casero tostado a la plancha con hilo de chocolate' },
+  { src: ensalada, alt: 'Ensalada de ventresca con pimientos asados y piparras' },
+  { src: postreCopa, alt: 'Postre en copa con nata y sirope de chocolate' },
+];
 const carta = [
   { label: 'Entrantes fríos', href: 'carta/#entrantes-frios' },
   { label: 'Ensaladas', href: 'carta/#ensaladas' },
@@ -41,18 +54,16 @@ const carta = [
     <p class="hero-place caps h-in" style="--d:0ms">Restaurante en Guadarrama</p>
     <Image class="hero-logo h-in" style="--d:120ms" src={logo} alt="" width={600} densities={[1, 1.5]} loading="eager" />
     <div class="hero-foot h-in" style="--d:320ms">
-    <div class="hbox">
-      <a href={site.phoneHref} class="hbox-label">Reserva</a>
+    <a href={site.phoneHref} class="hbox" aria-label={`Reserva: llamar al ${site.phone}`}>
+      <span class="hbox-label">Reserva</span>
       <span class="hbox-sep" aria-hidden="true"></span>
-      <a href={site.phoneHref} class="hbox-tel" aria-label={`Llamar al ${site.phone}`}><Icon name="phone" />{site.phone}</a>
-    </div>
+      <span class="hbox-tel"><Icon name="phone" />{site.phone}</span>
+    </a>
     <OpenStatus class="hero-status" />
     </div>
   </section>
 
-  <section class="welcome on-dark" aria-labelledby="welcome-title">
-    <Photo class="welcome-photo" src={sierra} alt="Granito de Siete Picos, en la Sierra de Guadarrama" ratio="auto" sizes="100vw" position="30% 65%" />
-    <div class="welcome-veil" aria-hidden="true"></div>
+  <section class="welcome" aria-labelledby="welcome-title">
     <div class="welcome-text wrap">
       <span class="rule" aria-hidden="true"></span>
       <h2 id="welcome-title" class="caps">Ibéricos y cocina de la Sierra de Madrid<br />en el corazón de Guadarrama</h2>
@@ -109,6 +120,23 @@ const carta = [
       <h2 id="kitchen-title">Gastronomía</h2>
       <p class="lead">Ibéricos, quesos, jamones y encurtidos que buscamos por todo el país para traerlos a nuestra mesa.</p>
       <p class="kitchen-dishes">Cocina de producto, tapeo y platos de siempre: el solomillo, los judiones de La Granja, las croquetas de paletilla de Jabugo o el ponche segoviano.</p>
+    </div>
+  </section>
+
+  <section class="dishes" aria-label="Algunos de nuestros platos" data-reel>
+    <div class="reel" data-track tabindex="0" role="group" aria-roledescription="carrusel" aria-label="Fotos de platos">
+      {platos.map((p, k) => (
+        <figure class="reel-item" aria-label={`Foto ${k + 1} de ${platos.length}`}>
+          <Image src={p.src} alt={p.alt} widths={[480, 720]} sizes="(min-width: 900px) 560px, 84vw" loading="lazy" />
+        </figure>
+      ))}
+    </div>
+    <div class="wrap reel-ctrl">
+      <span class="reel-progress" aria-hidden="true"><span data-progress></span></span>
+      <div class="reel-btns">
+        <button class="reel-btn" type="button" data-step="-1" aria-label="Fotos anteriores"><Icon name="arrow" class="flip" /></button>
+        <button class="reel-btn" type="button" data-step="1" aria-label="Fotos siguientes"><Icon name="arrow" /></button>
+      </div>
     </div>
   </section>
 
@@ -199,6 +227,32 @@ const carta = [
       x0 = y0 = null;
     }, { passive: true });
   });
+  // Carrusel de platos: desplazamiento nativo con imán (dedo, trackpad, teclado) y flechas.
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('[data-track]')!;
+    const bar = el.querySelector<HTMLElement>('[data-progress]');
+    const [prev, next] = el.querySelectorAll<HTMLButtonElement>('[data-step]');
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const f = max > 0 ? track.scrollLeft / max : 1;
+      // La barra arranca con el trozo visible y se llena al llegar al final.
+      const seen = track.clientWidth / track.scrollWidth;
+      if (bar) bar.style.transform = `scaleX(${seen + (1 - seen) * f})`;
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > max - 4;
+    };
+    el.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const item = track.querySelector<HTMLElement>('.reel-item');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = item ? item.offsetWidth + gap : track.clientWidth;
+        track.scrollBy({ left: Number(b.dataset.step) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }),
+    );
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  });
 </script>
 
 <style>
@@ -266,20 +320,24 @@ const carta = [
     color: var(--fg);
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
   }
+  /* Un solo botón: toda la caja llama, aunque se vea partida en «Reserva | teléfono». */
   .hbox {
     display: flex;
     align-items: stretch;
+    min-height: 52px;
     border: 1px solid var(--fg);
+    color: var(--fg);
+    text-decoration: none;
     white-space: nowrap;
+    transition:
+      background-color 300ms ease,
+      transform 160ms var(--ease-out);
   }
-  .hbox a {
+  .hbox-label,
+  .hbox-tel {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 52px;
-    color: var(--fg);
-    text-decoration: none;
-    transition: background-color 300ms ease;
   }
   .hbox-label {
     padding: 0 40px;
@@ -305,20 +363,12 @@ const carta = [
     background: color-mix(in srgb, var(--fg) 50%, transparent);
   }
   @media (hover: hover) and (pointer: fine) {
-    .hbox a:hover {
+    .hbox:hover {
       background: rgba(245, 245, 245, 0.1);
     }
   }
-  .hbox a > :global(*),
-  .hbox-label {
-    transition: transform 160ms var(--ease-out);
-  }
-  .hbox a:active > :global(svg),
-  .hbox-tel:active,
-  .hbox-label:active {
+  .hbox:active {
     transform: scale(0.97);
-  }
-  .hbox a:active {
     background: rgba(245, 245, 245, 0.16);
   }
   :global(.js) .h-in {
@@ -337,31 +387,12 @@ const carta = [
     }
   }
 
-  /* Bienvenida */
+  /* Bienvenida: fondo liso tras la foto de la portada. */
   .welcome {
-    position: relative;
-    isolation: isolate;
     display: grid;
     place-items: center;
-    min-height: min(560px, 80svh);
     padding-block: var(--section);
     text-align: center;
-  }
-  .welcome :global(.welcome-photo) {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    max-height: none;
-    aspect-ratio: auto !important;
-  }
-  .welcome :global(.welcome-photo img) {
-    filter: grayscale(0.15) sepia(0.18) brightness(0.92);
-  }
-  .welcome-veil {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: rgba(0, 0, 0, 0.6);
   }
   .welcome-text {
     display: flex;
@@ -514,13 +545,35 @@ const carta = [
   }
 
   /* Gastronomía: la única escena a todo el ancho entre las filas; texto abajo a la izquierda. */
+  /* El carrusel de platos se monta sobre el borde inferior: la sección reserva ese hueco abajo. */
+  .kitchen,
+  .dishes {
+    --overlap: calc(min(84vw, 560px) * 5 / 12 * 0.55);
+  }
   .kitchen {
     position: relative;
     isolation: isolate;
     display: flex;
     align-items: flex-end;
     min-height: min(680px, calc(100svh - var(--header-h)));
-    padding-block: var(--section);
+    padding-block: var(--section) calc(var(--overlap) + min(clamp(40px, 5vw, 64px), 6svh));
+  }
+  /* Bordes en sombra: la foto se funde con el fondo de la página arriba, abajo y a los lados. */
+  .kitchen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, var(--page) 0%, transparent 22%, transparent 62%, var(--page) 100%),
+      linear-gradient(90deg, var(--page) 0%, transparent 14%, transparent 86%, var(--page) 100%);
+  }
+  /* En modo día una foto oscura fundida a blanco queda gris: la foto mantiene sus bordes
+     y la sombra va hacia dentro (viñeteado). */
+  :global([data-theme='light']) .kitchen::after {
+    background: none;
+    box-shadow: inset 0 0 clamp(60px, 9vw, 140px) clamp(10px, 2vw, 30px) rgba(0, 0, 0, 0.6);
   }
   .kitchen :global(.kitchen-photo) {
     position: absolute;
@@ -552,12 +605,122 @@ const carta = [
     font-weight: 400;
   }
 
+  /* Carrusel de platos: tira que sale del margen izquierdo del texto y se corta en el borde derecho.
+     Las fotos son de 720 px: las tarjetas no pasan de 560 px para que no se vean pixeladas. */
+  .dishes {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--overlap));
+    padding-bottom: var(--section);
+  }
+  .reel {
+    --start: max(var(--gutter), env(safe-area-inset-left, 0px), (100% - var(--max)) / 2 + var(--gutter));
+    display: flex;
+    gap: clamp(12px, 1.4vw, 20px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--start);
+    padding-inline: var(--start) var(--gutter);
+    padding-block: 0 48px;
+    margin-bottom: -48px;
+    scrollbar-width: none;
+  }
+  .reel::-webkit-scrollbar {
+    display: none;
+  }
+  .reel:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 6px;
+  }
+  .reel-item {
+    flex: 0 0 min(84vw, 560px);
+    aspect-ratio: 12 / 5;
+    margin: 0;
+    overflow: hidden;
+    scroll-snap-align: start;
+    background: var(--ink-3);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.55);
+  }
+  .reel-item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .reel-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .reel-progress {
+    flex: 1;
+    max-width: 240px;
+    height: 1px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .reel-progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out);
+  }
+  .reel-btns {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .reel-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    transition: opacity 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+  }
+  .reel-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  .reel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .reel-btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .reel-btn :global(.flip) {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-btn:hover:not(:disabled) {
+      border-color: var(--fg);
+    }
+  }
+  /* En el móvil se desliza con el dedo: las flechas sobran. */
+  @media (pointer: coarse) {
+    .reel-btns {
+      display: none;
+    }
+    .reel-progress {
+      max-width: none;
+    }
+  }
+
   /* La carta: foto a media pantalla y el índice de secciones como filas. */
   .menu-band {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: min(680px, calc(100svh - var(--header-h)));
-    min-height: 520px;
+    /* Altura mínima, no fija: con siete filas el texto no cabía en 680 px, se salía por abajo
+       y se comía la separación con Celebraciones. */
+    min-height: min(680px, calc(100svh - var(--header-h)));
   }
   .menu-band :global(.menu-photo) {
     height: 100%;
@@ -612,6 +775,19 @@ const carta = [
   }
   .mrow:active {
     background: var(--tint);
+  }
+  /* Portátiles de poca altura: filas más compactas para que La carta quepa en una pantalla. */
+  @media (min-width: 56.25em) and (max-height: 820px) {
+    .menu-text {
+      padding-block: 28px;
+    }
+    .menu-text > p {
+      margin: 12px 0 20px;
+    }
+    .mrow {
+      padding-block: min(14px, 1.6svh);
+      font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem);
+    }
   }
 
   /* Contacto: mismo fondo que Celebraciones, así que un solo hueco entre ambas. */

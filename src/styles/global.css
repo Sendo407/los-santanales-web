@@ -74,6 +74,14 @@
   color-scheme: light;
 }
 
+/* Color real del fondo de la página. .on-dark no lo pisa: sirve para fundir una foto con la página en ambos modos. */
+:root {
+  --page: #0b0b0b;
+}
+:root[data-theme='light'] {
+  --page: #ffffff;
+}
+
 /* El color de texto se hereda ya calculado del body: hay que volver a fijarlo en las zonas forzadas a oscuro. */
 .on-dark {
   color: var(--fg);
@@ -113,7 +121,7 @@ summary,
    Los enlaces de teléfono y dirección sí se pueden copiar: son contenido. */
 button,
 .btn,
-.hbox-label {
+.hbox {
   -webkit-user-select: none;
   user-select: none;
 }
@@ -281,7 +289,9 @@ li {
   justify-content: center;
   gap: 12px;
   min-height: 52px;
-  padding: 0 32px;
+  max-width: 100%;
+  /* En pantallas de 320 px el padding se reduce para que el botón no desborde. */
+  padding: 0 clamp(18px, 6vw, 32px);
   background: var(--btn-bg);
   color: var(--btn-fg);
   border: 1px solid var(--btn-bd);

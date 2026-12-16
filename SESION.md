@@ -59,6 +59,34 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
 
 - mobile-native (16 dic, en local hasta revisión): sin destello gris al tocar, toque inmediato (`touch-action: manipulation`), texto de botones no seleccionable (teléfono y dirección sí), márgenes que respetan la muesca en horizontal (cabecera, menú, barra de llamar, `.wrap`), carrusel que solo cambia con gesto horizontal (`pan-y` + comprobación dx>dy), página bloqueada con la foto de un plato abierta. Ya estaba bien: hover solo con ratón, `svh`, `viewport-fit=cover`, zona inferior del iPhone, bloqueo de scroll del menú, theme-color por tema.
 
+- break-ui (16 dic, SIN ARREGLAR, sesión cerrada aquí). Montaje solo de desarrollo, sin commit: `src/data/worst.ts` (datos extremos), `src/components/dev/DataToggle.astro` (selector Demo/Worst case + horas simuladas) y ganchos en `site.ts`, `carta.ts`, `OpenStatus.astro` (`?now=`) y `Base.astro`. El build de producción no los incluye. Para verlo: `npx astro dev --port 4322` y `PUBLIC_DATA=worst npx astro dev --port 4323 --ignore-lock`.
+  Hallazgos pendientes (el usuario aún no ha dicho cuáles arreglar):
+  1. Roto: Cómo llegar a 320 px, el botón «Abrir en Google Maps» (341 px) provoca scroll lateral (con datos reales).
+  2. Dato falso: «D.O.» antepuesto a todas las zonas de la bodega (D.O. Champagne, D.O. Albariño, D.O. Castilla y León), en la página y en el JSON-LD (`carta.astro:24` y `:70`).
+  3. Dato falso: el indicador dice «Hoy cerrado» un lunes festivo aunque abren festivos; no hay forma de marcar vacaciones. Decisión A pendiente: lista de fechas en `site.ts` (recomendado) o texto más suave lunes/martes.
+  4. Roto: con el texto del navegador al 200 % la cabecera no pasa a menú y «Reserva» queda fuera de pantalla. Arreglo: puntos de corte de la cabecera en em.
+  5. Feo: una sección de carta sin platos muestra el título solo. Arreglo: filtrar secciones vacías.
+  6. Feo: notas de plato cortas a la derecha y largas debajo. Decisión B pendiente: siempre debajo (recomendado).
+  7. Frágil: el indicador tiene 12:00/24:00 escritos a mano en vez de usar `site.opens`/`site.closes`.
+  8. Frágil: el indicador no se recalcula si la pestaña sigue abierta pasada la medianoche.
+  Decisión C: confirmar con la carta real el nombre de cada zona de vino; mientras, quitar el prefijo «D.O.».
+  **Arreglados los 8 (16 dic, en local hasta «súbelo»)** con las decisiones A = lista de fechas, B = notas siempre debajo, C = quitar «D.O.»:
+  1. `.btn` con `max-width: 100%` y padding `clamp(18px, 6vw, 32px)`: el botón de Maps mide 295 px a 320 px; ninguna página desborda.
+  2. Bodega muestra solo la zona (página y JSON-LD).
+  3. `site.ts` tiene `openDates` (festivos en lunes/martes que abren) y `closedDates` (vacaciones), AAAA-MM-DD, a mano. **Hay que rellenarlas con el cliente.**
+  4. Cortes de cabecera y barra de llamar en em (56.25em / 73.75em): con texto al 200 % pasa a menú.
+  5. Secciones de carta sin platos no se muestran (índice, página ni JSON-LD).
+  6. Notas de plato siempre bajo el nombre.
+  7. El indicador usa `site.opens`/`site.closes`; también dice «Ya hemos cerrado» y «mañana».
+  8. Se recalcula cada minuto y al volver a la pestaña.
+  Verificado con Playwright (320 px, tamaño de letra 32 px vía CDP, horas simuladas con `?now=`). El montaje de break-ui (`worst.ts`, `dev/`) sigue sin commit.
+- Portada (16 dic, en local): la caja «Reserva | teléfono» es ahora un solo enlace `<a class="hbox">` (antes eran dos); se ilumina y encoge entera al pulsar. La barra de llamar móvil sigue detectándola por `.hbox`.
+- Bienvenida (16 dic, en local): sin foto de fondo (dos fotos seguidas tras la portada quedaba raro); fondo liso que sigue el modo día/noche. Se probó una línea con la silueta de Siete Picos y el usuario la descartó: simple. La foto de Siete Picos ya no se usa: quitada su atribución del pie y del aviso legal.
+- Carrusel de platos (16 dic, en local): justo debajo de Gastronomía, tira con desplazamiento nativo e imán (dedo, trackpad, teclado), flechas solo con ratón y barra de progreso. 5 fotos de la web actual (`src/assets/photos/platos/`, 720×300, en CREDITOS.md): tarjetas de máx. 560 px para que no se pixelen. Sin nombres de plato bajo las fotos para no inventar; añadirlos cuando el cliente confirme qué plato es cada uno. Sustituir por la sesión profesional.
+- Gastronomía + carrusel (16 dic, en local, en prueba): bordes de la foto fundidos con el fondo de página (`--page` en `global.css`, que `.on-dark` no pisa; en modo día se descartó el fundido a blanco por quedar gris: la foto mantiene bordes limpios con viñeteado interior, `box-shadow: inset`). El carrusel sube y queda montado sobre el borde inferior (`--overlap`, ~55 % de la altura de la tarjeta), con sombra en las tarjetas.
+- La carta → Celebraciones (16 dic, en local): la banda de La carta tenía altura fija de 680 px y su texto (7 filas) medía 787: se desbordaba y dejaba ~20 px de separación. Ahora es `min-height` y, en portátiles de ≤820 px de alto, filas más compactas; cabe en una pantalla en 1024×700, 1280×720, 1366×768, 1280×800 y 1440×900. Separación con Celebraciones: 126 px (la normal entre secciones).
+- Siguiente después de break-ui: design:accessibility-review y marketing:seo-audit.
+
 ## Pendiente del cliente
 
 - Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).
