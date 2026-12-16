@@ -193,7 +193,9 @@ b {
   background: var(--accent);
 }
 
-p {
+p,
+dd,
+li {
   margin: 0;
   text-wrap: pretty;
 }
@@ -220,6 +222,7 @@ p {
 
 .muted {
   color: var(--muted);
+  font-weight: 400;
 }
 
 .visually-hidden {
@@ -276,9 +279,9 @@ p {
   transform: scale(0.97);
 }
 .btn--primary {
-  --btn-bg: var(--accent);
+  --btn-bg: var(--cta);
   --btn-fg: var(--on-accent);
-  --btn-bd: var(--accent);
+  --btn-bd: var(--cta);
 }
 .btn svg {
   width: 16px;
@@ -291,8 +294,8 @@ p {
     --btn-bg: color-mix(in srgb, var(--fg) 8%, transparent);
   }
   .btn--primary:hover {
-    --btn-bg: var(--accent-hi);
-    --btn-bd: var(--accent-hi);
+    --btn-bg: var(--cta-hi);
+    --btn-bd: var(--cta-hi);
   }
 }
 
@@ -302,8 +305,8 @@ p {
   align-items: center;
   gap: 12px;
   color: var(--accent);
-  font: 400 0.75rem/1 var(--sans);
-  letter-spacing: 0.25em;
+  font: 400 0.8125rem/1 var(--sans);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
   min-height: 44px;

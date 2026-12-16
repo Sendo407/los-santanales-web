@@ -51,6 +51,10 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
 - design-taste-frontend se usa solo como diagnóstico (sus comprobadores `copy-lint`, `consistency.mjs` con `CHROME_PATH` = Chrome de Playwright). Sus reglas fijas que chocan con el proyecto NO se aplican: ocultar teléfono y código postal (es el cliente real y es SEO local), fondo oscuro solo para tecnología, paleta y portada al azar, fotos de banco, una sección = una pantalla exacta.
 - Aplicado: tipografía heredada en botones; índice de la carta alineado; fotos recortadas con `sizes` mayor (no se ven ampliadas); Gastronomía y Contacto en las mismas dos columnas que las filas de Espacios; foto de Gastronomía más grande; un solo hueco entre Celebraciones y Contacto; enlaces de 44 px en móvil; en móvil los textos de Espacios sin panel, sobre el margen de la página.
 
+- impeccable critique (16 dic): 23/32. Informe en `.impeccable/critique/2026-12-16T11-15-31Z__src-pages-index-astro.md`. El usuario pidió arreglarlo todo menos el final del inicio (Contacto, mapa y pie se quedan igual) y que los cambios se queden en local hasta revisarlos.
+  - Arreglado en local (sin subir): botón de llamar granate (`.btn--primary` apuntaba a `--accent` desde la ronda 1, también en la web publicada), foto 2 del salón en blanco (recorte en `.sl-frame`), «Abierto ahora» bajo la caja de la portada, número visible en el botón Reserva ≥1180 px, barra de llamar móvil oculta mientras se ve la caja, Gastronomía a todo el ancho, carta con sus 7 secciones reales y texto propio, rótulos 0.75rem y enlaces 0.8125rem, texto secundario a 400, velo de portada más ligero, bienvenida con menos espaciado en móvil, La carta más baja en móvil, `text-wrap: pretty`, Siete Picos menos gris, DESIGN.md regenerado.
+  - No cerrado el informe de la crítica: F4 y F7 (final del inicio) quedan abiertos por decisión del usuario.
+
 ## Pendiente del cliente
 
 - Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).

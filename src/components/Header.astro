@@ -26,7 +26,7 @@ const drawerLinks = [{ href: '', label: 'Inicio' }, ...nav];
     <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar a modo día">
       <Icon name="sun" class="i-sun" /><Icon name="moon" class="i-moon" />
     </button>
-    <a class="reserva" href={site.phoneHref} aria-label={`Reserva por teléfono: ${site.phone}`}>Reserva</a>
+    <a class="reserva" href={site.phoneHref} aria-label={`Reserva por teléfono: ${site.phone}`}>Reserva<span class="reserva-num"> · {site.phone}</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M8 17h13" /></svg>
       <span class="visually-hidden">Abrir menú</span>
@@ -275,6 +275,15 @@ const drawerLinks = [{ href: '', label: 'Inicio' }, ...nav];
     text-transform: uppercase;
     text-decoration: none;
     transition: background-color 250ms ease, transform 160ms var(--ease-out);
+  }
+  /* En pantallas grandes (portátil) se ve el número: desde un ordenador no se puede llamar con un clic. */
+  .reserva-num {
+    display: none;
+  }
+  @media (min-width: 1180px) {
+    .reserva-num {
+      display: inline;
+    }
   }
   .reserva:active {
     transform: scale(0.97);
