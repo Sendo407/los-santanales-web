@@ -135,6 +135,7 @@ const drawerLinks = [{ href: '', label: 'Inicio' }, ...nav];
     position: fixed;
     inset: 0 0 auto;
     z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
   }
   /* Fondo con borde inferior difuminado (máscara), en vez de una línea dura. */
   .site-header::before {
@@ -348,7 +349,7 @@ const drawerLinks = [{ href: '', label: 'Inicio' }, ...nav];
     overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
-    padding: 18px 28px calc(32px + env(safe-area-inset-bottom));
+    padding: calc(18px + env(safe-area-inset-top, 0px)) calc(28px + env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) 28px;
     background: var(--ink);
     border-left: 1px solid var(--line);
     transform: translateX(100%);

@@ -183,12 +183,21 @@ const carta = [
     };
     el.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => go(i + Number(b.dataset.go))));
     let x0: number | null = null;
-    el.addEventListener('touchstart', (e) => { x0 = e.touches[0]?.clientX ?? null; }, { passive: true });
+    let y0: number | null = null;
+    el.addEventListener('touchstart', (e) => {
+      x0 = e.touches[0]?.clientX ?? null;
+      y0 = e.touches[0]?.clientY ?? null;
+    }, { passive: true });
     el.addEventListener('touchend', (e) => {
       const x = e.changedTouches[0]?.clientX;
-      if (x0 != null && x != null && Math.abs(x - x0) > 40) go(i + (x < x0 ? 1 : -1));
-      x0 = null;
-    });
+      const y = e.changedTouches[0]?.clientY;
+      // Solo cuenta como deslizar si el gesto es más horizontal que vertical (no al hacer scroll).
+      if (x0 != null && y0 != null && x != null && y != null) {
+        const dx = x - x0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(y - y0)) go(i + (dx < 0 ? 1 : -1));
+      }
+      x0 = y0 = null;
+    }, { passive: true });
   });
 </script>
 
@@ -419,6 +428,8 @@ const carta = [
   .slider {
     position: relative;
     overflow: hidden;
+    /* El carrusel se queda el gesto horizontal; el vertical sigue moviendo la página. */
+    touch-action: pan-y;
     background: var(--ink-3);
   }
   .slides {

@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL;
       z-index: 40;
       display: flex;
       gap: 1px;
-      padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+      padding: 10px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
       background: color-mix(in srgb, var(--ink) 90%, transparent);
       backdrop-filter: blur(14px);
       border-top: 1px solid var(--line-soft);

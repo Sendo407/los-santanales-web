@@ -94,7 +94,28 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* El destello gris al tocar delata «página web»; cada control ya tiene su :active. */
+  -webkit-tap-highlight-color: transparent;
   scroll-padding-top: calc(var(--header-h) + 16px);
+}
+/* Con la foto de un plato abierta, la carta de detrás no se desplaza. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* Respuesta inmediata al tocar (sin esperar al posible doble toque). */
+a,
+button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+/* Mantener el dedo sobre un botón no debe seleccionar su texto.
+   Los enlaces de teléfono y dirección sí se pueden copiar: son contenido. */
+button,
+.btn,
+.hbox-label {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 body {
@@ -204,7 +225,8 @@ li {
   width: 100%;
   max-width: var(--max);
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  /* En horizontal, el texto se aparta de la muesca del iPhone. */
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 }
 
 .section {

@@ -57,6 +57,8 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
 
 - emil-design-eng (16 dic, en local hasta revisión): animaciones solo con transform/opacity (filas de la carta, enlaces del menú móvil, logo al bajar), menú móvil con curva de iOS y cierre más rápido que la apertura, escalonado más corto, entrada de la portada y fotos más ágiles, carrusel 450ms, respuesta al pulsar en enlaces y caja de la portada, ventana de plato cierra en 180ms, barra de llamar sin desplazamiento con movimiento reducido.
 
+- mobile-native (16 dic, en local hasta revisión): sin destello gris al tocar, toque inmediato (`touch-action: manipulation`), texto de botones no seleccionable (teléfono y dirección sí), márgenes que respetan la muesca en horizontal (cabecera, menú, barra de llamar, `.wrap`), carrusel que solo cambia con gesto horizontal (`pan-y` + comprobación dx>dy), página bloqueada con la foto de un plato abierta. Ya estaba bien: hover solo con ratón, `svh`, `viewport-fit=cover`, zona inferior del iPhone, bloqueo de scroll del menú, theme-color por tema.
+
 ## Pendiente del cliente
 
 - Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).
