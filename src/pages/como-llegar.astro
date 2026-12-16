@@ -20,7 +20,7 @@ import { site } from '../data/site';
       <div><dt>Horario</dt><dd>{site.hoursText}<br /><span class="muted">{site.closedText}. {site.holidaysText}</span></dd></div>
       <div><dt>Reservas</dt><dd><a class="tel" href={site.phoneHref}>{site.phone}</a></dd></div>
       <div class="acts">
-        <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar</a>
+        <a class="btn btn--primary" href={site.phoneHref}><Icon name="phone" />Llamar</a>
         <a class="btn" href={site.mapsUrl} rel="noopener"><Icon name="pin" />Abrir en Google Maps</a>
       </div>
     </dl>
@@ -42,9 +42,12 @@ import { site } from '../data/site';
     align-content: start;
   }
   .facts dt {
-    font-size: 0.875rem;
-    color: var(--muted);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
   .facts dd {
     margin: 0;
@@ -52,8 +55,9 @@ import { site } from '../data/site';
     line-height: 1.6;
   }
   .tel {
-    font-family: var(--serif);
-    font-size: 2.25rem;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
     text-decoration: none;
   }
   .acts {

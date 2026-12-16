@@ -1,43 +1,47 @@
-@import '@fontsource/cormorant-garamond/latin-400.css';
-@import '@fontsource/cormorant-garamond/latin-400-italic.css';
-@import '@fontsource/jost/latin-400.css';
-@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/montserrat/latin-300.css';
+@import '@fontsource/montserrat/latin-400.css';
+@import '@fontsource/montserrat/latin-500.css';
 
 :root {
-  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --sans: 'Jost', 'Avenir Next', system-ui, sans-serif;
+  --sans: 'Montserrat', 'Avenir Next', system-ui, sans-serif;
+  --display: var(--sans);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.22, 0.61, 0.36, 1);
 
-  --gutter: clamp(20px, 5vw, 48px);
+  --gutter: clamp(20px, 5vw, 40px);
   --max: 1320px;
   /* El aire vertical también escala con la altura de pantalla: ninguna sección debe pasar de una pantalla. */
-  --section: min(clamp(72px, 10vw, 140px), 14svh);
+  --section: min(clamp(72px, 10vw, 130px), 14svh);
   /* Alto máximo de una foto: lo visible bajo la cabecera. */
   --fit: calc(100svh - var(--header-h) - 48px);
-  --header-h: 76px;
+  --header-h: 80px;
 }
 
-/* Modo noche (por defecto). `.on-dark` lo fuerza en lo que va sobre foto (portada, sierra,
-   cabecera transparente), sea cual sea el modo elegido. */
+/* Modo noche (por defecto), el del diseño «Los Santanales — Web demo».
+   `.on-dark` lo fuerza en lo que va sobre foto (portada, bienvenida, cabecera transparente). */
 :root,
 .on-dark,
-.site-header[data-overlay='true']:not(.is-scrolled):not(.menu-open) {
+.site-header[data-overlay='true']:not(.is-scrolled) {
   --ink: #0b0b0b;
-  --ink-2: #121110;
-  --ink-3: #191714;
-  --line: #2a2622;
-  --line-soft: #1f1d1a;
-  --line-gold: color-mix(in srgb, #c6a66b 28%, #0b0b0b);
-  --ivory: #f2eee6;
-  --ivory-2: #d9d2c5;
-  --muted: #a8a196;
-  --gold: #c6a66b;
-  --gold-hi: #e2c891;
-  --on-gold: #0b0b0b;
-  --ph-glow: #2a2520;
-  --ph-label: #8c857a;
+  --ink-2: #121212;
+  --ink-3: #171717;
+  --line: #2a2a2a;
+  --line-soft: #1e1e1e;
+  --line-accent: color-mix(in srgb, #c9616f 34%, #0b0b0b);
+  --fg: #f5f5f5;
+  --fg-2: #d6d6d6;
+  --muted: #a6a6a6;
+  /* Rosa: enlaces, marcas y foco. Granate: el botón de llamar, y nada más. */
+  --accent: #c9616f;
+  --accent-hi: #e08a96;
+  --cta: #7b1e2b;
+  --cta-hi: #5a1520;
+  --on-accent: #ffffff;
+  --tint: rgba(201, 97, 111, 0.14);
+  --ph-glow: #232323;
+  --ph-label: #8e8e8e;
   --map-filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.95);
   /* Logos: el blanco sobre fondo oscuro, el negro sobre fondo claro. */
   --logo-white: block;
@@ -45,23 +49,26 @@
   color-scheme: dark;
 }
 
-/* Modo día: papel cálido, tinta casi negra y un dorado más hondo para que se lea. */
+/* Modo día: la versión «Blanco» del diseño, papel blanco y granate. */
 :root[data-theme='light'] {
-  --ink: #f6f2ea;
-  --ink-2: #efe9de;
-  --ink-3: #e7e0d2;
-  --line: #d3c9b8;
-  --line-soft: #e2dacb;
-  --line-gold: color-mix(in srgb, #8a6a30 30%, #f6f2ea);
-  --ivory: #17140f;
-  --ivory-2: #3a342b;
-  --muted: #6b6357;
-  --gold: #8a6a30;
-  --gold-hi: #6e5424;
-  --on-gold: #fbf8f2;
-  --ph-glow: #ddd4c4;
-  --ph-label: #7d7568;
-  --map-filter: grayscale(1) sepia(0.12) contrast(0.95);
+  --ink: #ffffff;
+  --ink-2: #f6f4f2;
+  --ink-3: #ece9e6;
+  --line: #dcd8d4;
+  --line-soft: #e8e5e2;
+  --line-accent: color-mix(in srgb, #7b1e2b 26%, #ffffff);
+  --fg: #151515;
+  --fg-2: #3a3a3a;
+  --muted: #5c5c5c;
+  --accent: #7b1e2b;
+  --accent-hi: #4f111b;
+  --cta: #7b1e2b;
+  --cta-hi: #4f111b;
+  --on-accent: #ffffff;
+  --tint: rgba(123, 30, 43, 0.07);
+  --ph-glow: #e4e0dc;
+  --ph-label: #6b6b6b;
+  --map-filter: grayscale(1) contrast(0.95);
   --logo-white: none;
   --logo-black: block;
   color-scheme: light;
@@ -69,7 +76,7 @@
 
 /* El color de texto se hereda ya calculado del body: hay que volver a fijarlo en las zonas forzadas a oscuro. */
 .on-dark {
-  color: var(--ivory);
+  color: var(--fg);
 }
 
 .logo-white {
@@ -93,12 +100,12 @@ html {
 body {
   margin: 0;
   background: var(--ink);
-  color: var(--ivory);
+  color: var(--fg);
   transition: background-color 300ms ease, color 300ms ease;
   font-family: var(--sans);
-  font-weight: 400;
+  font-weight: 300;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -112,18 +119,18 @@ img {
 
 a {
   color: inherit;
-  text-decoration-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
   text-underline-offset: 0.24em;
   text-decoration-thickness: 1px;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--cta);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 1px solid var(--gold);
+  outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -134,25 +141,48 @@ html {
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(3rem, 2.2rem + 4vw, 6rem);
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);
 }
 
 h2 {
-  font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  font-size: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
 }
 
 h3 {
-  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
-  line-height: 1.1;
+  font-size: clamp(1.45rem, 1.3rem + 0.6vw, 1.875rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+strong,
+b {
+  font-weight: 500;
+}
+
+/* Rótulo espaciado en mayúsculas: la voz del diseño en las frases de portada y bienvenida.
+   Nunca como etiqueta pequeña encima de un título. */
+.caps {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  line-height: 2.2;
+  text-transform: uppercase;
+}
+/* Filete corto rosa que separa sin cajas. */
+.rule {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--accent);
 }
 
 p {
@@ -172,10 +202,11 @@ p {
 }
 
 .lead {
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.5rem);
-  line-height: 1.35;
-  color: var(--ivory);
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  line-height: 1.55;
+  color: var(--fg);
   max-width: 30ch;
 }
 
@@ -197,8 +228,8 @@ p {
   left: 16px;
   top: -60px;
   z-index: 100;
-  background: var(--gold);
-  color: var(--on-gold);
+  background: var(--cta);
+  color: var(--on-accent);
   padding: 10px 16px;
   text-decoration: none;
   transition: top 160ms var(--ease-out);
@@ -210,19 +241,19 @@ p {
 /* Botones */
 .btn {
   --btn-bg: transparent;
-  --btn-fg: var(--ivory);
-  --btn-bd: color-mix(in srgb, var(--ivory) 55%, transparent);
+  --btn-fg: var(--fg);
+  --btn-bd: color-mix(in srgb, var(--fg) 60%, transparent);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   min-height: 52px;
-  padding: 0 30px;
+  padding: 0 32px;
   background: var(--btn-bg);
   color: var(--btn-fg);
   border: 1px solid var(--btn-bd);
   font: 500 0.8125rem/1 var(--sans);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
@@ -236,10 +267,10 @@ p {
 .btn:active {
   transform: scale(0.97);
 }
-.btn--gold {
-  --btn-bg: var(--gold);
-  --btn-fg: var(--on-gold);
-  --btn-bd: var(--gold);
+.btn--primary {
+  --btn-bg: var(--accent);
+  --btn-fg: var(--on-accent);
+  --btn-bd: var(--accent);
 }
 .btn svg {
   width: 16px;
@@ -248,12 +279,12 @@ p {
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
-    --btn-bd: var(--ivory);
-    --btn-bg: color-mix(in srgb, var(--ivory) 8%, transparent);
+    --btn-bd: var(--fg);
+    --btn-bg: color-mix(in srgb, var(--fg) 8%, transparent);
   }
-  .btn--gold:hover {
-    --btn-bg: var(--gold-hi);
-    --btn-bd: var(--gold-hi);
+  .btn--primary:hover {
+    --btn-bg: var(--accent-hi);
+    --btn-bd: var(--accent-hi);
   }
 }
 
@@ -262,9 +293,9 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--gold);
-  font: 500 0.8125rem/1 var(--sans);
-  letter-spacing: 0.2em;
+  color: var(--accent);
+  font: 400 0.75rem/1 var(--sans);
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   text-decoration: none;
   padding-block: 10px;
@@ -276,7 +307,7 @@ p {
 }
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
-    color: var(--gold-hi);
+    color: var(--accent-hi);
   }
   .link:hover svg {
     transform: translateX(4px);

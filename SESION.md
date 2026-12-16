@@ -1,6 +1,6 @@
 # Sesión de trabajo · Los Santanales web
 
-Última actualización: 14 de diciembre de 2026.
+Última actualización: 16 de diciembre de 2026.
 
 ## Dónde está
 
@@ -15,7 +15,10 @@
 - Objetivo principal: SEO local («restaurante Guadarrama», «sierra de Guadarrama», comuniones, terraza).
 - Reservas solo por teléfono (918 54 28 15). Sin formulario ni sistema de reservas.
 - No mostrar Solete Repsol, reseñas ni puntuaciones hasta que el cliente lo confirme.
-- Diseño: el de Claude Design «Los Santanales — Web demo», versión oscura (negro + dorado #C6A66B, Cormorant Garamond + Jost). Elegante, poco texto, moderno y fluido. Skills: impeccable + emil-design-eng.
+- Diseño (desde el 16 dic 2026): la versión actual del Claude Design «Los Santanales — Web demo» (`project/Main.dc.html`): negro #0B0B0B, Montserrat 300/400/500, granate #7B1E2B solo para el botón de llamar/Reserva, rosa #C9616F para enlaces, rótulos y foco. Modo día = versión «Blanco» (blanco, texto #151515, granate). Elegante, poco texto, moderno y fluido. Skills: impeccable + emil-design-eng.
+- Sin secciones de reserva: se reserva desde la caja «Reserva | 918 54 28 15» de la portada, el botón «Reserva» de la cabecera y la barra fija del móvil. Todo llama por teléfono.
+- Sin rótulos pequeños encima de los títulos («02 · Cocina», «Celebraciones»…): era lo que hacía la web genérica.
+- Fotos: solo las reales del restaurante. Las de comida del artefacto son de banco de imágenes (una con marca de Adobe Stock): no se usan.
 - Regla de maquetación: ninguna sección ni foto puede ser más alta que una pantalla (`--section`, `--fit` en `global.css`).
 - Filas de fotos alineadas en rejilla (el escalonado se descartó por «descuadrado»).
 - Transiciones entre páginas con View Transitions nativas; sin router JS (el ClientRouter daba problemas al navegar).
@@ -31,6 +34,15 @@
 6. Carta: dos columnas en escritorio; foto final grande y centrada.
 8. Modo día / noche: botón sol/luna en la cabecera; sigue el modo del sistema y recuerda la elección (`localStorage`). Colores en `global.css` (`:root` noche, `[data-theme='light']` día). Portada, sierra y cabecera transparente van siempre en oscuro (`.on-dark`) porque están sobre foto. Logo negro en modo día.
 7. Corregidos: fotos que no aparecían al cambiar de página (el recorte iba en el marco observado); menú móvil cerrado que bloqueaba todos los toques en móvil.
+
+## Rediseño con la estética del artefacto (16 dic 2026)
+
+- Tokens renombrados en todo `src`: `--accent` (rosa/granate según modo), `--cta` (granate del botón), `--fg`, `--fg-2`, `--display`; `.btn--primary` es el botón granate. Ya no existen `--gold`, `--ivory` ni `--serif`.
+- Inicio sigue el artefacto: portada con «Restaurante en Guadarrama», logo y caja Reserva | teléfono; bienvenida sobre Siete Picos; Espacios en filas alternas (el salón con carrusel de 2 fotos); Gastronomía; La carta con índice de secciones que enlaza a `carta/#…`; Celebraciones; Contacto con mapa.
+- Cabecera nueva con botón «Reserva» (tel:) y, en móvil, panel lateral con enlaces escalonados (se cierra con X, Esc, fondo o deslizando a la derecha).
+- Espacios pasa a filas alternas alineadas. Quitados «¿Te guardamos mesa?» (carta) y el botón de llamar de «¿Celebras algo?» (espacios). Se mantiene «Pide tu menú por teléfono» en Grupos.
+- No incluido del artefacto: «Nuestra historia» (sin datos del cliente) y el carrusel de platos (no hay fotos propias de platos). Volverán cuando lleguen.
+- **Pendiente:** cuando el usuario apruebe el aspecto, regenerar `DESIGN.md` y `.impeccable/design.json` (siguen describiendo el diseño dorado antiguo) y la ficha de superficie `.impeccable/surfaces/`.
 
 ## Pendiente del cliente
 

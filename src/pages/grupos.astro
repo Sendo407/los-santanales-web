@@ -49,7 +49,7 @@ const ocasiones = [
     <div class="wrap ask-inner">
       <h2 id="ask-t">Pide tu menú por teléfono</h2>
       <p class="muted">Te contamos opciones, precios y disponibilidad del salón en una llamada.</p>
-      <a class="btn btn--gold" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+      <a class="btn btn--primary" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
     </div>
   </section>
 </Base>
@@ -65,7 +65,7 @@ const ocasiones = [
   }
   .occasions li {
     padding: 32px 0 36px;
-    border-top: 1px solid var(--line-gold);
+    border-top: 1px solid var(--line-accent);
     display: grid;
     gap: 12px;
   }
@@ -98,14 +98,14 @@ const ocasiones = [
     padding: 0;
   }
   .menu-list li {
-    font-family: var(--serif);
-    font-size: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    font-weight: 300;
     line-height: 1.2;
     padding: 13px 0;
-    border-bottom: 1px solid var(--line-gold);
+    border-bottom: 1px solid var(--line-accent);
   }
   .menu-list li:first-child {
-    border-top: 1px solid var(--line-gold);
+    border-top: 1px solid var(--line-accent);
   }
   @media (max-width: 799px) {
     .menu {

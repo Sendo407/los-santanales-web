@@ -4,7 +4,7 @@ import { site } from '../data/site';
 const base = import.meta.env.BASE_URL;
 ---
 <div class="callbar">
-  <a class="cb-call" href={site.phoneHref}><Icon name="phone" />Llamar · {site.phone}</a>
+  <a class="cb-call" href={site.phoneHref}><Icon name="phone" />Reserva · {site.phone}</a>
   <a class="cb-map" href={base + 'como-llegar/'}><Icon name="pin" /><span class="visually-hidden">Cómo llegar</span></a>
 </div>
 
@@ -40,8 +40,8 @@ const base = import.meta.env.BASE_URL;
       gap: 10px;
       min-height: 52px;
       text-decoration: none;
-      font: 500 0.8125rem/1 var(--sans);
-      letter-spacing: 0.16em;
+      font: 400 0.8125rem/1 var(--sans);
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       transition: transform 160ms var(--ease-out);
       -webkit-tap-highlight-color: transparent;
@@ -55,14 +55,14 @@ const base = import.meta.env.BASE_URL;
     }
     .cb-call {
       flex: 1;
-      background: var(--gold);
-      color: var(--on-gold);
+      background: var(--cta);
+      color: var(--on-accent);
     }
     .cb-map {
       width: 56px;
       margin-left: 8px;
       border: 1px solid var(--line);
-      color: var(--ivory);
+      color: var(--fg);
     }
   }
 </style>
