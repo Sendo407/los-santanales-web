@@ -63,7 +63,7 @@ const carta = [
         <p>Raciones e ibéricos con una caña o un buen vino, viendo cómo se preparan los platos. Cortadores de jamón y tiradores de cerveza.</p>
         <a class="link" href={base + 'espacios/#barra'}>Ver la barra <Icon name="arrow" /></a>
       </div>
-      <Photo class="zp" src={barra} alt="Cañas de cerveza recién tiradas en la barra de Los Santanales, Guadarrama" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" />
+      <Photo class="zp" src={barra} alt="Cañas de cerveza recién tiradas en la barra de Los Santanales, Guadarrama" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" />
     </div>
 
     <div class="zz rev">
@@ -74,8 +74,8 @@ const carta = [
       </div>
       <div class="zp slider reveal" data-slider>
         <div class="slides" data-slides>
-          <Image src={salon} alt="Salón comedor de Los Santanales en Guadarrama" widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
-          <Image src={salon2} alt="Mesas vestidas en el salón comedor de Los Santanales" widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
+          <Image src={salon} alt="Salón comedor de Los Santanales en Guadarrama" widths={[480, 800, 1200]} sizes="(min-width: 900px) 70vw, 120vw" loading="lazy" />
+          <Image src={salon2} alt="Mesas vestidas en el salón comedor de Los Santanales" widths={[480, 800, 1200]} sizes="(min-width: 900px) 70vw, 120vw" loading="lazy" />
         </div>
         <button class="sl-btn prev" type="button" data-go="-1" aria-label="Foto anterior del salón"><Icon name="arrow" class="flip" /></button>
         <button class="sl-btn next" type="button" data-go="1" aria-label="Foto siguiente del salón"><Icon name="arrow" /></button>
@@ -89,7 +89,7 @@ const carta = [
         <p>Al fondo del restaurante, un amplio patio tranquilo para largas comidas y cenas.</p>
         <a class="link" href={base + 'espacios/#terraza'}>Ver la terraza <Icon name="arrow" /></a>
       </div>
-      <Photo class="zp" src={terraza} alt="Terraza interior de Los Santanales con mesas preparadas" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position="center 62%" />
+      <Photo class="zp" src={terraza} alt="Terraza interior de Los Santanales con mesas preparadas" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" position="center 62%" />
     </div>
   </section>
 
@@ -100,12 +100,12 @@ const carta = [
         <p class="lead">Ibéricos, quesos, jamones y encurtidos que buscamos por todo el país para traerlos a nuestra mesa.</p>
         <p class="muted">Cocina de producto, tapeo y platos de siempre: el solomillo, los judiones de La Granja, las croquetas de paletilla de Jabugo o el ponche segoviano.</p>
       </div>
-      <Photo class="kitchen-photo" src={jamones} alt="Jamones ibéricos colgados sobre la barra de Los Santanales" ratio="2 / 1" sizes="(min-width: 900px) 50vw, 100vw" position="55% 45%" />
+      <Photo class="kitchen-photo" src={jamones} alt="Jamones ibéricos colgados sobre la barra de Los Santanales" ratio="4 / 3" sizes="(min-width: 900px) 50vw, 100vw" position="55% 45%" />
     </div>
   </section>
 
   <section class="menu-band" aria-labelledby="menu-title">
-    <Photo class="menu-photo" src={mesa} alt="Mesa vestida con pan y copas en el salón de Los Santanales" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position="35% 50%" />
+    <Photo class="menu-photo" src={mesa} alt="Mesa vestida con pan y copas en el salón de Los Santanales" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" position="35% 50%" />
     <div class="menu-text">
       <h2 id="menu-title">La carta</h2>
       <p class="muted">Cocina de producto, ibéricos y platos de siempre, con una bodega de vinos por denominación de origen.</p>
@@ -117,14 +117,14 @@ const carta = [
     </div>
   </section>
 
-  <section class="section wrap" aria-labelledby="groups-title">
+  <section class="section wrap groups-sec" aria-labelledby="groups-title">
     <div class="zz rev groups">
       <div class="zt">
         <h2 id="groups-title">Celebraciones, comuniones y comidas de empresa</h2>
         <p>Cuéntanos qué celebras y preparamos el salón y el menú contigo.</p>
         <a class="link" href={base + 'grupos/'}>Menú para grupos <Icon name="arrow" /></a>
       </div>
-      <Photo class="zp" src={escalera} alt="Salón de Los Santanales preparado para una celebración" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" />
+      <Photo class="zp" src={escalera} alt="Salón de Los Santanales preparado para una celebración" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" />
     </div>
   </section>
 
@@ -473,12 +473,16 @@ const carta = [
   .kitchen-inner {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 5vw, 80px);
     align-items: center;
   }
   .kitchen-text {
     display: grid;
     gap: 22px;
+    padding-right: clamp(32px, 5vw, 80px);
+  }
+  .kitchen :global(.kitchen-photo) {
+    aspect-ratio: 4 / 3 !important;
+    max-height: calc(100svh - var(--header-h) - 2 * var(--section));
   }
   .kitchen-text .lead {
     color: var(--fg-2);
@@ -515,7 +519,7 @@ const carta = [
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: min(18px, 2svh) 12px;
+    padding: min(18px, 2svh) 4px min(18px, 2svh) 0;
     border-bottom: 1px solid var(--line);
     font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
     font-weight: 300;
@@ -535,7 +539,7 @@ const carta = [
   @media (hover: hover) and (pointer: fine) {
     .mrow:hover {
       background: var(--tint);
-      padding-left: 24px;
+      padding-left: 14px;
     }
     .mrow:hover :global(svg) {
       transform: translateX(4px);
@@ -545,15 +549,20 @@ const carta = [
     background: var(--tint);
   }
 
-  /* Contacto */
-  .contact {
-    border-top: 1px solid var(--line-soft);
+  /* Contacto: mismo fondo que Celebraciones, así que un solo hueco entre ambas. */
+  .groups-sec {
+    padding-bottom: 0;
   }
   .contact-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    gap: clamp(40px, 5vw, 80px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
+  }
+  .contact-text {
+    padding-right: clamp(32px, 5vw, 80px);
+  }
+  .contact :global(.map) {
+    height: 100%;
   }
   .facts {
     margin: min(clamp(28px, 4vw, 44px), 4svh) 0 0;
@@ -583,6 +592,9 @@ const carta = [
     padding-bottom: 0;
   }
   .tel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-size: 1.375rem;
     letter-spacing: 0.04em;
     text-decoration: none;
@@ -593,6 +605,9 @@ const carta = [
     gap: 22px;
   }
   .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--accent);
     text-decoration: none;
   }
@@ -614,13 +629,21 @@ const carta = [
       order: 2;
     }
     .zz + .zz {
-      margin-top: 20px;
+      margin-top: 36px;
     }
     .zz :global(.zp) {
       height: min(300px, 42svh);
     }
     .zt {
-      padding: 28px 24px 32px;
+      padding: 22px 0 8px;
+      background: none;
+    }
+    .kitchen-text,
+    .contact-text {
+      padding-right: 0;
+    }
+    .kitchen-inner {
+      gap: 28px;
     }
     .kitchen-inner,
     .contact-inner {

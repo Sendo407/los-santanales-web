@@ -12,3 +12,4 @@ reference/
 # graphify (local, no se publica)
 graphify-out/
 .claude/
+.taste-skill/

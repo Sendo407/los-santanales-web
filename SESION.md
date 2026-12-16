@@ -44,6 +44,13 @@
 - No incluido del artefacto: «Nuestra historia» (sin datos del cliente) y el carrusel de platos (no hay fotos propias de platos). Volverán cuando lleguen.
 - **Pendiente:** cuando el usuario apruebe el aspecto, regenerar `DESIGN.md` y `.impeccable/design.json` (siguen describiendo el diseño dorado antiguo) y la ficha de superficie `.impeccable/surfaces/`.
 
+## Pulido con skills de diseño (16 dic 2026)
+
+Orden acordado, parando tras cada una para que el usuario revise: 1) design-taste-frontend ✔, 2) impeccable critique + polish, 3) emil-design-eng, 4) mobile-native, 5) break-ui. Al final: design:accessibility-review y marketing:seo-audit.
+
+- design-taste-frontend se usa solo como diagnóstico (sus comprobadores `copy-lint`, `consistency.mjs` con `CHROME_PATH` = Chrome de Playwright). Sus reglas fijas que chocan con el proyecto NO se aplican: ocultar teléfono y código postal (es el cliente real y es SEO local), fondo oscuro solo para tecnología, paleta y portada al azar, fotos de banco, una sección = una pantalla exacta.
+- Aplicado: tipografía heredada en botones; índice de la carta alineado; fotos recortadas con `sizes` mayor (no se ven ampliadas); Gastronomía y Contacto en las mismas dos columnas que las filas de Espacios; foto de Gastronomía más grande; un solo hueco entre Celebraciones y Contacto; enlaces de 44 px en móvil; en móvil los textos de Espacios sin panel, sobre el margen de la página.
+
 ## Pendiente del cliente
 
 - Confirmar que podemos usar las fotos de su web actual (`src/assets/photos/CREDITOS.md`).

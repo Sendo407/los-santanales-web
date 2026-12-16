@@ -111,6 +111,14 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -298,7 +306,7 @@ p {
   letter-spacing: 0.25em;
   text-transform: uppercase;
   text-decoration: none;
-  padding-block: 10px;
+  min-height: 44px;
 }
 .link svg {
   width: 18px;
