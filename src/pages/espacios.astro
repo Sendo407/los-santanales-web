@@ -3,6 +3,9 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
+import Slider from '../components/Slider.astro';
+import { fotosBarra } from '../data/fotos-barra';
+import { fotosTerraza } from '../data/fotos-terraza';
 import barra from '../assets/photos/barra-restaurante-guadarrama.jpg';
 import salon from '../assets/photos/salon-escalera.jpg';
 import terraza from '../assets/photos/terraza-patio-vertical.jpg';
@@ -12,6 +15,11 @@ import canas from '../assets/photos/canas-cerveza.jpg';
 import salon2 from '../assets/photos/salon-comedor.jpg';
 import terraza2 from '../assets/photos/terraza-interior.jpg';
 
+
+const carruseles: Record<string, { fotos: typeof fotosBarra; label: string }> = {
+  barra: { fotos: fotosBarra, label: 'la barra' },
+  terraza: { fotos: fotosTerraza, label: 'la terraza' },
+};
 const base = import.meta.env.BASE_URL;
 const espacios = [
   { id: 'barra', nombre: 'La barra', texto: 'Raciones e ibéricos con una caña o un buen vino, viendo cómo preparamos al momento cada comanda.', src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
@@ -35,7 +43,11 @@ const galeria = [
   <div class="wrap list">
     {espacios.map((e, i) => (
       <section id={e.id} class:list={['item', { flip: i % 2 === 1 }]} aria-labelledby={`${e.id}-t`}>
-        <Photo src={e.src} alt={e.alt} ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position={e.pos} />
+        {carruseles[e.id] ? (
+          <Slider class="item-slider" photos={carruseles[e.id].fotos} label={carruseles[e.id].label} sizes="(min-width: 900px) 50vw, 100vw" />
+        ) : (
+          <Photo src={e.src} alt={e.alt} ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position={e.pos} />
+        )}
         <div class="txt">
           <h2 id={`${e.id}-t`}>{e.nombre}</h2>
           <p>{e.texto}</p>
@@ -54,9 +66,9 @@ const galeria = [
   </section>
 
   <section class="section wrap close">
-    <h2>¿Celebras algo?</h2>
+    <h2>¿Venís en grupo?</h2>
     <div class="actions">
-      <a class="link" href={base + 'grupos/'}>Grupos y celebraciones <Icon name="arrow" /></a>
+      <a class="link" href={base + 'carta/#menu-grupos'}>Menú para grupos <Icon name="arrow" /></a>
     </div>
   </section>
 </Base>
@@ -73,7 +85,8 @@ const galeria = [
     height: min(clamp(380px, 38vw, 560px), calc(100svh - var(--header-h) - 40px));
     scroll-margin-top: calc(var(--header-h) + 24px);
   }
-  .item :global(.photo) {
+  .item :global(.photo),
+  .item :global(.item-slider) {
     height: 100%;
     max-height: none;
   }
@@ -146,6 +159,7 @@ const galeria = [
       margin-top: 20px;
     }
     .item :global(.photo),
+    .item :global(.item-slider),
     .item.flip :global(.photo) {
       order: 0;
       height: min(340px, 46svh);

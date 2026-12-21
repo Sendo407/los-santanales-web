@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Photo from '../components/Photo.astro';
+import { bodega, vinosPorCopas, mostrarPrecios, type Vino } from '../data/carta';
+import Slider from '../components/Slider.astro';
+import vinosMesa from '../assets/photos/bodega/vinos-mesa.jpg';
+import tondonia from '../assets/photos/bodega/vina-tondonia.jpg';
+import botellasVitrina from '../assets/photos/bodega/botellas-vitrina.jpg';
+import etiquetas from '../assets/photos/bodega/etiquetas-ribera-rioja.jpg';
+import vitrina from '../assets/photos/bodega/vitrina-vinos.jpg';
+import botellero from '../assets/photos/bodega/botellero.jpg';
+import etiquetas2 from '../assets/photos/bodega/etiquetas-pintia-petalos.jpg';
+import vinosMesa2 from '../assets/photos/bodega/vinos-mesa-2.webp';
+
+// Fotos de la sesión nueva (Drive «EDITADAS WEB/BODEGA Y VINOS», 21 dic 2026).
+// La de «Vinos por copas» es «Firefly_Gemini…» (elegida por el usuario). Fuera: «vinosencimadelmantelblanco».
+const fotos = [
+  { src: vinosMesa, alt: 'Botellas de Mauro, Pintia, Arzuaga y Viña Tondonia sobre una mesa de la terraza de Los Santanales', pos: '50% 55%' },
+  { src: botellasVitrina, alt: 'Botellas de Ribera del Duero y Rioja en la vitrina de Los Santanales', pos: '50% 50%' },
+  { src: etiquetas, alt: 'Etiquetas de Viña Ardanza, Pago de Carraovejas y Arzuaga de la bodega', pos: '50% 50%' },
+  { src: vitrina, alt: 'Vitrina de vinos iluminada en el pasillo del restaurante', pos: '50% 55%' },
+  { src: botellero, alt: 'Botellero de madera con botellas tumbadas en la bodega', pos: '50% 50%' },
+  { src: etiquetas2, alt: 'Botellas de Pintia, Pétalos, El Vínculo y Finca Resalso', pos: '50% 50%' },
+  { src: vinosMesa2, alt: 'Botellas de Mauro, Arzuaga y otros tintos sobre una mesa con mantel granate', pos: '50% 55%' },
+];
+
+const base = import.meta.env.BASE_URL;
+const nombre = (v: Vino) => (v.nota ? `${v.nombre} (${v.nota})` : v.nombre);
+
+const wineSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: 'Bodega de Los Santanales',
+  inLanguage: 'es',
+  hasMenuSection: bodega.map((d) => ({
+    '@type': 'MenuSection',
+    name: d.do,
+    hasMenuItem: d.vinos.map((v) => ({
+      '@type': 'MenuItem',
+      name: nombre(v),
+      ...(mostrarPrecios && v.precio ? { offers: { '@type': 'Offer', price: v.precio.replace('.', '').replace(',', '.'), priceCurrency: 'EUR' } } : {}),
+    })),
+  })),
+};
+---
+<Base
+  title="Bodega y carta de vinos · Los Santanales, Guadarrama"
+  description="Carta de vinos de Los Santanales en Guadarrama: Ribera del Duero, Rioja, Toro, Bierzo, Rueda, Albariño, cava y champagne. Vinos por copas."
+  schema={[wineSchema]}
+>
+  <PageIntro title="La bodega" text="Tintos de Ribera del Duero y Rioja, blancos gallegos y de Rueda, cava y champagne para acompañar la carta." />
+
+  <div class="wrap bodega">
+    <section class="copas" aria-labelledby="copas-t">
+      <div class="copas-text">
+      <h2 id="copas-t">Vinos por copas</h2>
+      <div class="copas-cols">
+        <div>
+          <h3>Tintos</h3>
+          <ul>{vinosPorCopas.tintos.map((v) => <li>{v}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Blancos</h3>
+          <ul>{vinosPorCopas.blancos.map((v) => <li>{v}</li>)}</ul>
+        </div>
+      </div>
+      </div>
+      <Photo class="copas-photo" src={tondonia} alt="Botella de Viña Tondonia Reserva tumbada sobre una mesa de madera" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position="50% 55%" />
+    </section>
+
+    <section class="carta-vinos" aria-labelledby="vinos-t">
+      <h2 id="vinos-t">Carta de vinos</h2>
+      <div class="zonas">
+        {bodega.map((d) => (
+          <div class="zona">
+            <h3>{d.do}</h3>
+            <ul>
+              {d.vinos.map((v) => (
+                <li>
+                  <span class="vn">{v.nombre}{v.nota && <span class="vnota"> · {v.nota}</span>}</span>
+                  {mostrarPrecios && v.precio && <span class="pr">{v.precio}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <p class="to-carta"><a href={base + 'carta/'}>Ver la carta</a></p>
+  </div>
+
+  <div class="wrap cta-photo">
+    <Slider class="bodega-slider" photos={fotos} label="la bodega" sizes="(min-width: 1400px) 1320px, 100vw" />
+  </div>
+</Base>
+
+<style>
+  .bodega {
+    display: grid;
+    gap: min(clamp(72px, 10vw, 128px), 16svh);
+  }
+  .bodega h2 {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    margin-bottom: 28px;
+  }
+  h3 {
+    margin: 0 0 10px;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: min(12px, 1.4svh) 0;
+    border-bottom: 1px solid var(--line-accent);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.2rem);
+    font-weight: 300;
+    line-height: 1.3;
+  }
+  li:first-child {
+    border-top: 1px solid var(--line-accent);
+  }
+  .vnota {
+    color: var(--muted);
+    font-size: 0.875em;
+  }
+  .pr {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-2);
+  }
+
+  /* Vinos por copas: la lista (tintos y blancos) a la izquierda y la foto a la derecha. */
+  .copas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .copas-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+    row-gap: 36px;
+  }
+  .copas :global(.copas-photo) {
+    height: min(clamp(320px, 32vw, 480px), calc(100svh - var(--header-h) - 80px));
+    max-height: none;
+    aspect-ratio: auto !important;
+  }
+
+  /* Carta de vinos: zonas en columnas que se reparten solas, sin cortar una zona. */
+  .zonas {
+    columns: 2;
+    column-gap: 48px;
+    max-width: 1000px;
+  }
+  .zona {
+    break-inside: avoid;
+    padding-bottom: 36px;
+  }
+
+  .to-carta a {
+    display: inline-block;
+    padding: 12px 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--accent);
+  }
+  @media (hover: hover) {
+    .to-carta a:hover {
+      color: var(--accent-hi);
+    }
+  }
+  .cta-photo {
+    margin-block: var(--section);
+  }
+  /* Carrusel final: 16:9, sin pasar de una pantalla de alto. */
+  .cta-photo :global(.bodega-slider) {
+    width: min(100%, calc(var(--fit) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+  }
+  @media (max-width: 899px) {
+    .copas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .copas :global(.copas-photo) {
+      height: min(300px, 42svh);
+    }
+  }
+  @media (max-width: 799px) {
+    .cta-photo :global(.bodega-slider) {
+      aspect-ratio: 4 / 3;
+    }
+    .copas-cols {
+      grid-template-columns: 1fr;
+    }
+    .zonas {
+      columns: 1;
+    }
+  }
+</style>

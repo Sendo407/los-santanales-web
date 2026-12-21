@@ -1,6 +1,6 @@
 // SOLO DESARROLLO (break-ui): datos realistas en su peor caso. Se cargan con
 // PUBLIC_DATA=worst npx astro dev --port 4323. Nunca llegan a producción.
-import type { Seccion, Vino } from './carta';
+import type { Seccion, Zona } from './carta';
 import ostras from '../assets/photos/ostras-gillardeau.jpg';
 
 export const worstSite = {
@@ -59,10 +59,10 @@ export const worstCarta: Seccion[] = [
   },
 ];
 
-export const worstBodega: Vino[] = [
-  { do: 'Vino de la Tierra de Castilla y León', vinos: ['Abadía Retuerta Selección Especial', 'Viñas del Vero Gewürztraminer Colección'] },
-  { do: 'Cava', vinos: ['Gramona'] },
-  { do: 'Ribera del Duero', vinos: ['Dominio de Pingus', 'Pago de Carraovejas', 'Vega Sicilia Valbuena 5.º año', 'Arzuaga Reserva Especial', 'Protos Crianza', 'Emilio Moro', 'Pesquera'] },
+export const worstBodega: Zona[] = [
+  { do: 'Vino de la Tierra de Castilla y León', vinos: [{ nombre: 'Abadía Retuerta Selección Especial', nota: 'Tinto de autor con largo nombre de bodega', precio: '41,00' }, { nombre: 'Viñas del Vero Gewürztraminer Colección' }] },
+  { do: 'Cava', vinos: [{ nombre: 'Gramona', precio: '1.210,00' }] },
+  { do: 'Ribera del Duero', vinos: ['Dominio de Pingus', 'Pago de Carraovejas', 'Vega Sicilia Valbuena 5.º año', 'Arzuaga Reserva Especial', 'Protos Crianza', 'Emilio Moro', 'Pesquera'].map((nombre) => ({ nombre })) },
 ];
 
 export const worstMenuGrupos = {

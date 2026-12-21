@@ -15,6 +15,13 @@ const demoSite = {
   // Coordenadas del restaurante en OpenStreetMap (nodo 13270128748), comprobadas el 21 dic 2026.
   latitude: 40.6738463,
   longitude: -4.091681,
+  // Aparcamiento más cercano: el de la plaza de toros («Parking de La Sierra» en OpenStreetMap, vía 244610310).
+  parking: {
+    name: 'Aparcamiento de la plaza de toros',
+    note: 'Público y gratuito, a unos 3 minutos andando.',
+    latitude: 40.6754112,
+    longitude: -4.0898279,
+  },
   addressNote: 'Junto a la comisaría de policía, muy cerca del centro.',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Los+Santanales+de+Casado+Guadarrama',
   mapsEmbed: 'https://www.google.com/maps?q=Los+Santanales+de+Casado,+Calle+Recaredo+Collar,+28440+Guadarrama&output=embed',
@@ -38,9 +45,12 @@ const demoSite = {
 const worst = import.meta.env.DEV && import.meta.env.PUBLIC_DATA === 'worst';
 export const site = worst ? { ...demoSite, ...worstSite } : demoSite;
 
-export const nav = [
-  { href: 'carta/', label: 'Carta' },
+export type NavItem = { href: string; label: string };
+
+/** Menú principal. El menú para grupos está dentro de la carta (carta/#menu-grupos). */
+export const nav: NavItem[] = [
   { href: 'espacios/', label: 'Espacios' },
-  { href: 'grupos/', label: 'Grupos' },
-  { href: 'como-llegar/', label: 'Cómo llegar' },
+  { href: 'bodega/', label: 'Bodega' },
+  { href: 'carta/', label: 'Carta' },
+  { href: 'nosotros/', label: 'Nosotros' },
 ];

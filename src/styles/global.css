@@ -43,43 +43,13 @@
   --ph-glow: #232323;
   --ph-label: #8e8e8e;
   --map-filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.95);
-  /* Logos: el blanco sobre fondo oscuro, el negro sobre fondo claro. */
-  --logo-white: block;
-  --logo-black: none;
   color-scheme: dark;
 }
 
-/* Modo día: la versión «Blanco» del diseño, papel blanco y granate. */
-:root[data-theme='light'] {
-  --ink: #ffffff;
-  --ink-2: #f6f4f2;
-  --ink-3: #ece9e6;
-  --line: #dcd8d4;
-  --line-soft: #e8e5e2;
-  --line-accent: color-mix(in srgb, #7b1e2b 26%, #ffffff);
-  --fg: #151515;
-  --fg-2: #3a3a3a;
-  --muted: #5c5c5c;
-  --accent: #7b1e2b;
-  --accent-hi: #4f111b;
-  --cta: #7b1e2b;
-  --cta-hi: #4f111b;
-  --on-accent: #ffffff;
-  --tint: rgba(123, 30, 43, 0.07);
-  --ph-glow: #e4e0dc;
-  --ph-label: #6b6b6b;
-  --map-filter: grayscale(1) contrast(0.95);
-  --logo-white: none;
-  --logo-black: block;
-  color-scheme: light;
-}
 
-/* Color real del fondo de la página. .on-dark no lo pisa: sirve para fundir una foto con la página en ambos modos. */
+/* Color real del fondo de la página (la web solo tiene modo oscuro). */
 :root {
   --page: #0b0b0b;
-}
-:root[data-theme='light'] {
-  --page: #ffffff;
 }
 
 /* El color de texto se hereda ya calculado del body: hay que volver a fijarlo en las zonas forzadas a oscuro. */
@@ -87,12 +57,6 @@
   color: var(--fg);
 }
 
-.logo-white {
-  display: var(--logo-white) !important;
-}
-.logo-black {
-  display: var(--logo-black) !important;
-}
 
 *,
 *::before,

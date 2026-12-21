@@ -1,0 +1,278 @@
+---
+// Ventana para ver en grande las fotos de los carruseles (una sola para toda la página).
+// Cada carrusel marca su grupo con [data-lb-group]; dentro, cada foto ampliable lleva
+// data-full (URL grande) y opcionalmente data-cap (pie). Lo que abre la ventana lleva
+// [data-lb-open] con el índice de la foto o «current» (la que se ve en el Slider).
+import Icon from './Icon.astro';
+---
+<dialog class="lightbox" aria-label="Foto ampliada" data-lightbox>
+  <figure class="lb-figure">
+    <img class="lb-img" alt="" decoding="async" data-lb-img />
+    <figcaption class="lb-cap">
+      <span data-lb-cap></span>
+      <span class="lb-count" data-lb-count></span>
+    </figcaption>
+  </figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Foto anterior" data-lb-go="-1"><Icon name="arrow" class="flip" /></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Foto siguiente" data-lb-go="1"><Icon name="arrow" /></button>
+  <form method="dialog">
+    <button class="lb-btn lb-close" aria-label="Cerrar"><Icon name="close" /></button>
+  </form>
+</dialog>
+
+<script>
+  type Item = { src: string; alt: string; cap: string };
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (dialog && !dialog.dataset.bound) {
+    dialog.dataset.bound = '1';
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
+    const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
+    let items: Item[] = [];
+    let i = 0;
+    let group: HTMLElement | null = null;
+
+    const preload = (k: number) => {
+      const it = items[(k + items.length) % items.length];
+      if (it) new Image().src = it.src;
+    };
+    const show = (k: number) => {
+      i = (k + items.length) % items.length;
+      const it = items[i];
+      img.classList.remove('is-ready');
+      img.onload = () => img.classList.add('is-ready');
+      img.src = it.src;
+      img.alt = it.alt;
+      if (img.complete) img.classList.add('is-ready');
+      cap.textContent = it.cap;
+      count.textContent = items.length > 1 ? `${i + 1} / ${items.length}` : '';
+      dialog.classList.toggle('is-single', items.length < 2);
+      preload(i + 1);
+      preload(i - 1);
+    };
+    const go = (d: number) => items.length > 1 && show(i + d);
+
+    document.addEventListener('click', (e) => {
+      const opener = (e.target as Element).closest<HTMLElement>('[data-lb-open]');
+      if (!opener) return;
+      group = opener.closest<HTMLElement>('[data-lb-group]');
+      if (!group) return;
+      const els = [...group.querySelectorAll<HTMLElement>('[data-full]')];
+      items = els.map((el) => ({ src: el.dataset.full!, alt: el.getAttribute('alt') ?? '', cap: el.dataset.cap ?? el.getAttribute('alt') ?? '' }));
+      const at = opener.dataset.lbOpen === 'current' ? Number(group.dataset.index ?? 0) : Number(opener.dataset.lbOpen);
+      show(at);
+      dialog.showModal();
+    });
+
+    dialog.querySelectorAll<HTMLButtonElement>('[data-lb-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.lbGo))));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    });
+    // Pulsar el fondo (fuera de la foto y los botones) cierra.
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as Element;
+      if (t === dialog || t.classList.contains('lb-figure')) dialog.close();
+    });
+    // Al cerrar, el carrusel de la página se queda en la última foto vista.
+    dialog.addEventListener('close', () => {
+      group?.dispatchEvent(new CustomEvent('lb:goto', { detail: i }));
+    });
+    // Deslizar con el dedo cambia de foto; hacia abajo, cierra.
+    let x0: number | null = null;
+    let y0: number | null = null;
+    dialog.addEventListener('touchstart', (e) => {
+      x0 = e.touches[0]?.clientX ?? null;
+      y0 = e.touches[0]?.clientY ?? null;
+    }, { passive: true });
+    dialog.addEventListener('touchend', (e) => {
+      const x = e.changedTouches[0]?.clientX;
+      const y = e.changedTouches[0]?.clientY;
+      if (x0 != null && y0 != null && x != null && y != null) {
+        const dx = x - x0;
+        const dy = y - y0;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+        else if (dy > 90 && dy > Math.abs(dx) * 1.5) dialog.close();
+      }
+      x0 = y0 = null;
+    }, { passive: true });
+  }
+</script>
+
+<style>
+  .lightbox {
+    width: 100vw;
+    height: 100svh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #f5f5f5;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      opacity 240ms var(--ease-out),
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .lightbox[open] {
+    opacity: 1;
+  }
+  .lightbox:not([open]),
+  .lightbox:not([open])::backdrop {
+    transition-duration: 180ms;
+  }
+  @starting-style {
+    .lightbox[open] {
+      opacity: 0;
+    }
+  }
+  .lightbox::backdrop {
+    background: rgb(5 5 5 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background 240ms ease,
+      backdrop-filter 240ms ease,
+      overlay 240ms allow-discrete,
+      display 240ms allow-discrete;
+  }
+  .lightbox[open]::backdrop {
+    background: rgb(5 5 5 / 0.92);
+    backdrop-filter: blur(8px);
+  }
+  @starting-style {
+    .lightbox[open]::backdrop {
+      background: rgb(5 5 5 / 0);
+      backdrop-filter: blur(0);
+    }
+  }
+  .lb-figure {
+    margin: 0;
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 14px;
+    padding: clamp(56px, 8svh, 80px) clamp(16px, 7vw, 112px) clamp(16px, 3svh, 28px);
+  }
+  /* La foto completa, sin recortar: cabe entera en la pantalla. */
+  .lb-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100svh - clamp(56px, 8svh, 80px) - clamp(16px, 3svh, 28px) - 60px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(0.985);
+    transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .lb-img.is-ready {
+    opacity: 1;
+    transform: none;
+  }
+  .lb-cap {
+    display: flex;
+    gap: 24px;
+    align-items: baseline;
+    justify-content: space-between;
+    width: min(100%, 900px);
+    min-height: 32px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: rgb(245 245 245 / 0.75);
+  }
+  .lb-count {
+    flex: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    color: rgb(245 245 245 / 0.55);
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgb(245 245 245 / 0.5);
+    background: rgb(11 11 11 / 0.5);
+    color: #f5f5f5;
+    cursor: pointer;
+    transition: background-color 200ms ease, transform 160ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lb-btn:active {
+    transform: scale(0.94);
+  }
+  .lb-btn:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .lb-btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .lb-btn :global(.flip) {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lb-btn:hover {
+      background: rgb(11 11 11 / 0.85);
+    }
+  }
+  .lb-prev,
+  .lb-next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .lb-prev {
+    left: clamp(12px, 2vw, 32px);
+  }
+  .lb-next {
+    right: clamp(12px, 2vw, 32px);
+  }
+  .lb-close {
+    top: clamp(12px, 2svh, 20px);
+    right: clamp(12px, 2vw, 32px);
+    border-color: transparent;
+  }
+  .lightbox.is-single .lb-prev,
+  .lightbox.is-single .lb-next {
+    display: none;
+  }
+  /* En el móvil las flechas van abajo, para no tapar la foto: se cambia también deslizando. */
+  @media (max-width: 699px) {
+    .lb-prev,
+    .lb-next {
+      top: auto;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      translate: none;
+    }
+    .lb-figure {
+      padding-inline: 12px;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    }
+    .lb-img {
+      max-height: calc(100svh - 56px - 76px - 60px - env(safe-area-inset-bottom, 0px));
+    }
+    .lb-cap {
+      text-align: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lb-img {
+      transform: none;
+    }
+  }
+</style>

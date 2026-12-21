@@ -32,7 +32,7 @@
 4. Contenido rescatado de lossantanales.com: fotos de barra, salón y terraza; carta completa transcrita de las cartas del salón; carta de vinos por D.O.; menú para grupos; textos «El mejor ambiente», «Nuestra oferta», «Servicio».
 5. Inicio: bloque tras el hero con los tres pilares; espacios en rejilla de 3 columnas (carrusel con flechas y barra de progreso en móvil).
 6. Carta: dos columnas en escritorio; foto final grande y centrada.
-8. Modo día / noche: botón sol/luna en la cabecera; sigue el modo del sistema y recuerda la elección (`localStorage`). Colores en `global.css` (`:root` noche, `[data-theme='light']` día). Portada, sierra y cabecera transparente van siempre en oscuro (`.on-dark`) porque están sobre foto. Logo negro en modo día.
+8. (Quitado el 21 dic: ahora solo modo oscuro.) Modo día / noche: botón sol/luna en la cabecera; sigue el modo del sistema y recuerda la elección (`localStorage`). Colores en `global.css` (`:root` noche, `[data-theme='light']` día). Portada, sierra y cabecera transparente van siempre en oscuro (`.on-dark`) porque están sobre foto. Logo negro en modo día.
 7. Corregidos: fotos que no aparecían al cambiar de página (el recorte iba en el marco observado); menú móvil cerrado que bloqueaba todos los toques en móvil.
 
 ## Rediseño con la estética del artefacto (16 dic 2026)
@@ -87,6 +87,48 @@ Orden acordado, parando tras cada una para que el usuario revise: 1) design-tast
 - La carta → Celebraciones (16 dic, en local): la banda de La carta tenía altura fija de 680 px y su texto (7 filas) medía 787: se desbordaba y dejaba ~20 px de separación. Ahora es `min-height` y, en portátiles de ≤820 px de alto, filas más compactas; cabe en una pantalla en 1024×700, 1280×720, 1366×768, 1280×800 y 1440×900. Separación con Celebraciones: 126 px (la normal entre secciones).
 - **Publicado el 16 dic (commit c1cce7d)**: todo lo anterior está en la web de la demo.
 - Siguiente: design:accessibility-review. El SEO ya tiene análisis (abajo).
+
+## Cabecera y página de la bodega (21 dic 2026, en local hasta «súbelo»)
+
+- Orden de la cabecera, el pie y el menú móvil (`nav` en `site.ts`): Espacios, Bodega, Carta, Grupos, Cómo llegar.
+- Bodega en página propia `src/pages/bodega.astro` (`/bodega/`): lista de vinos, enlace «Ver la carta», foto de la mesa del salón con copas y JSON-LD `Menu` propio. Quitada de la carta (sección, estilos y JSON-LD); el índice de la carta y La carta del inicio enlazan a `/bodega/`; la redirección `/nuestra-bodega` va a `/bodega/`.
+- Carta: título «Carta · Los Santanales, restaurante en Guadarrama», descripción sin vinos.
+- Con 5 enlaces la cabecera no cabía a 900 px (ya antes «Cómo llegar» se partía en dos líneas): ahora el menú completo sale desde 64em (1024 px; la barra de llamar móvil sigue el mismo corte), el número junto a «Reserva» desde 80em (1280 px) y los enlaces no se parten (`nowrap`). Comprobado a 1023, 1024, 1100, 1279, 1280 y 1440 px.
+
+## Menú, menú para grupos, página Nosotros y mapa con parking (21 dic 2026, en local hasta «súbelo»)
+
+- **Decisión del cliente:** solo quiere mostrar el menú para grupos; nada de comuniones, bautizos, comidas de empresa ni Navidad. Esto deja fuera las búsquedas «comuniones / comida de empresa Guadarrama» del análisis SEO (no reabrir sin el cliente).
+- Menú: Espacios, Bodega, Carta, Nosotros. Se probó Grupos como submenú de Carta y se descartó («se ve mal»).
+- Grupos ya no es página: el menú para grupos es una banda con fondo propio al final de la carta (`carta/#menu-grupos`), en el índice de la carta, en el JSON-LD de la carta (`MenuSection`) y en el título y la descripción de la carta. `/grupos/` y `/eventos-y-comuniones/` redirigen ahí. El inicio («Menú para grupos») y Espacios («¿Venís en grupo?») enlazan ahí. La banda cabe en una pantalla en portátiles (1024×700 a 1920×1080).
+- «Cómo llegar» pasa a «Nosotros» (`src/pages/nosotros.astro`): frase de la casa (del Claude Design), foto de la placa y los tres pilares de la web actual (ambiente, oferta, servicio); debajo, «Cómo llegar» (`#como-llegar`) con dirección, aparcamiento, horario, llamar y mapa. `/como-llegar/` redirige a `/nosotros/#como-llegar`; la barra de llamar y Contacto del inicio enlazan ahí. **La historia de la casa irá en Nosotros cuando la dé el cliente.**
+- Mapa (`MapEmbed.astro`, también en el inicio): Leaflet + OpenStreetMap en vez del iframe de Google, con dos marcadores (restaurante y parking). Se carga solo al acercarse (sin cookies); ya no hay botón «Ver el mapa». Aviso legal actualizado.
+- Parking: `site.parking`, el de la plaza de toros («Parking de La Sierra» en OSM, ~230 m). Confirmado por el usuario el 21 dic: es ese y es gratuito.
+
+## Carta nueva (21 dic 2026, en local hasta «súbelo»)
+
+- Fotos del cliente en `~/Documents/los santanales/carta nueva/` (carta impresa, cartel del menú para grupos y nota a mano de vinos por copas). Transcrito en `src/data/carta.ts` con precios (`precio`, `media` = ½ ración).
+- Cambios: + Albóndigas a la jardinera, + Tiramisú (postre), Pijotas del Golfo de Cádiz, Sapito o pixín, Helados como sección propia (9 sabores), gambas ¼ y ½ kg en dos líneas. Menú para grupos sin cambios.
+- Bodega ampliada: Ribera del Duero (12), Rioja (8), Toro, Bierzo, Madrid, Extremadura + las de antes; Gramona Benjamín. Zonas sin «D.O.» (la carta lo pone en todas, pero Castilla y León, Extremadura, Castilla-La Mancha y «Albariño» no lo son). Nueva sección «Vinos por copas» (tintos y blancos, sin precio por copa) en la página de la bodega.
+- **Precios:** `mostrarPrecios` en `carta.ts` (ahora `false`). Con `true` se ven en la carta y la bodega (½ ración a la izquierda) y van como `offers` en el JSON-LD. Pendiente de decisión.
+- Dudas para el cliente: ¿la página de vinos sigue tras «D.O. Bierzo · Pétalos» (la foto se corta ahí)? ¿Precio de los vinos por copa?
+
+## Fotos nuevas (21 dic 2026, en local hasta «súbelo»)
+
+- Fotos editadas de la sesión nueva en el Drive del usuario (carpeta compartida por enlace), descargadas a `~/Documents/los santanales/fotos nuevas/EDITADAS WEB/` (PLATOS, TERRAZA, BARRA ENTRADA, BODEGA Y VINOS; 67 fotos). Una de BODEGA Y VINOS se llama «Firefly_Gemini…» (generada o retocada con IA): no usar sin preguntar.
+- Portada (prueba): `platos/pulpo-a-la-gallega.webp` (pulpo2, solo 1344×896: pedir el original a tamaño completo). La foto para compartir y el JSON-LD siguen con la barra antigua.
+- Barra: las 11 fotos de BARRA ENTRADA en `src/assets/photos/barra/` (reducidas a 2400 px), lista en `src/data/fotos-barra.ts`. Carrusel nuevo `src/components/Slider.astro` (el del salón del inicio, sacado a componente): fila «La barra» del inicio y de Espacios, empezando por «barra entrada iluminada». Orden: iluminada, tirando cerveza, grifos (2), cañas, tomates, mesa alta. Sin fotos del exterior (cartel, fachada, puerta) por decisión del usuario. La de jamones con botellas es ahora la foto de Gastronomía del inicio.
+- Terraza: 11 fotos de TERRAZA en `src/assets/photos/terraza/`, lista en `src/data/fotos-terraza.ts`; carrusel en la fila «Terraza interior» del inicio y de Espacios, empezando por `preview.webp`. Fuera por repetidas: «mesas y chimenea.jpg», «mesamantelliso.png» y «chimenea de fondo_mesa.jpg» (quitada por el usuario, muy parecida a la portada). Quedan 10.
+- Bodega (`/bodega/`): «Vinos por copas» en dos columnas con la foto `bodega/vinos-mesa.jpg` a la derecha; al final, carrusel 16:9 (4:3 en móvil) con 6 fotos (vitrina, etiquetas, botellero, mesa; la escalera se quitó) en lugar de la foto de la mesa del salón. Sin usar las dos que parecen hechas con IA.
+- Bodega (cambio): la foto de «Vinos por copas» es ahora `bodega/vina-tondonia.jpg` («Firefly_Gemini…», elegida por el usuario; avisado de que la etiqueta tiene textos inventados por la IA). `vinos-mesa.jpg` pasa a ser la primera del carrusel (7 fotos).
+- Móvil: la barra de llamar a todo el ancho (con botón de mapa) se cambió por un botón flotante «Reserva» granate, abajo a la derecha, siempre visible (también sobre la portada). La caja de la portada sube `--callbar` (72 px) para no quedar tapada. Ya no hay atajo al mapa en la barra.
+- Carta: 11 platos con foto al pulsar (como las ostras), en `src/assets/photos/carta/`: combinado de la casa, jamón ibérico, anchoas, flores de alcachofa, pulpo, sepia, puerros, carrillera, oreja, mollejas, chuletón. También van como `image` en el JSON-LD (las ostras no: su foto es provisional de Wikimedia). Sin usar de PLATOS: langostinos fritos, cazón frito, almejas (no están en la carta), DSC07979 (plato sin identificar), queso1 (es jamón, lomo y queso, no tabla de quesos), pan, fotos de cortar jamón, «Chuleton retocado» y chuleton1 (repetidas).
+- Siguiente con las fotos: platos (carrusel de Gastronomía y fotos al pulsar un plato), ostras.
+
+## Solo modo oscuro y Gastronomía nueva (21 dic 2026, en local hasta «súbelo»)
+
+- **Decisión:** la web solo tiene modo oscuro. Quitados el botón sol/luna, el script que elegía modo (y `localStorage`), los colores `[data-theme='light']` de `global.css` y los logos negros de cabecera, panel y pie. Los archivos `logo-negro.png` siguen en `src/assets/brand/` por si se necesitan.
+- Gastronomía (inicio): ya no es foto de fondo con velo. Dos columnas en la rejilla de la página (texto + «Ver la carta» a la izquierda, foto de jamones a la derecha) y el carrusel de platos debajo, en su fila. En móvil: texto, foto y carrusel.
+- Carrusel de platos (21 dic): fotos nuevas, primero el marisco (el cliente quiere destacarlo: es lo que más margen deja): langostinos fritos, pulpo, almejas, sepia, anchoas; después jamón, chuletón, alcachofas, puerros. Tarjetas 4:3 de máx. 460 px con el nombre del plato debajo. **Langostinos fritos y almejas no están en la carta impresa: confirmar con el cliente** (¿fuera de carta?). Las fotos antiguas de `platos/` (solomillo, ensaladas, postres) ya no se usan.
 
 ## Análisis SEO (16 dic 2026) — pendiente de trabajar en la próxima sesión
 
@@ -154,3 +196,13 @@ Del cliente: número de la calle, acceso a la ficha de Google, rango de precios,
 
 - Capturas y mediciones con Playwright (`playwright-core` en devDependencies). Con `navigator.webdriver` la web desactiva animaciones de entrada y `?capture` oculta la barra de llamada; para probar como un visitante real, lanzar Chromium con `--disable-blink-features=AutomationControlled`.
 - `DESIGN.md` y `.impeccable/design.json` recogen el sistema visual; `PRODUCT.md` el contexto del producto.
+
+## SEO centrado en el marisco (21 dic 2026)
+- Petición del usuario: el marisco es lo que más beneficio da; la web y el SEO deben destacarlo. Todo sale de la carta (ostras Gillardeau, gambas, zamburiñas, pulpo, romanitas de cigala, pescado de temporada).
+- Inicio: title «Los Santanales · Marisco e ibéricos en Guadarrama, Madrid»; description con marisco; h1 oculto «…restaurante de marisco e ibéricos en Guadarrama»; h2 de bienvenida «Marisco, ibéricos y cocina de producto / en el corazón de Guadarrama»; Gastronomía y «La carta» reescritos con el marisco delante.
+- Carta: title «Carta de marisco e ibéricos · Los Santanales, Guadarrama»; description y entradilla con marisco primero.
+- JSON-LD Restaurant: `description` nueva y `servesCuisine` empieza por Marisco, Pescados.
+- Ideas pendientes: foto de Gastronomía sigue siendo los jamones (la pidió el usuario); ficha de Google Business con categoría «Marisquería» como secundaria (lo decide el cliente).
+- Nosotros (21 dic): la foto de la placa pasa a carrusel 4:3 con el exterior: cartel de la fachada, fachada de noche, puerta y placa (archivos en `photos/barra/`). Las fotos nuevas tienen luces y árbol de Navidad: si molestan fuera de temporada, cambiar el orden o quitarlas.
+- Nosotros (21 dic): textos con marisco: entradilla «Restaurante de marisco e ibéricos en el centro de Guadarrama…», pilar «Nuestra oferta» con ostras, gambas y zamburiñas, description SEO con marisco y aparcamiento gratis.
+- Fotos en grande (21 dic): `src/components/Lightbox.astro` (en Base, una por página). Se abre pulsando la foto de cualquier `Slider` (botón transparente `.sl-zoom` + icono «expand» en la esquina, que con ratón solo aparece al pasar por encima) y las fotos del carrusel de platos del inicio. Foto entera sin recortar (máx. 2000 px, versión `getImage`), pie con el alt o el nombre del plato, contador, flechas, teclado ←/→, Esc, pulsar fondo o deslizar hacia abajo cierra, deslizar a los lados cambia. Al cerrar, el carrusel se queda en la última foto vista. La ventana de platos de la carta sigue siendo la suya.

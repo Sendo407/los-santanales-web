@@ -1,10 +1,25 @@
-// Carta transcrita de las cartas del salón publicadas en lossantanales.com (2026).
-// Sin precios: pendiente de que el cliente decida si mostrarlos.
+// Carta del salón, transcrita de las fotos que mandó el cliente el 21 dic 2026 (carta impresa y vinos por copas).
+// Precios en euros, tal como aparecen en la carta. `media` = precio de media ración.
 import type { ImageMetadata } from 'astro';
 import ostras from '../assets/photos/ostras-gillardeau.jpg';
+// Fotos de platos de la sesión nueva (Drive «EDITADAS WEB/PLATOS», 21 dic 2026). Solo los platos con foto la llevan.
+import combinado from '../assets/photos/carta/combinado-de-la-casa.jpg';
+import jamon from '../assets/photos/carta/jamon-iberico-bellota.jpg';
+import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
+import alcachofas from '../assets/photos/carta/flores-alcachofa.jpg';
+import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
+import sepia from '../assets/photos/carta/sepia-plancha.jpg';
+import puerros from '../assets/photos/carta/puerros-confitados.jpg';
+import carrillera from '../assets/photos/carta/carrillera.jpg';
+import oreja from '../assets/photos/carta/oreja-crujiente.jpg';
+import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
+import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
+
+/** Si es false, la web no muestra precios (siguen en los datos). */
+export const mostrarPrecios = false;
 
 /** `foto`: si el plato la tiene, en la carta se puede pulsar para verla. */
-export type Plato = { nombre: string; nota?: string; foto?: { src: ImageMetadata; alt: string } };
+export type Plato = { nombre: string; nota?: string; precio?: string; media?: string; foto?: { src: ImageMetadata; alt: string } };
 export type Seccion = { id: string; titulo: string; platos: Plato[] };
 
 const demoCarta: Seccion[] = [
@@ -15,110 +30,206 @@ const demoCarta: Seccion[] = [
       {
         nombre: 'Ostras francesas Gillardeau',
         nota: 'Por unidad',
+        precio: '4,90',
         foto: { src: ostras, alt: 'Ostras francesas Gillardeau sobre hielo con medio limón' },
       },
-      { nombre: 'Combinado de la casa', nota: 'Jamón, lomo y queso' },
-      { nombre: 'Jamón ibérico de bellota' },
-      { nombre: 'Lomo ibérico de bellota' },
-      { nombre: 'Cecina de León' },
-      { nombre: 'Cabeza de jabalí' },
-      { nombre: 'Salmón noruego superior' },
-      { nombre: 'Anchoas de Santoña' },
-      { nombre: 'Mejillones de ría gallega', nota: 'En conserva' },
-      { nombre: 'Degustación de quesos' },
-      { nombre: 'Mojama de atún' },
+      { nombre: 'Combinado de la casa', nota: 'Jamón, lomo y queso', precio: '24,00', foto: { src: combinado, alt: 'Plato de jamón ibérico, lomo ibérico y queso curado' } },
+      { nombre: 'Jamón ibérico de bellota', media: '13,50', precio: '25,00', foto: { src: jamon, alt: 'Plato de jamón ibérico de bellota cortado a cuchillo' } },
+      { nombre: 'Lomo ibérico de bellota', media: '12,00', precio: '22,00' },
+      { nombre: 'Cecina de León', media: '10,00', precio: '19,00' },
+      { nombre: 'Cabeza de jabalí', media: '8,50', precio: '16,00' },
+      { nombre: 'Salmón noruego superior', precio: '19,00' },
+      { nombre: 'Anchoas de Santoña', media: '10,50', precio: '17,50', foto: { src: anchoas, alt: 'Anchoas de Santoña sobre tomate con aceitunas y aceite de oliva' } },
+      { nombre: 'Mejillones de ría gallega', nota: 'En conserva, 6/8 piezas', precio: '17,00' },
+      { nombre: 'Degustación de quesos', precio: '18,00' },
+      { nombre: 'Mojama de atún', nota: 'Por unidad', precio: '3,50' },
     ],
   },
   {
     id: 'ensaladas',
     titulo: 'Ensaladas',
     platos: [
-      { nombre: 'Tronco de bonito costera con tomate premium' },
-      { nombre: 'Tronco de bonito con pimientos asados con leña' },
-      { nombre: 'Pimientos asados con leña con ventresca costera' },
-      { nombre: 'Tomate premium con ventresca costera' },
-      { nombre: 'Ensalada de tomate premium' },
-      { nombre: 'Ensalada verde' },
+      { nombre: 'Tronco de bonito costera con tomate premium', precio: '18,00' },
+      { nombre: 'Tronco de bonito con pimientos asados con leña', precio: '18,00' },
+      { nombre: 'Pimientos asados con leña con ventresca costera', precio: '19,00' },
+      { nombre: 'Tomate premium con ventresca costera', precio: '19,00' },
+      { nombre: 'Ensalada de tomate premium', precio: '13,00' },
+      { nombre: 'Ensalada verde', precio: '12,00' },
     ],
   },
   {
     id: 'entrantes-calientes',
     titulo: 'Entrantes calientes',
     platos: [
-      { nombre: 'Flores de alcachofa confitadas' },
-      { nombre: 'Gambas a la plancha', nota: '¼ o ½ kg' },
-      { nombre: 'Zamburiñas a la plancha' },
-      { nombre: 'Pulpo a la gallega con cachelos' },
-      { nombre: 'Calamares de potera a la andaluza' },
-      { nombre: 'Sepia a la plancha con alioli' },
-      { nombre: 'Croquetas de paletilla de Jabugo' },
-      { nombre: 'Judiones de La Granja' },
-      { nombre: 'Callos a la madrileña' },
-      { nombre: 'Puerros confitados' },
-      { nombre: 'Romanitas de cigala en tempura' },
-      { nombre: 'Carrillera a la reducción de Pedro Ximénez' },
-      { nombre: 'Oreja crujiente a la plancha' },
+      { nombre: 'Flores de alcachofa confitadas', media: '9,00', precio: '18,00', foto: { src: alcachofas, alt: 'Flores de alcachofa confitadas y doradas a la plancha' } },
+      { nombre: 'Gambas a la plancha', nota: '¼ kg', precio: '28,00' },
+      { nombre: 'Gambas a la plancha', nota: '½ kg', precio: '55,00' },
+      { nombre: 'Zamburiñas a la plancha', precio: '21,00' },
+      { nombre: 'Pulpo a la gallega con cachelos', media: '14,00', precio: '26,00', foto: { src: pulpo, alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera' } },
+      { nombre: 'Calamares de potera a la andaluza', precio: '21,00' },
+      { nombre: 'Sepia a la plancha con alioli', precio: '19,50', foto: { src: sepia, alt: 'Sepia a la plancha con alioli y limón' } },
+      { nombre: 'Croquetas de paletilla de Jabugo', precio: '12,00' },
+      { nombre: 'Judiones de La Granja', precio: '19,00' },
+      { nombre: 'Callos a la madrileña', precio: '19,00' },
+      { nombre: 'Albóndigas a la jardinera', precio: '19,00' },
+      { nombre: 'Puerros confitados', precio: '16,00', foto: { src: puerros, alt: 'Puerros confitados y dorados con salsa en el centro del plato' } },
+      { nombre: 'Romanitas de cigala en tempura', precio: '22,00' },
+      { nombre: 'Carrillera a la reducción de Pedro Ximénez', precio: '21,50', foto: { src: carrillera, alt: 'Carrillera en salsa de Pedro Ximénez con patatas fritas' } },
+      { nombre: 'Oreja crujiente a la plancha', precio: '18,00', foto: { src: oreja, alt: 'Oreja crujiente a la plancha con limón' } },
     ],
   },
   {
     id: 'pescados',
     titulo: 'Pescados',
     platos: [
-      { nombre: 'Pijotitas fritas' },
-      { nombre: 'Rodaballo a la plancha' },
-      { nombre: 'Lenguado a la plancha' },
-      { nombre: 'Sapito a la bilbaína' },
-      { nombre: 'Pargo a la bilbaína' },
-      { nombre: 'Taquitos de merluza a la romana' },
-      { nombre: 'Chipirones de potera' },
-      { nombre: 'Delicias de bacalao' },
-      { nombre: 'Pescado fresco de temporada', nota: 'Según mercado' },
+      { nombre: 'Pijotas del Golfo de Cádiz', precio: '20,00' },
+      { nombre: 'Rodaballo a la plancha', precio: '25,00' },
+      { nombre: 'Lenguado a la plancha', precio: '29,50' },
+      { nombre: 'Sapito o pixín a la bilbaína', precio: '31,00' },
+      { nombre: 'Pargo a la bilbaína', precio: '23,00' },
+      { nombre: 'Taquitos de merluza a la romana', precio: '22,00' },
+      { nombre: 'Chipirones de potera', precio: '22,00' },
+      { nombre: 'Delicias de bacalao', precio: '19,50' },
+      { nombre: 'Pescado fresco de temporada', nota: 'Precio según mercado' },
     ],
   },
   {
     id: 'carnes',
     titulo: 'Carnes',
     platos: [
-      { nombre: 'Entrecot de lomo alto', nota: 'Rib eye' },
-      { nombre: 'Chuletón de vaca', nota: '750 g' },
-      { nombre: 'Solomillo premium' },
-      { nombre: 'Chuletillas de cordero lechal' },
-      { nombre: 'Mollejas de cordero nacional' },
-      { nombre: 'Pluma de cerdo ibérico' },
+      { nombre: 'Entrecot de lomo alto', nota: 'Rib eye', precio: '25,00' },
+      { nombre: 'Chuletón de vaca', nota: '750 g', precio: '54,00', foto: { src: chuleton, alt: 'Chuletón de vaca cortado con patatas fritas sobre tabla de madera' } },
+      { nombre: 'Solomillo premium', precio: '25,00' },
+      { nombre: 'Chuletillas de cordero lechal', precio: '25,00' },
+      { nombre: 'Mollejas de cordero nacional', precio: '21,50', foto: { src: mollejas, alt: 'Mollejas de cordero con patatas fritas, brócoli y limón' } },
+      { nombre: 'Pluma de cerdo ibérico', precio: '22,00' },
     ],
   },
   {
     id: 'postres',
     titulo: 'Postres',
     platos: [
-      { nombre: 'Tarta de queso La Viña' },
-      { nombre: 'Ponche segoviano' },
-      { nombre: 'Brownie con helado de vainilla' },
-      { nombre: 'Arroz con leche', nota: 'Azúcar quemado o canela' },
-      { nombre: 'Flan casero' },
-      { nombre: 'Vasito de dulce de leche' },
-      { nombre: 'Trufitas de chocolate' },
-      {
-        nombre: 'Helados',
-        nota: 'Chocolate de Dubái, leche merengada, After Eight, Ferrero Rocher, vainilla, dulce de leche, tramontana, chocolate, tiramisú y turrón de Jijona',
-      },
+      { nombre: 'Tarta de queso La Viña', precio: '7,50' },
+      { nombre: 'Ponche segoviano', precio: '7,50' },
+      { nombre: 'Brownie con helado de vainilla', precio: '8,50' },
+      { nombre: 'Arroz con leche', nota: 'Azúcar quemado o canela', precio: '7,50' },
+      { nombre: 'Flan casero', precio: '6,50' },
+      { nombre: 'Vasito de dulce de leche', precio: '7,50' },
+      { nombre: 'Tiramisú', precio: '7,50' },
+      { nombre: 'Trufitas de chocolate', nota: 'Por unidad', precio: '2,00' },
+    ],
+  },
+  {
+    id: 'helados',
+    titulo: 'Helados',
+    platos: [
+      { nombre: 'Chocolate de Dubái', precio: '7,50' },
+      { nombre: 'After Eight', precio: '7,00' },
+      { nombre: 'Ferrero Rocher', precio: '7,00' },
+      { nombre: 'Vainilla', precio: '7,00' },
+      { nombre: 'Dulce de leche', precio: '7,00' },
+      { nombre: 'Tramontana', precio: '7,00' },
+      { nombre: 'Chocolate', precio: '7,00' },
+      { nombre: 'Leche merengada', precio: '7,00' },
+      { nombre: 'Turrón de Jijona', precio: '8,00' },
     ],
   },
 ];
 
-export type Vino = { do: string; vinos: string[] };
+export type Vino = { nombre: string; nota?: string; precio?: string };
+export type Zona = { do: string; vinos: Vino[] };
 
-const demoBodega: Vino[] = [
-  { do: 'Castilla-La Mancha', vinos: ['El Vínculo'] },
-  { do: 'Castilla y León', vinos: ['Abadía Retuerta Selección Especial', 'Mauro'] },
-  { do: 'Somontano', vinos: ['Enate Crianza', 'Viñas del Vero Gewürztraminer'] },
-  { do: 'Rueda', vinos: ['Carrasviñas', 'Yllera 5.5 Frizzante', 'José Pariente'] },
-  { do: 'Albariño', vinos: ['Camiño do Rei', 'Martín Códax', 'Mar de Frades'] },
-  { do: 'Valdeorras', vinos: ['O Luar do Sil Godello'] },
-  { do: 'Navarra · Rosado', vinos: ['Inurrieta Mediodía'] },
-  { do: 'Cava', vinos: ['Gramona Imperial'] },
-  { do: 'Champagne', vinos: ['G.H. Mumm Cordon Rouge', 'Moët & Chandon', 'Moët & Chandon Rosé'] },
+// Zonas sin el prefijo «D.O.» de la carta impresa: no todas lo son (Castilla y León, Extremadura… son vinos de la tierra).
+const demoBodega: Zona[] = [
+  {
+    do: 'Ribera del Duero',
+    vinos: [
+      { nombre: 'Viña Sastre', precio: '19,00' },
+      { nombre: 'Finca Resalso', precio: '21,00' },
+      { nombre: 'Condado de Haza', precio: '26,00' },
+      { nombre: 'Cepa 21', precio: '27,50' },
+      { nombre: 'Emilio Moro', precio: '29,00' },
+      { nombre: 'Dehesa de los Canónigos', precio: '30,00' },
+      { nombre: 'Pesquera', nota: 'Crianza', precio: '31,00' },
+      { nombre: 'Matarromera', nota: 'Crianza', precio: '32,00' },
+      { nombre: 'Arzuaga', precio: '32,00' },
+      { nombre: 'Tomás Postigo 3er Año', precio: '45,00' },
+      { nombre: 'Pago de Carraovejas', precio: '48,00' },
+      { nombre: 'Valbuena 5º Año', precio: '210,00' },
+    ],
+  },
+  {
+    do: 'Rioja',
+    vinos: [
+      { nombre: 'Azpilicueta', nota: 'Crianza', precio: '19,00' },
+      { nombre: 'Luis Cañas', precio: '24,00' },
+      { nombre: 'Ramón Bilbao', precio: '26,00' },
+      { nombre: 'Muga', precio: '27,00' },
+      { nombre: 'Marqués de Murrieta', nota: 'Reserva', precio: '28,00' },
+      { nombre: 'Marqués de Riscal', nota: 'Reserva', precio: '33,00' },
+      { nombre: 'Viña Ardanza', nota: 'Reserva', precio: '38,00' },
+      { nombre: 'Viña Tondonia', nota: 'Reserva', precio: '57,00' },
+    ],
+  },
+  { do: 'Toro', vinos: [{ nombre: 'Pintia', precio: '72,00' }] },
+  { do: 'Bierzo', vinos: [{ nombre: 'Pétalos', precio: '28,00' }] },
+  { do: 'Madrid', vinos: [{ nombre: 'Tagonius', nota: 'Crianza', precio: '21,00' }] },
+  { do: 'Extremadura', vinos: [{ nombre: 'Habla del Silencio', precio: '25,00' }] },
+  { do: 'Castilla-La Mancha', vinos: [{ nombre: 'El Vínculo', precio: '19,00' }] },
+  {
+    do: 'Castilla y León',
+    vinos: [
+      { nombre: 'Abadía Retuerta', nota: 'Selección Especial', precio: '41,00' },
+      { nombre: 'Mauro', precio: '47,00' },
+    ],
+  },
+  {
+    do: 'Somontano',
+    vinos: [
+      { nombre: 'Enate', nota: 'Crianza', precio: '19,00' },
+      { nombre: 'Viñas del Vero Gewürztraminer', nota: 'Blanco', precio: '21,00' },
+    ],
+  },
+  {
+    do: 'Rueda',
+    vinos: [
+      { nombre: 'Carrasviñas', precio: '19,00' },
+      { nombre: 'Yllera 5.5', nota: 'Frizzante', precio: '19,00' },
+      { nombre: 'José Pariente', precio: '21,00' },
+    ],
+  },
+  {
+    do: 'Albariño',
+    vinos: [
+      { nombre: 'Camiño do Rei', precio: '19,00' },
+      { nombre: 'Martín Códax', precio: '24,00' },
+      { nombre: 'Mar de Frades', precio: '29,00' },
+    ],
+  },
+  { do: 'Valdeorras', vinos: [{ nombre: 'O Luar do Sil', nota: 'Godello', precio: '24,00' }] },
+  { do: 'Navarra · Rosado', vinos: [{ nombre: 'Inurrieta Mediodía', precio: '19,00' }] },
+  {
+    do: 'Cava',
+    vinos: [
+      { nombre: 'Gramona Imperial', precio: '31,00' },
+      { nombre: 'Gramona Imperial', nota: 'Benjamín', precio: '19,00' },
+    ],
+  },
+  {
+    do: 'Champagne',
+    vinos: [
+      { nombre: 'G.H. Mumm', nota: 'Cordon Rouge', precio: '52,00' },
+      { nombre: 'Moët & Chandon', precio: '56,00' },
+      { nombre: 'Moët & Chandon Rosé', precio: '69,00' },
+    ],
+  },
 ];
+
+/** Vinos por copas (nota del cliente, 21 dic 2026). Sin precio por copa. */
+export const vinosPorCopas = {
+  tintos: ['Viña Sastre', 'Azpilicueta', 'Pesquera', 'Marqués de Murrieta'],
+  blancos: ['O Luar do Sil · Godello', 'Camiño do Rei · Albariño', 'Carrasviñas · Rueda', 'Yllera 5.5 · Frizzante'],
+};
 
 export const alergenos =
   'Todos los platos pueden contener trazas de cereales con gluten, huevo, pescado, soja, leche, cacahuetes, frutos secos, apio, mostaza, sésamo, crustáceos, moluscos, altramuces y sulfitos. Pregúntanos por los alérgenos de cada plato.';
