@@ -9,7 +9,6 @@ import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
 import alcachofas from '../assets/photos/carta/flores-alcachofa.jpg';
 import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
 import sepia from '../assets/photos/carta/sepia-plancha.jpg';
-import puerros from '../assets/photos/carta/puerros-confitados.jpg';
 import carrillera from '../assets/photos/carta/carrillera.jpg';
 import oreja from '../assets/photos/carta/oreja-crujiente.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
@@ -72,7 +71,7 @@ const demoCarta: Seccion[] = [
       { nombre: 'Judiones de La Granja', precio: '19,00' },
       { nombre: 'Callos a la madrileña', precio: '19,00' },
       { nombre: 'Albóndigas a la jardinera', precio: '19,00' },
-      { nombre: 'Puerros confitados', precio: '16,00', foto: { src: puerros, alt: 'Puerros confitados y dorados con salsa en el centro del plato' } },
+      { nombre: 'Puerros confitados', precio: '16,00' },
       { nombre: 'Romanitas de cigala en tempura', precio: '22,00' },
       { nombre: 'Carrillera a la reducción de Pedro Ximénez', precio: '21,50', foto: { src: carrillera, alt: 'Carrillera en salsa de Pedro Ximénez con patatas fritas' } },
       { nombre: 'Oreja crujiente a la plancha', precio: '18,00', foto: { src: oreja, alt: 'Oreja crujiente a la plancha con limón' } },

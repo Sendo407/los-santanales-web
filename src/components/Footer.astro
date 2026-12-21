@@ -5,6 +5,8 @@ import Icon from './Icon.astro';
 import { site, nav } from '../data/site';
 const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
+const current = Astro.url.pathname;
+const isCurrent = (href: string) => current.endsWith('/' + href);
 ---
 <footer class="site-footer">
   <div class="wrap top">
@@ -32,10 +34,13 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap bottom">
     <nav aria-label="Pie">
-      {nav.map((item) => <a href={base + item.href}>{item.label}</a>)}
-      <a href={base + 'aviso-legal/'}>Aviso legal y privacidad</a>
+      {nav.map((item) => <a href={base + item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
-    <p class="muted small">© {year} {site.name} · Restaurante en Guadarrama, Sierra de Madrid</p>
+    <p class="muted small legal">
+      <a href={base + 'aviso-legal/'} aria-current={isCurrent('aviso-legal/') ? 'page' : undefined}>Aviso legal y privacidad</a>
+      <span class="sep" aria-hidden="true">·</span>
+      <span>© {year} {site.name} · Restaurante en Guadarrama, Sierra de Madrid</span>
+    </p>
   </div>
 </footer>
 
@@ -139,13 +144,124 @@ const year = new Date().getFullYear();
   .small {
     font-size: 0.8125rem;
   }
+  .bottom nav a[aria-current='page'] {
+    color: var(--fg);
+  }
+  .legal a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) {
+    .legal a:hover {
+      color: var(--accent);
+    }
+  }
+  .sep {
+    margin-inline: 8px;
+  }
+
+  /* Móvil: una columna centrada y tranquila — logo, menú, datos en pequeño, redes y línea legal. */
   @media (max-width: 899px) {
-    .top {
-      grid-template-columns: 1fr;
+    .site-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-inline: var(--gutter);
+      padding-block: 56px calc(32px + var(--callbar, 0px));
+    }
+    .top,
+    .bottom {
+      display: contents;
+    }
+    .f-logo {
+      order: 1;
+    }
+    .f-logo :global(img) {
+      width: 150px;
+    }
+    .bottom nav {
+      order: 2;
+      justify-content: center;
+      gap: 0 18px;
+      margin: 36px 0 0;
+    }
+    .bottom nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .bottom nav a[aria-current='page'] {
+      color: var(--fg);
     }
     .cols {
+      order: 3;
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 14px;
+      width: 100%;
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .cols .h {
+      display: none;
+    }
+    .cols .muted {
+      color: inherit;
+      font-weight: inherit;
+    }
+    .tel {
+      min-height: 44px;
+      margin-top: 6px;
+      font-size: 1rem;
+      letter-spacing: 0.16em;
+      color: var(--fg-2);
+    }
+    .social {
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .social a {
+      margin: 0;
+      color: var(--muted);
+    }
+    .social :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+    .legal {
+      order: 4;
+      margin-top: 20px;
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 2;
+    }
+    .legal a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+    .sep {
+      display: none;
+    }
+    .legal > span:last-child {
+      display: block;
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+  }
+  @media (max-width: 379px) {
+    .bottom nav {
+      gap: 0 14px;
+    }
+    .bottom nav a {
+      letter-spacing: 0.13em;
     }
   }
 </style>

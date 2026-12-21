@@ -24,6 +24,7 @@ export default defineConfig({
     '/quieres-trabajar-con-nosotros': to('/'),
     '/como-llegar': to('/nosotros/#como-llegar'),
   },
-  integrations: [sitemap()],
+  // /imprimir/ son los moldes de los PDF de la carta: no van al mapa del sitio.
+  integrations: [sitemap({ filter: (page) => !page.includes('/imprimir/') })],
   build: { format: 'directory' },
 });

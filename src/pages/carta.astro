@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { Image, getImage } from 'astro:assets';
 import ostras from '../assets/photos/ostras-gillardeau.jpg';
 import { carta, alergenos, menuGrupos, mostrarPrecios, type Plato } from '../data/carta';
 import { site } from '../data/site';
-import barra from '../assets/photos/barra-jamones-ibericos.jpg';
+import fotoCocina from '../assets/photos/platos/zamburinas.jpg';
+import fotoBodega from '../assets/photos/bodega/vina-tondonia.jpg';
 
 // Una sección sin platos no se muestra (ni en el índice ni en los datos estructurados).
 const secciones = carta.filter((s) => s.platos.length > 0);
@@ -56,6 +56,15 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
 >
   <PageIntro title="La carta" text="Marisco y pescado a la plancha, ibéricos de bellota y buenas carnes. Buscamos el mejor producto por todo el país." />
 
+  <!-- Selector: la carta en texto (por defecto) o en PDF. -->
+  <div class="wrap vista">
+    <div class="seg" role="tablist" aria-label="Cómo ver la carta">
+      <button type="button" role="tab" id="ver-texto" aria-controls="carta-texto" aria-selected="true" data-vista="texto">Carta</button>
+      <button type="button" role="tab" id="ver-pdf" aria-controls="pdf" aria-selected="false" data-vista="pdf" tabindex="-1">En PDF</button>
+    </div>
+  </div>
+
+  <div id="carta-texto" role="tabpanel" aria-labelledby="ver-texto">
   <div class="wrap carta">
     <nav class="toc" aria-label="Secciones de la carta">
       <ul>
@@ -96,20 +105,6 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
     </div>
   </div>
 
-  {conFoto.map((p) => (
-    <dialog class="dish-dialog" id={p.id} aria-label={p.nombre}>
-      <figure>
-        <Image src={p.foto!.src} alt={p.foto!.alt} widths={[640, 1000, 1400]} sizes="(min-width: 1000px) 900px, 100vw" loading="lazy" />
-        <figcaption>
-          <span class="dd-name">{p.nombre}</span>
-          {p.nota && <span class="note">{p.nota}</span>}
-        </figcaption>
-      </figure>
-      <form method="dialog">
-        <button class="dd-close" aria-label="Cerrar"><Icon name="close" /></button>
-      </form>
-    </dialog>
-  ))}
 
   <section class="grupos" id="menu-grupos" aria-labelledby="grupos-t">
     <div class="wrap grupos-inner">
@@ -125,12 +120,87 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
     </div>
   </section>
 
-  <div class="wrap cta-photo">
-    <Photo src={barra} alt="Jamones ibéricos y vitrina de la barra de Los Santanales en Guadarrama" ratio="16 / 9" sizes="(min-width: 1400px) 1320px, 100vw" position="50% 45%" />
   </div>
+
+  <!-- Cartas en PDF (generadas con `npm run pdf`), para ver, descargar o imprimir. -->
+  <section class="wrap pdfs" id="pdf" role="tabpanel" aria-labelledby="ver-pdf" hidden="until-found">
+    <h2 class="visually-hidden">La carta en PDF</h2>
+    <div class="salas">
+      <div class="sala">
+        <Image class="sala-img" src={fotoCocina} alt="" widths={[600, 900, 1300]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style="object-position:45% 62%" />
+        <p class="sala-k">La cocina</p>
+        <div class="sala-btns">
+          <a class="btn" href={base + 'pdf/los-santanales-carta.pdf'} target="_blank" rel="noopener">Carta<span class="visually-hidden"> (PDF)</span></a>
+          <a class="btn" href={base + 'pdf/los-santanales-postres.pdf'} target="_blank" rel="noopener">Postres<span class="visually-hidden"> (PDF)</span></a>
+          <a class="btn" href={base + 'pdf/los-santanales-grupos.pdf'} target="_blank" rel="noopener">Menú para grupos<span class="visually-hidden"> (PDF)</span></a>
+        </div>
+      </div>
+      <div class="sala">
+        <Image class="sala-img" src={fotoBodega} alt="" widths={[600, 900, 1300]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" style="object-position:55% 50%" />
+        <p class="sala-k">La bodega</p>
+        <div class="sala-btns">
+          <a class="btn" href={base + 'pdf/los-santanales-vinos.pdf'} target="_blank" rel="noopener">Carta de vinos<span class="visually-hidden"> (PDF)</span></a>
+        </div>
+      </div>
+    </div>
+    <p class="pdfs-note muted">Para descargarla o imprimirla. Se abre en una pestaña nueva.</p>
+  </section>
+
+  {conFoto.map((p) => (
+    <dialog class="dish-dialog" id={p.id} aria-label={p.nombre}>
+      <figure>
+        <Image src={p.foto!.src} alt={p.foto!.alt} widths={[640, 1000, 1400]} sizes="(min-width: 1000px) 900px, 100vw" loading="lazy" />
+        <figcaption>
+          <span class="dd-name">{p.nombre}</span>
+          {p.nota && <span class="note">{p.nota}</span>}
+        </figcaption>
+      </figure>
+      <form method="dialog">
+        <button class="dd-close" aria-label="Cerrar"><Icon name="close" /></button>
+      </form>
+    </dialog>
+  ))}
+
 </Base>
 
 <script>
+  // Selector Carta / En PDF. #pdf abre la vista en PDF; cualquier otro ancla (#carnes…) es de la carta en texto.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-vista]')];
+  const texto = document.getElementById('carta-texto');
+  const pdf = document.getElementById('pdf');
+  const ver = (vista: string, foco = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.vista === vista;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && foco) t.focus();
+    });
+    if (vista === 'pdf') {
+      texto?.setAttribute('hidden', 'until-found');
+      pdf?.removeAttribute('hidden');
+    } else {
+      pdf?.setAttribute('hidden', 'until-found');
+      texto?.removeAttribute('hidden');
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      ver(t.dataset.vista!);
+      history.replaceState(null, '', t.dataset.vista === 'pdf' ? '#pdf' : location.pathname);
+    });
+    // Flechas izquierda/derecha entre las dos opciones (patrón de pestañas).
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const otro = tabs[(i + 1) % tabs.length];
+      ver(otro.dataset.vista!, true);
+      history.replaceState(null, '', otro.dataset.vista === 'pdf' ? '#pdf' : location.pathname);
+    });
+  });
+  texto?.addEventListener('beforematch', () => ver('texto'));
+  const desdeAncla = () => ver(location.hash === '#pdf' ? 'pdf' : 'texto');
+  desdeAncla();
+  addEventListener('hashchange', desdeAncla);
+
   document.querySelectorAll<HTMLButtonElement>('button.dish').forEach((btn) => {
     const dialog = document.getElementById(btn.dataset.foto!) as HTMLDialogElement | null;
     if (!dialog) return;
@@ -467,13 +537,149 @@ const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
     color: var(--muted);
     max-width: 52ch;
   }
-  .cta-photo {
-    margin-block: var(--section);
+  /* Cartas en PDF: dos paneles altos con foto y botones apilados (referencia del usuario). */
+  /* Selector Carta | En PDF: caja partida, como «Reserva | teléfono» de la portada. */
+  .vista {
+    margin-bottom: clamp(40px, 5vw, 64px);
   }
-  /* Centrada y sin deformar: el ancho se limita para que la foto quepa entera en pantalla */
-  .cta-photo :global(.photo) {
-    width: min(100%, calc(var(--fit) * 16 / 9));
-    margin-inline: auto;
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+  }
+  .seg button {
+    min-height: 48px;
+    min-width: 150px;
+    padding: 0 28px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 400 0.8125rem/1 var(--sans);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+  .seg button + button {
+    border-left: 1px solid var(--line);
+  }
+  .seg button[aria-selected='true'] {
+    background: var(--fg);
+    color: var(--ink);
+    cursor: default;
+  }
+  .seg button:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .seg button[aria-selected='false']:hover {
+      color: var(--fg);
+    }
+  }
+  @media (max-width: 599px) {
+    .seg {
+      display: flex;
+    }
+    .seg button {
+      flex: 1;
+      min-width: 0;
+      padding: 0 12px;
+    }
+  }
+  .pdfs:not([hidden]) {
+    animation: vista-in 450ms var(--ease-out);
+  }
+  @keyframes vista-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pdfs:not([hidden]) {
+      animation: none;
+    }
+  }
+  .pdfs {
+    margin-bottom: var(--section);
+  }
+  .pdfs-note {
+    margin-top: 20px;
+    font-size: 0.875rem;
+  }
+  .salas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+  .sala {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: min(520px, calc(100svh - var(--header-h) - 260px));
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+    padding: clamp(24px, 4vw, 56px);
+    background: var(--ink-3);
+  }
+  .sala :global(.sala-img) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sala::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgb(8 8 8 / 0.6) 0%, rgb(8 8 8 / 0.4) 30%, rgb(8 8 8 / 0.4) 100%);
+  }
+  .sala-k {
+    position: absolute;
+    top: clamp(20px, 3vw, 36px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #f5f5f5;
+    text-shadow: 0 1px 12px rgb(0 0 0 / 0.6);
+  }
+  .sala-btns {
+    display: grid;
+    gap: 16px;
+    width: min(100%, 340px);
+  }
+  /* Mismos botones que el resto de la web, los cuatro iguales: contorno blanco con un velo oscuro para leerse sobre la foto. */
+  .sala-btns :global(.btn) {
+    width: 100%;
+  }
+  .sala-btns :global(.btn) {
+    --btn-bg: rgb(11 11 11 / 0.35);
+    --btn-bd: rgb(245 245 245 / 0.75);
+    backdrop-filter: blur(6px);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sala-btns :global(.btn:hover) {
+      --btn-bg: rgb(11 11 11 / 0.6);
+      --btn-bd: var(--fg);
+    }
+  }
+  @media (max-width: 899px) {
+    .salas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sala {
+      height: auto;
+      min-height: 0;
+      padding-block: 76px 48px;
+    }
   }
   @media (max-width: 899px) {
     .carta {

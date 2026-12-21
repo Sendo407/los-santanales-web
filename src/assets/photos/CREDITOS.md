@@ -11,6 +11,8 @@
 | bodega/* (8) | Sesión de fotos nueva, editadas (Drive del estudio, EDITADAS WEB/BODEGA Y VINOS y raíz, 21 dic 2026); jpg reducidas a 2400 px | Los Santanales | Propiedad del cliente. `vina-tondonia.jpg` es «Firefly_Gemini…» (imagen generada o retocada con IA; etiqueta con textos inventados), elegida por el usuario para «Vinos por copas». Sin usar: «vinosencimadelmantelblanco» |
 | carta/* (11) | Sesión de fotos nueva, editadas (Drive del estudio, EDITADAS WEB/PLATOS y «alcachofas esquina.png», 21 dic 2026); máx. 1800 px, sin ampliar las pequeñas | Los Santanales | Propiedad del cliente. Fotos al pulsar un plato de la carta y en el JSON-LD |
 | platos/langostinos.jpg, platos/almejas.jpg | Sesión de fotos nueva (EDITADAS WEB/PLATOS: LANGOSTINOSFRITOS.png, almejasretocadas.jpg), 21 dic 2026 | Los Santanales | Propiedad del cliente. Carrusel de Gastronomía |
+| platos/zamburinas.jpg | «fotos nuevas/zamburiña.jpg» (carpeta del usuario, 21 dic 2026), reducida a 2400 px | Los Santanales | Panel «La cocina» de la carta en PDF |
+| platos/gambas-hero.jpg | «fotos nuevas/gambas.png» (carpeta del usuario, 21 dic 2026), 1024×1024 | Por confirmar | Foto de la portada elegida por el usuario. Aspecto de banco de imágenes o IA: confirmar origen y derechos |
 | ostras-gillardeau.jpg | https://commons.wikimedia.org/wiki/File:Six_hu%C3%AEtres_Gillardeau_(num._3)_au_Caf%C3%A9_Fran%C3%A7ais_en_f%C3%A9vrier_2023.jpg | Wikimedia Commons | CC0 (dominio público). Provisional, para probar la foto al pulsar un plato de la carta; sustituir por la del restaurante. Sin metadatos (se quitó el GPS). |
 
 Logos (`src/assets/brand/`): proporcionados en el diseño de Claude Design "Los Santanales — Web demo".

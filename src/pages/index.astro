@@ -11,7 +11,7 @@ import OpenStatus from '../components/OpenStatus.astro';
 import { site } from '../data/site';
 import logo from '../assets/brand/logo-blanco.png';
 // Prueba (21 dic 2026): pulpo a la gallega de la sesión nueva. Antes: barra-restaurante-guadarrama.jpg.
-import heroImg from '../assets/photos/platos/pulpo-a-la-gallega.webp';
+import heroImg from '../assets/photos/platos/gambas-hero.jpg';
 import salon from '../assets/photos/salon-comedor.jpg';
 import salon2 from '../assets/photos/salon-comedor-2.jpg';
 import jamones from '../assets/photos/barra/jamones-botellas.jpg';
@@ -25,7 +25,6 @@ import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
 import jamon from '../assets/photos/carta/jamon-iberico-bellota.jpg';
 import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
 import alcachofas from '../assets/photos/carta/flores-alcachofa.jpg';
-import puerros from '../assets/photos/carta/puerros-confitados.jpg';
 
 const base = import.meta.env.BASE_URL;
 
@@ -39,7 +38,6 @@ const platos = [
   { src: jamon, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota cortado a cuchillo', pos: '50% 50%' },
   { src: chuleton, nombre: 'Chuletón de vaca', alt: 'Chuletón de vaca cortado con patatas fritas', pos: '50% 50%' },
   { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha', pos: '50% 50%' },
-  { src: puerros, nombre: 'Puerros confitados', alt: 'Puerros confitados con salsa en el centro del plato', pos: '50% 50%' },
 ];
 const platosFull = await Promise.all(platos.map((p) => getImage({ src: p.src, width: Math.min(2000, p.src.width) })));
 const carta = [
@@ -77,8 +75,8 @@ const carta = [
   <section class="welcome" aria-labelledby="welcome-title">
     <div class="welcome-text wrap">
       <span class="rule" aria-hidden="true"></span>
-      <h2 id="welcome-title" class="caps">Marisco, ibéricos y cocina de producto<br />en el corazón de Guadarrama</h2>
-      <p>Después de la ruta por Siete Picos o La Jarosa, una mesa en el centro del pueblo.</p>
+      <h2 id="welcome-title" class="caps">Los Santanales · Gastronomía en la Sierra de Guadarrama</h2>
+      <p>La esencia de nuestra cocina reside en el respeto por el buen producto. Una cuidada selección de mariscos, pescados, carnes y embutidos, donde la materia prima y la tradición marcan cada detalle. Un homenaje a la buena mesa.</p>
     </div>
   </section>
 
@@ -376,8 +374,9 @@ const carta = [
     color: var(--fg);
   }
   .welcome-text p {
-    max-width: 44ch;
+    max-width: 58ch;
     color: var(--fg-2);
+    text-wrap: balance;
   }
 
   .center-title {

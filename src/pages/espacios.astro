@@ -6,14 +6,14 @@ import Icon from '../components/Icon.astro';
 import Slider from '../components/Slider.astro';
 import { fotosBarra } from '../data/fotos-barra';
 import { fotosTerraza } from '../data/fotos-terraza';
+import puerta from '../assets/photos/barra/puerta-entrada.jpg';
+import terrazaIluminada from '../assets/photos/terraza/terraza-iluminada.jpg';
+import tirando from '../assets/photos/barra/tirando-cerveza.jpg';
+import vitrina from '../assets/photos/bodega/vitrina-vinos.jpg';
+import jamones from '../assets/photos/barra/jamones-botellas.jpg';
 import barra from '../assets/photos/barra-restaurante-guadarrama.jpg';
 import salon from '../assets/photos/salon-escalera.jpg';
 import terraza from '../assets/photos/terraza-patio-vertical.jpg';
-import placa from '../assets/photos/placa-fachada.jpg';
-import terrazaMesa from '../assets/photos/terraza-mesa.jpg';
-import canas from '../assets/photos/canas-cerveza.jpg';
-import salon2 from '../assets/photos/salon-comedor.jpg';
-import terraza2 from '../assets/photos/terraza-interior.jpg';
 
 
 const carruseles: Record<string, { fotos: typeof fotosBarra; label: string }> = {
@@ -22,23 +22,24 @@ const carruseles: Record<string, { fotos: typeof fotosBarra; label: string }> = 
 };
 const base = import.meta.env.BASE_URL;
 const espacios = [
-  { id: 'barra', nombre: 'La barra', texto: 'Raciones e ibéricos con una caña o un buen vino, viendo cómo preparamos al momento cada comanda.', src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
-  { id: 'salon', nombre: 'Salón comedor', texto: 'Para los eventos más especiales y las comidas y cenas sin prisa.', src: salon, alt: 'Salón comedor de Los Santanales con mesas vestidas y escalera de forja', pos: '50% 50%' },
-  { id: 'terraza', nombre: 'Terraza interior', texto: 'Un patio amplio y tranquilo en la parte trasera, para esas comidas que se alargan.', src: terraza, alt: 'Terraza interior con hiedra y mesa preparada en Los Santanales, Guadarrama', pos: '50% 60%' },
+  { id: 'barra', nombre: 'La barra', texto: 'Pensada para el aperitivo y el tapeo sin reloj. Cañas bien tiradas, jamón ibérico de bellota y raciones que salen al momento de la cocina. ¿Unas zamburiñas a la plancha? ¿Unas croquetas de Jabugo con una copa de Ribera? Un ambiente cercano, nada más entrar.', enlace: { href: 'bodega/', label: 'Ver la bodega' }, src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
+  { id: 'salon', nombre: 'Salón comedor', texto: 'Un espacio con encanto para celebrar ocasiones especiales y compartir buenos momentos alrededor de la mesa, en familia o con amigos. Mesas vestidas y un servicio atento a cada detalle. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.', enlace: { href: 'carta/#menu-grupos', label: 'Menú para grupos' }, src: salon, alt: 'Salón comedor de Los Santanales con mesas vestidas y escalera de forja', pos: '50% 50%' },
+  { id: 'terraza', nombre: 'Terraza interior', texto: 'Un patio amplio y tranquilo al fondo del restaurante, lejos del ruido de la calle. Plantas, la chimenea y mesas preparadas para alargar la sobremesa. ¿Un café después del chuletón? ¿Una copa de champagne para cerrar la comida? Un rincón con encanto en pleno centro de Guadarrama.', enlace: { href: 'carta/', label: 'Ver la carta' }, src: terraza, alt: 'Terraza interior con hiedra y mesa preparada en Los Santanales, Guadarrama', pos: '50% 60%' },
 ];
+// Galería con fotos nuevas: un poco de cada rincón (entrada, terraza, barra, bodega).
 const galeria = [
-  { src: placa, alt: 'Placa de Los Santanales en la fachada de granito', cls: 'g1', pos: '50% 50%' },
-  { src: salon2, alt: 'Salón comedor con mesas redondas preparadas', cls: 'g2', pos: '50% 50%' },
-  { src: canas, alt: 'Cañas de cerveza bien tiradas en la barra', cls: 'g3', pos: '50% 40%' },
-  { src: terraza2, alt: 'Terraza interior cubierta con toldo y plantas', cls: 'g4', pos: '50% 50%' },
-  { src: terrazaMesa, alt: 'Copas y pan en una mesa de la terraza', cls: 'g5', pos: '50% 50%' },
+  { src: puerta, alt: 'Puerta de entrada de Los Santanales enmarcada en piedra, en el centro de Guadarrama', cls: 'g1', pos: '50% 55%' },
+  { src: terrazaIluminada, alt: 'Terraza interior de Los Santanales iluminada, con las mesas preparadas', cls: 'g2', pos: '50% 50%' },
+  { src: tirando, alt: 'Camarero tirando una caña de cerveza en la barra', cls: 'g3', pos: '50% 40%' },
+  { src: vitrina, alt: 'Vitrina iluminada con la selección de vinos de la bodega', cls: 'g4', pos: '50% 45%' },
+  { src: jamones, alt: 'Jamones ibéricos colgados junto al botellero de la barra', cls: 'g5', pos: '60% 45%' },
 ];
 ---
 <Base
   title="Espacios: barra, salón y terraza · Los Santanales, Guadarrama"
   description="Fotos de la barra, el salón comedor y la terraza interior de Los Santanales, restaurante con terraza en el centro de Guadarrama, Sierra de Madrid."
 >
-  <PageIntro title="Los espacios" text="Del tapeo informal en barra a la comida larga y tranquila en la terraza." />
+  <PageIntro title="Nuestros espacios" text="Tres ambientes y una misma forma de entender la buena mesa: del aperitivo en la barra a la sobremesa en la terraza." />
 
   <div class="wrap list">
     {espacios.map((e, i) => (
@@ -51,6 +52,7 @@ const galeria = [
         <div class="txt">
           <h2 id={`${e.id}-t`}>{e.nombre}</h2>
           <p>{e.texto}</p>
+          <a class="link" href={base + e.enlace.href}>{e.enlace.label} <Icon name="arrow" /></a>
         </div>
       </section>
     ))}
@@ -101,8 +103,13 @@ const galeria = [
     padding: clamp(32px, 5vw, 72px);
     background: var(--ink-2);
   }
+  .txt .link {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
   .txt p {
-    max-width: 36ch;
+    max-width: 44ch;
+    text-wrap: pretty;
     font-size: 1.0625rem;
     color: var(--muted);
   }

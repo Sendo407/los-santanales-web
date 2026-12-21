@@ -1,0 +1,250 @@
+---
+// Moldes para las cartas en PDF (A4). No son para visitar: `npm run pdf` las imprime
+// en public/pdf/*.pdf, que es lo que enlaza la sección «La carta en PDF».
+import '@fontsource/montserrat/latin-300.css';
+import '@fontsource/montserrat/latin-400.css';
+import '@fontsource/montserrat/latin-500.css';
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo-negro.png';
+import { carta, bodega, vinosPorCopas, menuGrupos, alergenos, mostrarPrecios } from '../../data/carta';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return ['carta', 'postres', 'grupos', 'vinos'].map((doc) => ({ params: { doc } }));
+}
+const { doc } = Astro.params;
+const dulces = ['postres', 'helados'];
+const secciones = carta.filter((s) => s.platos.length > 0);
+const titulos: Record<string, string> = { carta: 'Carta', postres: 'Postres', grupos: 'Menú para grupos', vinos: 'Carta de vinos' };
+const lista =
+  doc === 'carta' ? secciones.filter((s) => !dulces.includes(s.id)) : doc === 'postres' ? secciones.filter((s) => dulces.includes(s.id)) : [];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{titulos[doc!]} · {site.shortName}</title>
+  </head>
+  <body>
+    <header class="cab">
+      <Image src={logo} alt={site.shortName} width={260} densities={[2]} class="logo" />
+      <p class="k">Restaurante en Guadarrama</p>
+      <h1>{titulos[doc!]}</h1>
+      <span class="rule" aria-hidden="true"></span>
+    </header>
+
+    <main>
+      {lista.map((s) => (
+        <section class="sec">
+          <h2>{s.titulo}</h2>
+          <ul>
+            {s.platos.map((p) => (
+              <li>
+                <span class="n">{p.nombre}</span>
+                {mostrarPrecios && p.precio && <span class="pr">{p.media ? `½ ${p.media} · ` : ''}{p.precio} €</span>}
+                {p.nota && <span class="nota">{p.nota}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      {doc === 'grupos' && (
+        <section class="sec grupos">
+          <p class="lead">Entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.</p>
+          <ul>
+            {menuGrupos.platos.map((p) => <li><span class="n">{p}</span></li>)}
+          </ul>
+          <p class="nota-g">{menuGrupos.nota}</p>
+          <p class="nota-g">Reservas para grupos: <strong>{site.phone}</strong></p>
+        </section>
+      )}
+
+      {doc === 'vinos' && (
+        <>
+          <section class="sec">
+            <h2>Vinos por copas</h2>
+            <div class="copas">
+              <div><h3>Tintos</h3><ul>{vinosPorCopas.tintos.map((v) => <li><span class="n">{v}</span></li>)}</ul></div>
+              <div><h3>Blancos</h3><ul>{vinosPorCopas.blancos.map((v) => <li><span class="n">{v}</span></li>)}</ul></div>
+            </div>
+          </section>
+          <section class="sec zonas">
+            <h2>Carta de vinos</h2>
+            <div class="cols">
+              {bodega.map((z) => (
+                <div class="zona">
+                  <h3>{z.do}</h3>
+                  <ul>
+                    {z.vinos.map((v) => (
+                      <li>
+                        <span class="n">{v.nombre}</span>
+                        {mostrarPrecios && v.precio && <span class="pr">{v.precio} €</span>}
+                        {v.nota && <span class="nota">{v.nota}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+    </main>
+
+    <footer class="pie">
+      {(doc === 'carta' || doc === 'postres') && <p class="alerg">{alergenos}</p>}
+      <p>{site.name} · {site.street}, {site.postalCode} {site.locality} · Reservas {site.phone}</p>
+      <p>{site.hoursText} · {site.closedText}</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 18mm 18mm 16mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-weight: 300;
+    color: #141414;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .cab {
+    text-align: center;
+    margin-bottom: 10mm;
+  }
+  .logo {
+    width: 52mm;
+    height: auto;
+  }
+  .k {
+    margin: 4mm 0 0;
+    font-size: 7.5pt;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: #7b1e2b;
+  }
+  h1 {
+    margin: 5mm 0 0;
+    font-weight: 300;
+    font-size: 26pt;
+    letter-spacing: 0.02em;
+  }
+  .rule {
+    display: block;
+    width: 14mm;
+    height: 0.6pt;
+    margin: 5mm auto 0;
+    background: #7b1e2b;
+  }
+  .sec {
+    text-align: center;
+    margin: 0 auto 8mm;
+    max-width: 130mm;
+    break-inside: avoid;
+  }
+  h2 {
+    margin: 0 0 4mm;
+    font-weight: 400;
+    font-size: 8.5pt;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #7b1e2b;
+  }
+  h3 {
+    margin: 0 0 2mm;
+    font-weight: 500;
+    font-size: 8pt;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0 0 2.4mm;
+    break-inside: avoid;
+  }
+  .n {
+    font-size: 11pt;
+  }
+  .pr {
+    margin-left: 3mm;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+  }
+  .nota {
+    display: block;
+    font-size: 8.5pt;
+    color: #6b6b6b;
+  }
+  .lead {
+    margin: 0 auto 6mm;
+    max-width: 110mm;
+    font-size: 11.5pt;
+  }
+  .nota-g {
+    margin: 5mm 0 0;
+    font-size: 9pt;
+    color: #555;
+  }
+  .nota-g strong {
+    font-weight: 500;
+    color: #141414;
+  }
+  .copas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8mm;
+  }
+  .zonas {
+    max-width: none;
+    break-inside: auto;
+  }
+  .cols {
+    columns: 2;
+    column-gap: 12mm;
+    text-align: center;
+  }
+  .zona {
+    break-inside: avoid;
+    margin-bottom: 6mm;
+  }
+  .zona li {
+    margin-bottom: 1.6mm;
+  }
+  .zona .n {
+    font-size: 10pt;
+  }
+  .pie {
+    margin-top: 10mm;
+    padding-top: 4mm;
+    border-top: 0.6pt solid #d9d9d9;
+    text-align: center;
+    font-size: 7.5pt;
+    color: #6b6b6b;
+    break-inside: avoid;
+  }
+  .pie p {
+    margin: 0 0 1.2mm;
+  }
+  .alerg {
+    max-width: 150mm;
+    margin: 0 auto 3mm !important;
+  }
+</style>

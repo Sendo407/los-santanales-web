@@ -49,10 +49,10 @@ const wineSchema = {
   description="Carta de vinos de Los Santanales en Guadarrama: Ribera del Duero, Rioja, Toro, Bierzo, Rueda, Albariño, cava y champagne. Vinos por copas."
   schema={[wineSchema]}
 >
-  <PageIntro title="La bodega" text="Tintos de Ribera del Duero y Rioja, blancos gallegos y de Rueda, cava y champagne para acompañar la carta." />
+  <PageIntro title="La bodega" text="Una gran selección de vinos elegidos para maridar y realzar cada uno de nuestros platos." />
 
   <div class="wrap bodega">
-    <section class="copas" aria-labelledby="copas-t">
+    <section class="copas" id="copas" aria-labelledby="copas-t">
       <div class="copas-text">
       <h2 id="copas-t">Vinos por copas</h2>
       <div class="copas-cols">
@@ -69,7 +69,7 @@ const wineSchema = {
       <Photo class="copas-photo" src={tondonia} alt="Botella de Viña Tondonia Reserva tumbada sobre una mesa de madera" ratio="auto" sizes="(min-width: 900px) 50vw, 100vw" position="50% 55%" />
     </section>
 
-    <section class="carta-vinos" aria-labelledby="vinos-t">
+    <section class="carta-vinos" id="vinos" aria-labelledby="vinos-t">
       <h2 id="vinos-t">Carta de vinos</h2>
       <div class="zonas">
         {bodega.map((d) => (
