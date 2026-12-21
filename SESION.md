@@ -1,6 +1,6 @@
 # Sesión de trabajo · Los Santanales web
 
-Última actualización: 16 de diciembre de 2026.
+Última actualización: 21 de diciembre de 2026.
 
 ## Dónde está
 
@@ -111,6 +111,7 @@ Búsquedas objetivo: restaurante Guadarrama (Inicio + ficha) · comuniones Guada
 
 Plan:
 - Esta semana (web, <1 h): noindex en 404; acortar descripciones y títulos; coordenadas en datos estructurados.
+  **Hecho el 21 dic (en local hasta «súbelo»):** 404 con `noindex` y sin canonical (prop `noindex` en `Base.astro`); títulos ≤62 y descripciones ≤150 caracteres en Inicio, Carta, Grupos y Cómo llegar; `geo` en el JSON-LD con las coordenadas del nodo de OpenStreetMap (`site.latitude/longitude`). Sigue pendiente: número de la calle y rango de precios (cliente).
 - Al publicar: dominio + Search Console + sitemap; ficha de Google Business coherente con la web; pedir reseñas.
 - Trimestre: reforzar Grupos para comuniones (aforo, menú, temporada, preguntas); ampliar Cómo llegar; revisar NAP en TripAdvisor, Gastroranking, Guía del Ocio, Bodas.net, Páginas Amarillas.
 

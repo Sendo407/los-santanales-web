@@ -13,8 +13,10 @@ interface Props {
   description: string;
   overlayHeader?: boolean;
   schema?: Record<string, unknown>[];
+  /** Páginas que no deben aparecer en Google (404). */
+  noindex?: boolean;
 }
-const { title, description, overlayHeader = false, schema = [] } = Astro.props;
+const { title, description, overlayHeader = false, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = await getImage({ src: ogDefault, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, Astro.site);
@@ -40,6 +42,7 @@ const restaurant = {
   servesCuisine: ['Española', 'Ibéricos', 'Tapas', 'Carnes', 'Pescados'],
   acceptsReservations: 'True',
   hasMap: site.mapsUrl,
+  geo: { '@type': 'GeoCoordinates', latitude: site.latitude, longitude: site.longitude },
   menu: new URL(base + 'carta/', Astro.site).href,
   address: {
     '@type': 'PostalAddress',
@@ -69,8 +72,8 @@ const ld = [restaurant, ...schema];
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
-    <meta name="robots" content="index, follow" />
+    {!noindex && <link rel="canonical" href={canonical.href} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="theme-color" content="#0b0b0b" />
     <script is:inline>
       // Modo día / noche: lo elegido se recuerda; si no, se sigue el del sistema. Va antes de pintar.

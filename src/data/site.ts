@@ -12,6 +12,9 @@ const demoSite = {
   locality: 'Guadarrama',
   region: 'Madrid',
   country: 'ES',
+  // Coordenadas del restaurante en OpenStreetMap (nodo 13270128748), comprobadas el 21 dic 2026.
+  latitude: 40.6738463,
+  longitude: -4.091681,
   addressNote: 'Junto a la comisaría de policía, muy cerca del centro.',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Los+Santanales+de+Casado+Guadarrama',
   mapsEmbed: 'https://www.google.com/maps?q=Los+Santanales+de+Casado,+Calle+Recaredo+Collar,+28440+Guadarrama&output=embed',
