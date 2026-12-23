@@ -1,0 +1,825 @@
+---
+import { i18n } from '../i18n';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Slider from '../components/Slider.astro';
+import { fotosBarra } from '../data/fotos-barra';
+import { fotosTerraza } from '../data/fotos-terraza';
+import OpenStatus from '../components/OpenStatus.astro';
+import { site } from '../data/site';
+import logo from '../assets/brand/logo-blanco.png';
+// Prueba (21 dic 2026): pulpo a la gallega de la sesión nueva. Antes: barra-restaurante-guadarrama.jpg.
+import heroImg from '../assets/photos/platos/gambas-hero.jpg';
+import salon from '../assets/photos/salon-comedor.jpg';
+import salon2 from '../assets/photos/salon-comedor-2.jpg';
+import jamones from '../assets/photos/barra/jamones-botellas.jpg';
+import mesa from '../assets/photos/mesa-salon.jpg';
+import escalera from '../assets/photos/salon-escalera.jpg';
+import langostinos from '../assets/photos/platos/langostinos.jpg';
+import almejas from '../assets/photos/platos/almejas.jpg';
+import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
+import sepia from '../assets/photos/carta/sepia-plancha.jpg';
+import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
+import jamon from '../assets/photos/carta/jamon-iberico-bellota.jpg';
+import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
+import alcachofas from '../assets/photos/carta/flores-alcachofa.jpg';
+
+
+// Platos de la sesión de fotos nueva (21 dic 2026). Primero el marisco: es lo que el restaurante quiere destacar.
+const platos = [
+  { src: langostinos, nombre: 'Langostinos fritos', alt: 'Langostinos fritos en tempura con salsa alioli', pos: '50% 50%' },
+  { src: pulpo, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera', pos: '50% 50%' },
+  { src: almejas, nombre: 'Almejas', alt: 'Almejas en plato azul con limón', pos: '50% 50%' },
+  { src: sepia, nombre: 'Sepia a la plancha', alt: 'Sepia a la plancha con alioli y limón', pos: '50% 50%' },
+  { src: anchoas, nombre: 'Anchoas de Santoña', alt: 'Anchoas de Santoña sobre tomate con aceitunas', pos: '50% 50%' },
+  { src: jamon, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota cortado a cuchillo', pos: '50% 50%' },
+  { src: chuleton, nombre: 'Chuletón de vaca', alt: 'Chuletón de vaca cortado con patatas fritas', pos: '50% 50%' },
+  { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha', pos: '50% 50%' },
+];
+const platosFull = await Promise.all(platos.map((p) => getImage({ src: p.src, width: Math.min(2000, p.src.width) })));
+const carta = [
+  { label: 'Entrantes fríos', href: 'carta/#entrantes-frios' },
+  { label: 'Ensaladas', href: 'carta/#ensaladas' },
+  { label: 'Entrantes calientes', href: 'carta/#entrantes-calientes' },
+  { label: 'Pescados', href: 'carta/#pescados' },
+  { label: 'Carnes', href: 'carta/#carnes' },
+  { label: 'Postres', href: 'carta/#postres' },
+  { label: 'Bodega', href: 'bodega/' },
+];
+const { t, ruta } = i18n(Astro.url);
+---
+<Base
+  title="Los Santanales · Marisco e ibéricos en Guadarrama, Madrid"
+  description="Marisco, pescado e ibéricos en el centro de Guadarrama: ostras Gillardeau, gambas, zamburiñas y pulpo. Barra, salón y terraza. Reservas: 918 54 28 15."
+  overlayHeader
+>
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <Image src={heroImg} alt="" widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <h1 id="hero-title" class="visually-hidden">{t('Los Santanales de Casado, restaurante de marisco e ibéricos en Guadarrama')}</h1>
+    <p class="hero-place caps h-in" style="--d:0ms">{t('Restaurante en Guadarrama')}</p>
+    <Image class="hero-logo h-in" style="--d:120ms" src={logo} alt="" width={600} densities={[1, 1.5]} loading="eager" />
+    <div class="hero-foot h-in" style="--d:320ms">
+    <a href={site.phoneHref} class="hbox" aria-label={`${t('Reserva: llamar al')} ${site.phone}`}>
+      <span class="hbox-label">{t('Reserva')}</span>
+      <span class="hbox-sep" aria-hidden="true"></span>
+      <span class="hbox-tel"><Icon name="phone" />{site.phone}</span>
+    </a>
+    <OpenStatus class="hero-status" />
+    </div>
+  </section>
+
+  <section class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-text wrap">
+      <span class="rule" aria-hidden="true"></span>
+      <h2 id="welcome-title" class="caps">{t('Los Santanales · Gastronomía en la Sierra de Guadarrama')}</h2>
+      <p>{t('La esencia de nuestra cocina reside en el respeto por el buen producto. Una cuidada selección de mariscos, pescados, carnes y embutidos, donde la materia prima y la tradición marcan cada detalle. Un homenaje a la buena mesa.')}</p>
+    </div>
+  </section>
+
+  <section class="spaces section wrap" aria-labelledby="spaces-title">
+    <h2 id="spaces-title" class="center-title">{t('Espacios')}</h2>
+
+    <div class="zz">
+      <div class="zt">
+        <h3>{t('La barra')}</h3>
+        <p>{t('Raciones e ibéricos con una caña o un buen vino, viendo cómo se preparan los platos. Cortadores de jamón y tiradores de cerveza.')}</p>
+        <a class="link" href={ruta('espacios/#barra')}>{t('Ver la barra')} <Icon name="arrow" /></a>
+      </div>
+      <Slider class="zp" photos={fotosBarra} label="la barra" sizes="(min-width: 900px) 50vw, 100vw" />
+    </div>
+
+    <div class="zz rev">
+      <div class="zt">
+        <h3>{t('Salón comedor')}</h3>
+        <p>{t('Exquisitamente decorado, pensado para celebraciones, eventos especiales y comidas sin prisa.')}</p>
+        <a class="link" href={ruta('espacios/#salon')}>{t('Ver el salón')} <Icon name="arrow" /></a>
+      </div>
+      <Slider class="zp" label="el salón" sizes="(min-width: 900px) 50vw, 100vw" photos={[
+        { src: salon, alt: 'Salón comedor de Los Santanales en Guadarrama' },
+        { src: salon2, alt: 'Mesas vestidas en el salón comedor de Los Santanales' },
+      ]} />
+    </div>
+
+    <div class="zz">
+      <div class="zt">
+        <h3>{t('Terraza interior')}</h3>
+        <p>{t('Al fondo del restaurante, un amplio patio tranquilo para largas comidas y cenas.')}</p>
+        <a class="link" href={ruta('espacios/#terraza')}>{t('Ver la terraza')} <Icon name="arrow" /></a>
+      </div>
+      <Slider class="zp" photos={fotosTerraza} label="la terraza" sizes="(min-width: 900px) 50vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="kitchen wrap" aria-labelledby="kitchen-title">
+    <div class="kitchen-text">
+      <h2 id="kitchen-title">{t('Gastronomía')}</h2>
+      <p class="lead">{t('Marisco, pescado e ibéricos que buscamos por todo el país para traerlos a nuestra mesa.')}</p>
+      <p class="kitchen-dishes">{t('Ostras Gillardeau, gambas y zamburiñas a la plancha, pulpo a la gallega o romanitas de cigala. Y los platos de siempre: jamón de bellota, judiones de La Granja y chuletón.')}</p>
+      <a class="link" href={ruta('carta/')}>{t('Ver la carta')} <Icon name="arrow" /></a>
+    </div>
+    <Photo class="kitchen-photo" src={jamones} alt="Jamones ibéricos colgados junto al botellero de Los Santanales, Guadarrama" ratio="auto" sizes="(min-width: 900px) 55vw, 100vw" position="62% 45%" />
+  </section>
+
+  <section class="dishes" aria-label={t('Algunos de nuestros platos')} data-reel data-lb-group>
+    <div class="reel" data-track tabindex="0" role="group" aria-roledescription={t('carrusel')} aria-label={t('Fotos de platos')}>
+      {platos.map((p, k) => (
+        <figure class="reel-item">
+          <button class="reel-img" type="button" data-lb-open={k} aria-label={`${t('Ver en grande:')} ${t(p.nombre)}`}>
+            <Image src={p.src} alt={t(p.alt)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 78vw" loading="lazy" style={`object-position:${p.pos}`} data-full={platosFull[k].src} data-cap={t(p.nombre)} />
+          </button>
+          <figcaption>{t(p.nombre)}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="wrap reel-ctrl">
+      <span class="reel-progress" aria-hidden="true"><span data-progress></span></span>
+      <div class="reel-btns">
+        <button class="reel-btn" type="button" data-step="-1" aria-label={t('Fotos anteriores')}><Icon name="arrow" class="flip" /></button>
+        <button class="reel-btn" type="button" data-step="1" aria-label={t('Fotos siguientes')}><Icon name="arrow" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu-band" aria-labelledby="menu-title">
+    <Photo class="menu-photo" src={mesa} alt="Mesa vestida con pan y copas en el salón de Los Santanales" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" position="35% 50%" />
+    <div class="menu-text">
+      <h2 id="menu-title">{t('La carta')}</h2>
+      <p class="muted">{t('De las ostras y el marisco a la plancha al chuletón de vaca, con una bodega de Ribera del Duero, Rioja y champagne.')}</p>
+      <nav aria-label={t('Secciones de la carta')}>
+        {carta.map((c) => (
+          <a class="mrow" href={ruta(c.href)}><span>{t(c.label)}</span><Icon name="arrow" /></a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <section class="section wrap groups-sec" aria-labelledby="groups-title">
+    <div class="zz rev groups">
+      <div class="zt">
+        <h2 id="groups-title">{t('Menú para grupos')}</h2>
+        <p>{t('Entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.')}</p>
+        <a class="link" href={ruta('carta/#menu-grupos')}>{t('Ver el menú')} <Icon name="arrow" /></a>
+      </div>
+      <Photo class="zp" src={escalera} alt="Salón comedor de Los Santanales en Guadarrama, con escalera de forja" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" />
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-inner section">
+      <div class="contact-text">
+        <h2 id="contact-title">{t('Contacto')}</h2>
+        <dl class="facts">
+          <div>
+            <dt>{t('Dirección')}</dt>
+            <dd>{site.street}<br />{site.postalCode} {site.locality}, {site.region}<span class="note">{t(site.addressNote)}</span></dd>
+            <dd><a class="link" href={ruta('nosotros/#como-llegar')}>{t('Cómo llegar')} <Icon name="arrow" /></a></dd>
+          </div>
+          <div><dt>{t('Teléfono')}</dt><dd><a class="tel" href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>{t('Horario')}</dt><dd>{t(site.hoursText)}<br /><span class="muted">{t(site.closedText)}</span></dd></div>
+          <div>
+            <dt>{t('Síguenos')}</dt>
+            <dd class="social"><a href={site.instagram} rel="noopener">Instagram</a><a href={site.facebook} rel="noopener">Facebook</a></dd>
+          </div>
+        </dl>
+      </div>
+      <MapEmbed />
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Carrusel de platos: desplazamiento nativo con imán (dedo, trackpad, teclado) y flechas.
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((el) => {
+    const track = el.querySelector<HTMLElement>('[data-track]')!;
+    const bar = el.querySelector<HTMLElement>('[data-progress]');
+    const [prev, next] = el.querySelectorAll<HTMLButtonElement>('[data-step]');
+    const sync = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const f = max > 0 ? track.scrollLeft / max : 1;
+      // La barra arranca con el trozo visible y se llena al llegar al final.
+      const seen = track.clientWidth / track.scrollWidth;
+      if (bar) bar.style.transform = `scaleX(${seen + (1 - seen) * f})`;
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft > max - 4;
+    };
+    el.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const item = track.querySelector<HTMLElement>('.reel-item');
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        const step = item ? item.offsetWidth + gap : track.clientWidth;
+        track.scrollBy({ left: Number(b.dataset.step) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }),
+    );
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  });
+</script>
+
+<style>
+  /* Portada: foto, rótulo arriba, logo en el centro y la caja Reserva | teléfono abajo. */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Velo general ligero para que la madera conserve su calor; más oscuro solo donde hay texto. */
+    background:
+      radial-gradient(42% 30% at 50% 50%, rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, 0.55) 100%),
+      rgba(0, 0, 0, 0.36);
+  }
+  .hero-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+  :global(.js) .hero-media :global(img) {
+    animation: hero-settle 2400ms var(--ease-out) both;
+  }
+  .hero-place {
+    position: absolute;
+    top: calc(var(--header-h) + clamp(12px, 3svh, 40px));
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding-inline: var(--gutter);
+    text-align: center;
+    font-size: 0.875rem;
+    letter-spacing: 0.45em;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7);
+  }
+  .hero :global(.hero-logo) {
+    width: min(600px, 78vw);
+    height: auto;
+  }
+  .hero-foot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: clamp(28px, 6svh, 60px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero :global(.hero-status) {
+    color: var(--fg);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
+  }
+  /* Un solo botón: toda la caja llama, aunque se vea partida en «Reserva | teléfono». */
+  .hbox {
+    display: flex;
+    align-items: stretch;
+    min-height: 52px;
+    border: 1px solid var(--fg);
+    color: var(--fg);
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 300ms ease,
+      transform 160ms var(--ease-out);
+  }
+  .hbox-label,
+  .hbox-tel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hbox-label {
+    padding: 0 40px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+  .hbox-tel {
+    padding: 0 34px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hbox-tel :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .hbox-sep {
+    width: 1px;
+    margin: 12px 0;
+    background: color-mix(in srgb, var(--fg) 50%, transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hbox:hover {
+      background: rgba(245, 245, 245, 0.1);
+    }
+  }
+  .hbox:active {
+    transform: scale(0.97);
+    background: rgba(245, 245, 245, 0.16);
+  }
+  :global(.js) .h-in {
+    animation: hero-in 1000ms var(--ease-out) both;
+    animation-delay: calc(var(--d, 0ms) + 120ms);
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+    }
+  }
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  /* Bienvenida: fondo liso tras la foto de la portada. */
+  .welcome {
+    display: grid;
+    place-items: center;
+    padding-block: var(--section);
+    text-align: center;
+  }
+  .welcome-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    max-width: 820px;
+  }
+  .welcome-text h2 {
+    font-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+    font-weight: 400;
+    letter-spacing: 0.42em;
+    line-height: 2.2;
+    color: var(--fg);
+  }
+  .welcome-text p {
+    max-width: 58ch;
+    color: var(--fg-2);
+    text-wrap: balance;
+  }
+
+  .center-title {
+    text-align: center;
+    margin-bottom: min(clamp(36px, 5vw, 64px), 7svh);
+  }
+
+  /* Filas de foto y texto alternas (zigzag), alineadas en rejilla de dos columnas iguales. */
+  .zz {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: min(clamp(340px, 32vw, 460px), calc(100svh - var(--header-h) - 40px));
+  }
+  .zz.rev > .zt {
+    order: 2;
+  }
+  .zt {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding: clamp(32px, 5vw, 64px);
+    background: var(--ink-2);
+  }
+  .zt p {
+    max-width: 42ch;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .zt :global(.link) {
+    margin-top: 6px;
+  }
+  .zz :global(.zp) {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto !important;
+  }
+  .groups.zz {
+    height: min(clamp(380px, 34vw, 480px), calc(100svh - var(--header-h) - 40px));
+  }
+  .groups h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  }
+
+
+  /* Gastronomía: texto a la izquierda y foto a la derecha, en la rejilla de la página; el carrusel va debajo. */
+  .kitchen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+    padding-top: var(--section);
+  }
+  .kitchen :global(.kitchen-photo) {
+    height: min(clamp(360px, 36vw, 540px), calc(100svh - var(--header-h) - 80px));
+    max-height: none;
+    aspect-ratio: auto !important;
+  }
+  .kitchen-text {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .kitchen-text .lead {
+    max-width: 30ch;
+    color: var(--fg);
+  }
+  .kitchen-dishes {
+    max-width: 46ch;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .kitchen-text :global(.link) {
+    margin-top: 6px;
+  }
+
+  /* Carrusel de platos: tira que sale del margen izquierdo del texto y se corta en el borde derecho.
+     Las fotos son de 720 px: las tarjetas no pasan de 560 px para que no se vean pixeladas. */
+  .dishes {
+    margin-top: min(clamp(48px, 6vw, 80px), 9svh);
+    padding-bottom: var(--section);
+  }
+  .reel {
+    --start: max(var(--gutter), env(safe-area-inset-left, 0px), (100% - var(--max)) / 2 + var(--gutter));
+    display: flex;
+    gap: clamp(12px, 1.4vw, 20px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--start);
+    padding-inline: var(--start) var(--gutter);
+    padding-block: 0 48px;
+    margin-bottom: -48px;
+    scrollbar-width: none;
+  }
+  .reel::-webkit-scrollbar {
+    display: none;
+  }
+  .reel:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 6px;
+  }
+  .reel-item {
+    flex: 0 0 min(78vw, 460px);
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .reel-img {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--ink-3);
+  }
+  .reel-img :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-item:hover .reel-img :global(img) {
+      transform: scale(1.04);
+    }
+  }
+  .reel-img:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .reel-item figcaption {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-2);
+  }
+  .reel-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .reel-progress {
+    flex: 1;
+    max-width: 240px;
+    height: 1px;
+    background: var(--line);
+    overflow: hidden;
+  }
+  .reel-progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out);
+  }
+  .reel-btns {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+  }
+  .reel-btn {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    transition: opacity 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
+  }
+  .reel-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+  .reel-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  .reel-btn :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .reel-btn :global(.flip) {
+    transform: rotate(180deg);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-btn:hover:not(:disabled) {
+      border-color: var(--fg);
+    }
+  }
+  /* En el móvil se desliza con el dedo: las flechas sobran. */
+  @media (pointer: coarse) {
+    .reel-btns {
+      display: none;
+    }
+    .reel-progress {
+      max-width: none;
+    }
+  }
+
+  /* La carta: foto a media pantalla y el índice de secciones como filas. */
+  .menu-band {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Altura mínima, no fija: con siete filas el texto no cabía en 680 px, se salía por abajo
+       y se comía la separación con Celebraciones. */
+    min-height: min(680px, calc(100svh - var(--header-h)));
+  }
+  .menu-band :global(.menu-photo) {
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto !important;
+  }
+  .menu-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(40px, 5svh, 80px) clamp(28px, 7vw, 110px);
+  }
+  .menu-text > p {
+    margin: 18px 0 min(36px, 4svh);
+    max-width: 40ch;
+  }
+  .mrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: min(18px, 2svh) 4px min(18px, 2svh) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+    font-weight: 300;
+    text-decoration: none;
+    transition: background-color 240ms ease, color 200ms ease;
+  }
+  .mrow span {
+    transition: transform 240ms var(--ease-out);
+  }
+  .mrow:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .mrow :global(svg) {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    color: var(--accent);
+    transition: transform 240ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mrow:hover {
+      background: var(--tint);
+    }
+    .mrow:hover span {
+      transform: translateX(14px);
+    }
+    .mrow:hover :global(svg) {
+      transform: translateX(4px);
+    }
+  }
+  .mrow:active {
+    background: var(--tint);
+  }
+  /* Portátiles de poca altura: filas más compactas para que La carta quepa en una pantalla. */
+  @media (min-width: 56.25em) and (max-height: 820px) {
+    .menu-text {
+      padding-block: 28px;
+    }
+    .menu-text > p {
+      margin: 12px 0 20px;
+    }
+    .mrow {
+      padding-block: min(14px, 1.6svh);
+      font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem);
+    }
+  }
+
+  /* Contacto: mismo fondo que Celebraciones, así que un solo hueco entre ambas. */
+  .groups-sec {
+    padding-bottom: 0;
+  }
+  .contact-inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .contact-text {
+    padding-right: clamp(32px, 5vw, 80px);
+  }
+  .contact :global(.map) {
+    height: 100%;
+  }
+  .facts {
+    margin: min(clamp(28px, 4vw, 44px), 4svh) 0 0;
+    display: grid;
+    gap: min(28px, 3svh);
+  }
+  .facts dt {
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .facts .note {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .facts :global(.link) {
+    padding-bottom: 0;
+  }
+  .tel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.375rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .social {
+    display: flex;
+    gap: 22px;
+  }
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .social a:hover,
+    .tel:hover {
+      color: var(--accent-hi);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .zz,
+    .groups.zz {
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+    }
+    .zz > .zt,
+    .zz.rev > .zt {
+      order: 2;
+    }
+    .zz + .zz {
+      margin-top: 36px;
+    }
+    .zz :global(.zp) {
+      height: min(300px, 42svh);
+    }
+    .zt {
+      padding: 22px 0 8px;
+      background: none;
+    }
+    .contact-text {
+      padding-right: 0;
+    }
+    .contact-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .menu-band {
+      grid-template-columns: minmax(0, 1fr);
+      height: auto;
+      min-height: 0;
+    }
+    .menu-band :global(.menu-photo) {
+      height: min(200px, 26svh);
+    }
+    .menu-text {
+      padding: 32px var(--gutter) 40px;
+    }
+    .mrow {
+      padding-block: 12px;
+    }
+    /* El mapa vive en Cómo llegar; en el móvil basta el enlace. */
+    .contact :global(.map) {
+      display: none;
+    }
+    /* El botón flotante de reservar (CallBar) ocupa la esquina de abajo: la caja y el horario quedan por encima. */
+    .hero-foot {
+      bottom: calc(var(--callbar, 0px) + 12px);
+    }
+    .welcome-text h2 {
+      font-size: 0.8125rem;
+      letter-spacing: 0.26em;
+      line-height: 2;
+    }
+    .kitchen {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+    .kitchen :global(.kitchen-photo) {
+      height: min(300px, 42svh);
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-place {
+      font-size: 0.75rem;
+      letter-spacing: 0.36em;
+    }
+    .hbox-label {
+      padding: 0 18px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+    }
+    .hbox-tel {
+      padding: 0 16px;
+      font-size: 0.8125rem;
+      letter-spacing: 0.12em;
+      gap: 8px;
+    }
+    .hbox-tel :global(svg) {
+      width: 14px;
+      height: 14px;
+    }
+    .hbox-sep {
+      margin: 10px 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .h-in,
+    :global(.js) .hero-media :global(img) {
+      animation: none;
+    }
+  }
+</style>

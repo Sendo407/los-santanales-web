@@ -1,4 +1,5 @@
 ---
+import { i18n } from '../i18n';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 interface Props { tall?: boolean }
@@ -7,14 +8,15 @@ const places = {
   restaurant: { lat: site.latitude, lng: site.longitude, label: site.shortName },
   parking: { lat: site.parking.latitude, lng: site.parking.longitude, label: 'Parking' },
 };
+const { t } = i18n(Astro.url);
 ---
 <div class:list={['map', { tall }]} data-map={JSON.stringify(places)}>
   <div class="map-cover">
     <Icon name="pin" />
     <p>{site.street}<br />{site.postalCode} {site.locality}</p>
-    <p class="note">Cargando el mapa… <a href={site.mapsUrl} rel="noopener">Abrir en Google Maps</a></p>
+    <p class="note">{t('Cargando el mapa…')} <a href={site.mapsUrl} rel="noopener">{t('Abrir en Google Maps')}</a></p>
   </div>
-  <div class="map-canvas" role="img" aria-label={`Mapa: ${site.shortName} en ${site.street}, ${site.locality}, y el ${site.parking.name.toLowerCase()}, a unos 3 minutos andando`}></div>
+  <div class="map-canvas" role="img" aria-label={t('Mapa: el restaurante y el aparcamiento de la plaza de toros, a unos 3 minutos andando')}></div>
 </div>
 
 <script>

@@ -1,4 +1,5 @@
 ---
+import { i18n } from '../i18n';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -30,6 +31,10 @@ const ldImages = await Promise.all(
   ].map(async ([w, h]) => new URL((await getImage({ src: ogDefault, width: w, height: h, fit: 'cover', format: 'jpg' })).src, Astro.site).href),
 );
 const base = import.meta.env.BASE_URL;
+const { lang, t, ruta, pagina } = i18n(Astro.url);
+const titulo = t(title);
+const descripcion = t(description);
+const abs = (ruta: string) => new URL(ruta, Astro.site).href;
 
 const restaurant = {
   '@context': 'https://schema.org',
@@ -40,12 +45,12 @@ const restaurant = {
   url: new URL(base, Astro.site).href,
   telephone: site.phoneIntl,
   image: ldImages,
-  description: 'Restaurante de marisco, pescado e ibéricos en el centro de Guadarrama (Madrid): ostras, gambas, zamburiñas, pulpo y chuletón. Barra, salón y terraza.',
-  servesCuisine: ['Marisco', 'Pescados', 'Ibéricos', 'Española', 'Carnes', 'Tapas'],
+  description: t('Restaurante de marisco, pescado e ibéricos en el centro de Guadarrama (Madrid): ostras, gambas, zamburiñas, pulpo y chuletón. Barra, salón y terraza.'),
+  servesCuisine: lang === 'en' ? ['Seafood', 'Fish', 'Ibérico ham', 'Spanish', 'Meat', 'Tapas'] : ['Marisco', 'Pescados', 'Ibéricos', 'Española', 'Carnes', 'Tapas'],
   acceptsReservations: 'True',
   hasMap: site.mapsUrl,
   geo: { '@type': 'GeoCoordinates', latitude: site.latitude, longitude: site.longitude },
-  menu: new URL(base + 'carta/', Astro.site).href,
+  menu: abs(ruta('carta/')),
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.street,
@@ -68,22 +73,30 @@ const restaurant = {
 const ld = [restaurant, ...schema];
 ---
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
     {!noindex && <link rel="canonical" href={canonical.href} />}
+    {pagina !== undefined && (
+      <>
+        <link rel="alternate" hreflang="es" href={abs(ruta(pagina, 'es'))} />
+        <link rel="alternate" hreflang="en" href={abs(ruta(pagina, 'en'))} />
+        <link rel="alternate" hreflang="x-default" href={abs(ruta(pagina, 'es'))} />
+      </>
+    )}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
     <link rel="sitemap" href={base + 'sitemap-index.xml'} />
     <meta property="og:type" content="restaurant" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_ES' : 'en_GB'} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={ogUrl.href} />
     <meta property="og:image:width" content="1200" />
@@ -107,7 +120,7 @@ const ld = [restaurant, ...schema];
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{t('Saltar al contenido')}</a>
     <Header overlay={overlayHeader} />
     <main id="contenido">
       <slot />

@@ -243,6 +243,14 @@ Del cliente: número de la calle, acceso a la ficha de Google, rango de precios,
 - **Decisión:** los PDF se abren en pestaña nueva, sin visor ni popup (mejor en móvil; para el SEO da igual).
 - Si cambia la carta: PDF nuevo del cliente y `npm run pdf -- "ruta.pdf"` (necesita `pip install pymupdf fonttools brotli`).
 
+## Web en inglés (publicada el 23 dic 2026)
+
+- Páginas propias en `/en/`: `/en/`, `/en/menu/`, `/en/wines/`, `/en/spaces/`, `/en/about/`, `/en/legal-notice/`. Cada página existe una sola vez en `src/views/`; `src/pages/` y `src/pages/en/` solo la llaman.
+- Traducciones en `src/i18n/en.ts` (la clave es el texto en español). **Al cambiar o añadir un texto o un plato hay que añadir su traducción**: si falta, `npm run build` falla y dice cuál.
+- Selector EN/ES en la cabecera y en el menú del móvil; lleva a la misma página en el otro idioma. Sin redirección automática por idioma (perjudica al SEO). `hreflang`, `og:locale`, datos estructurados y mapa del sitio en los dos idiomas.
+- Carta en inglés: debajo de cada plato va su nombre en español, para pedirlo. PDF en inglés (`menu`, `desserts`, `group-menu`, `wine-list`) con el mismo diseño: los genera el mismo `npm run pdf` con las traducciones de `en.ts`. **Si cambia una traducción de la carta, hay que volver a generarlos.**
+- Pendiente de revisar con el cliente: traducción de alérgenos y de carrillera (¿cerdo o ternera?), cabeza de jabalí, pargo, sapito o pixín y zamburiñas.
+
 ## Pendiente para la próxima sesión (21 dic 2026)
 - Confirmar con el cliente: langostinos fritos y almejas (salen en el carrusel de platos pero no en la carta impresa); origen y derechos de la foto de la portada (gambas en pizarra, 1024 px, parece de banco/IA) y de `bodega/vina-tondonia.jpg` (IA, etiqueta inventada); «lejos del ruido de la calle» y «luz cálida» en Espacios.
 - Fotos que faltan: postres (la del cuadro/antiguas 720×300), salón comedor nuevo, fachada sin decoración navideña, original grande de la portada.

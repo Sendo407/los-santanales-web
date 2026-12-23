@@ -1,0 +1,155 @@
+---
+import { i18n } from '../i18n';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Icon from '../components/Icon.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import Slider from '../components/Slider.astro';
+import placa from '../assets/photos/placa-fachada.jpg';
+import cartel from '../assets/photos/barra/cartel-fachada.jpg';
+import fachadaNoche from '../assets/photos/barra/fachada-noche.jpg';
+import puerta from '../assets/photos/barra/puerta-entrada.jpg';
+import { site } from '../data/site';
+
+// Textos de la web actual del restaurante (lossantanales.com). La historia de la casa irá aquí cuando la tengamos del cliente.
+const pilares = [
+  { t: 'El mejor ambiente', d: 'Hemos cuidado hasta el último detalle para que disfrutes de cada segundo en la casa.' },
+  { t: 'Nuestra oferta', d: 'Buscamos por todo el país la mejor calidad: ostras, gambas y zamburiñas, jamones y quesos de lo mejor que hayas probado.' },
+  { t: 'Servicio', d: 'Los mejores cortadores de jamón y tiradores de cerveza, para que disfrutes aún más.' },
+];
+// Exterior del restaurante (sesión nueva, carpeta BARRA ENTRADA; luces de Navidad en la fachada).
+const exterior = [
+  { src: cartel, alt: 'Cartel de Los Santanales, terraza jardín, en la fachada de piedra iluminada de noche' },
+  { src: fachadaNoche, alt: 'Fachada de Los Santanales de noche, con balcón, guirnaldas de luces y la terraza a pie de calle', pos: '50% 40%' },
+  { src: puerta, alt: 'Puerta de entrada de Los Santanales enmarcada en piedra y guirnalda iluminada', pos: '50% 45%' },
+  { src: placa, alt: 'Placa de Los Santanales en la fachada de piedra del restaurante, en Guadarrama', pos: '50% 55%' },
+];
+const { t } = i18n(Astro.url);
+---
+<Base
+  title="Nosotros y cómo llegar · Los Santanales, Guadarrama"
+  description="Restaurante de marisco e ibéricos en el centro de Guadarrama, en la C/ Recaredo Collar. Aparcamiento gratis en la plaza de toros, a 3 minutos andando."
+>
+  <PageIntro title="Nosotros" text="Restaurante de marisco e ibéricos en el centro de Guadarrama, en la Sierra de Madrid. Calidad, servicio y un ambiente cuidado al detalle para que siempre quieras volver." />
+
+  <section class="wrap casa" aria-label={t('La casa')}>
+    <Slider class="casa-slider" photos={exterior} label="la fachada" sizes="(min-width: 900px) 45vw, 100vw" />
+    <dl class="pilares">
+      {pilares.map((p) => (
+        <div><dt>{t(p.t)}</dt><dd>{t(p.d)}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap llegar-head" id="como-llegar" aria-labelledby="llegar-t">
+    <h2 id="llegar-t">{t('Cómo llegar')}</h2>
+    <p class="llegar-text">{t(site.addressNote)}</p>
+    <OpenStatus />
+  </section>
+
+  <section class="wrap visit" aria-label={t('Dirección, aparcamiento y horario')}>
+    <dl class="facts">
+      <div><dt>{t('Dirección')}</dt><dd>{site.street}<br />{site.postalCode} {site.locality}, {site.region}</dd></div>
+      <div><dt>{t('Aparcamiento')}</dt><dd>{t(site.parking.name)}<br /><span class="muted">{t(site.parking.note)}</span></dd></div>
+      <div><dt>{t('Horario')}</dt><dd>{t(site.hoursText)}<br /><span class="muted">{t(site.closedText)}. {t(site.holidaysText)}</span></dd></div>
+      <div><dt>{t('Reservas')}</dt><dd><a class="tel" href={site.phoneHref}>{site.phone}</a></dd></div>
+      <div class="acts">
+        <a class="btn btn--primary" href={site.phoneHref}><Icon name="phone" />{t('Llamar')}</a>
+        <a class="btn" href={site.mapsUrl} rel="noopener"><Icon name="pin" />{t('Abrir en Google Maps')}</a>
+      </div>
+    </dl>
+    <MapEmbed tall />
+  </section>
+  <div class="section"></div>
+</Base>
+
+<style>
+  .casa :global(.casa-slider) {
+    aspect-ratio: 4 / 3;
+  }
+  .casa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+  }
+  .pilares {
+    margin: 0;
+  }
+  .pilares div {
+    display: grid;
+    gap: 8px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--line-accent);
+  }
+  .pilares div:first-child {
+    border-top: 1px solid var(--line-accent);
+  }
+  .pilares dt {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+    font-weight: 300;
+    line-height: 1.2;
+  }
+  .pilares dd {
+    margin: 0;
+    color: var(--fg-2);
+    max-width: 44ch;
+  }
+  .llegar-head {
+    margin-top: var(--section);
+    padding-bottom: clamp(40px, 5vw, 64px);
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+  .llegar-head h2 {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  }
+  .llegar-text {
+    max-width: 44ch;
+    font-size: 1.125rem;
+    color: var(--fg-2);
+  }
+  .visit {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: clamp(40px, 6vw, 96px);
+  }
+  .facts {
+    margin: 0;
+    display: grid;
+    gap: 30px;
+    align-content: start;
+  }
+  .facts dt {
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .tel {
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  @media (max-width: 899px) {
+    .casa,
+    .visit {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

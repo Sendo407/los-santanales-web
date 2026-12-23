@@ -1,0 +1,49 @@
+---
+import { i18n } from '../i18n';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+// PENDIENTE: datos fiscales del titular (razón social, CIF, registro) a facilitar por el cliente.
+const { t } = i18n(Astro.url);
+---
+<Base title="Aviso legal y privacidad · Los Santanales" description="Aviso legal, política de privacidad y cookies de la web de Los Santanales de Casado, restaurante en Guadarrama.">
+  <PageIntro title="Aviso legal y privacidad" />
+  <div class="wrap legal">
+    <section>
+      <h2>{t('Titular de la web')}</h2>
+      <p>{t('[Razón social del titular] · CIF [pendiente]')}<br />{site.street}, {site.postalCode} {site.locality} ({site.region})<br />{t('Teléfono')} {site.phone}</p>
+    </section>
+    <section>
+      <h2>{t('Datos personales')}</h2>
+      <p>{t('Esta web no tiene formularios ni recoge datos personales. Si nos llamas para reservar, usamos tu nombre y teléfono solo para gestionar la reserva.')}</p>
+    </section>
+    <section>
+      <h2>{t('Cookies')}</h2>
+      <p>{t('Esta web no usa cookies propias ni de analítica. El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.')}</p>
+    </section>
+    <section>
+      <h2>{t('Fotografías')}</h2>
+    </section>
+  </div>
+  <div class="section"></div>
+</Base>
+
+<style>
+  .legal {
+    display: grid;
+    gap: 48px;
+  }
+  .legal section {
+    max-width: 760px;
+  }
+  .legal h2 {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+    margin-bottom: 14px;
+  }
+  .legal p {
+    color: var(--fg-2);
+    max-width: 65ch;
+  }
+</style>

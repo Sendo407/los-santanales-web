@@ -1,7 +1,9 @@
 ---
+import { i18n } from '../i18n';
 import { site } from '../data/site';
 interface Props { class?: string }
 const { class: cls } = Astro.props;
+const { t } = i18n(Astro.url);
 ---
 <p
   class:list={['open-status', cls]}
@@ -13,11 +15,14 @@ const { class: cls } = Astro.props;
   data-closed-dates={site.closedDates.join(',')}
 >
   <span class="dot" aria-hidden="true"></span>
-  <span data-label>{site.hoursText}</span>
+  <span data-label>{t(site.hoursText)}</span>
 </p>
 
 <script>
-  const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const EN = document.documentElement.lang === 'en';
+  const DAYS = EN
+    ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    : ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const list = (v?: string) => (v ? v.split(',').filter(Boolean) : []);
   const mins = (hhmm: string) => {
     const [h, m] = hhmm.split(':').map(Number);
@@ -49,10 +54,10 @@ const { class: cls } = Astro.props;
       let text: string;
       let state: string;
       if (isOpenDay(t) && m >= mins(opens) && m < mins(closes)) {
-        text = `Abierto ahora · hasta las ${closes}`;
+        text = EN ? `Open now · until ${closes === '24:00' ? 'midnight' : closes}` : `Abierto ahora · hasta las ${closes}`;
         state = 'open';
       } else if (isOpenDay(t) && m < mins(opens)) {
-        text = `Hoy abrimos a las ${opens}`;
+        text = EN ? `Open today from ${opens}` : `Hoy abrimos a las ${opens}`;
         state = 'later';
       } else {
         const next = new Date(t);
@@ -61,8 +66,12 @@ const { class: cls } = Astro.props;
           next.setDate(next.getDate() + 1);
           n++;
         } while (!isOpenDay(next) && n < 60);
-        const when = n === 1 ? 'mañana' : n < 7 ? `el ${DAYS[next.getDay()]}` : `el ${next.getDate()}/${next.getMonth() + 1}`;
-        text = `${isOpenDay(t) ? 'Ya hemos cerrado' : 'Hoy cerrado'} · abrimos ${when} a las ${opens}`;
+        const fecha = `${next.getDate()}/${next.getMonth() + 1}`;
+        const whenEn = n === 1 ? 'tomorrow' : `on ${n < 7 ? DAYS[next.getDay()] : next.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`;
+        const when = n === 1 ? 'mañana' : n < 7 ? `el ${DAYS[next.getDay()]}` : `el ${fecha}`;
+        text = EN
+          ? `${isOpenDay(t) ? 'Now closed' : 'Closed today'} · open ${whenEn} from ${opens}`
+          : `${isOpenDay(t) ? 'Ya hemos cerrado' : 'Hoy cerrado'} · abrimos ${when} a las ${opens}`;
         state = 'closed';
       }
       label.textContent = text;

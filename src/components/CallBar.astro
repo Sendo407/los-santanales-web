@@ -1,10 +1,12 @@
 ---
+import { i18n } from '../i18n';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+const { t } = i18n(Astro.url);
 ---
 <!-- Botón de reservar del móvil: píldora discreta con icono y «Reservar», siempre visible abajo a la derecha (llama por teléfono). -->
-<a class="callbar" href={site.phoneHref} aria-label={`Reservar: llamar al ${site.phone}`} data-callbar>
-  <Icon name="phone" /><span>Reservar</span>
+<a class="callbar" href={site.phoneHref} aria-label={`${t('Reservar: llamar al')} ${site.phone}`} data-callbar>
+  <Icon name="phone" /><span>{t('Reservar')}</span>
 </a>
 
 <style>

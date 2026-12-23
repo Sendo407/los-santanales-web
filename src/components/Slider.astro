@@ -1,4 +1,5 @@
 ---
+import { i18n } from '../i18n';
 // Carrusel de fotos: flechas, puntos y deslizar con el dedo (solo gesto horizontal).
 // Se usa en el inicio (salón y barra) y en la página Espacios (barra).
 import { Image, getImage } from 'astro:assets';
@@ -16,20 +17,22 @@ interface Props {
 const { photos, label, sizes, class: cls } = Astro.props;
 // Versión grande de cada foto para verla entera en la ventana (Lightbox), sin ampliar las pequeñas.
 const full = await Promise.all(photos.map((p) => getImage({ src: p.src, width: Math.min(2000, p.src.width) })));
+const { t } = i18n(Astro.url);
+const estado = t('Foto {i} de {n}');
 ---
 <div class:list={['slider', 'reveal', cls]} data-slider data-lb-group data-index="0">
   <div class="sl-frame">
     <div class="slides" data-slides>
       {photos.map((p, i) => (
-        <Image src={p.src} alt={p.alt} widths={[480, 800, 1200, 1600]} sizes={sizes} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} aria-hidden={i > 0 ? 'true' : undefined} data-full={full[i].src} />
+        <Image src={p.src} alt={t(p.alt)} widths={[480, 800, 1200, 1600]} sizes={sizes} loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} aria-hidden={i > 0 ? 'true' : undefined} data-full={full[i].src} />
       ))}
     </div>
   </div>
-  <button class="sl-zoom" type="button" data-lb-open="current" aria-label={`Ver en grande la foto de ${label}`}><span class="sl-zoom-ico" aria-hidden="true"><Icon name="expand" /></span></button>
-  <button class="sl-btn prev" type="button" data-go="-1" aria-label={`Foto anterior de ${label}`}><Icon name="arrow" class="flip" /></button>
-  <button class="sl-btn next" type="button" data-go="1" aria-label={`Foto siguiente de ${label}`}><Icon name="arrow" /></button>
+  <button class="sl-zoom" type="button" data-lb-open="current" aria-label={`${t('Ver en grande la foto de')} ${t(label)}`}><span class="sl-zoom-ico" aria-hidden="true"><Icon name="expand" /></span></button>
+  <button class="sl-btn prev" type="button" data-go="-1" aria-label={`${t('Foto anterior de')} ${t(label)}`}><Icon name="arrow" class="flip" /></button>
+  <button class="sl-btn next" type="button" data-go="1" aria-label={`${t('Foto siguiente de')} ${t(label)}`}><Icon name="arrow" /></button>
   <div class="dots" aria-hidden="true">{photos.map((_, i) => <span class:list={{ on: i === 0 }}></span>)}</div>
-  <p class="visually-hidden" aria-live="polite" data-slide-status>Foto 1 de {photos.length}</p>
+  <p class="visually-hidden" aria-live="polite" data-slide-status={estado}>{estado.replace('{i}', '1').replace('{n}', String(photos.length))}</p>
 </div>
 
 <script>
@@ -55,8 +58,8 @@ const full = await Promise.all(photos.map((p) => getImage({ src: p.src, width: M
       dots.forEach((d, k) => d.classList.toggle('on', k === i));
       imgs.forEach((img, k) => (k === i ? img.removeAttribute('aria-hidden') : img.setAttribute('aria-hidden', 'true')));
       el.dataset.index = String(i);
-      const status = el.querySelector('[data-slide-status]');
-      if (status) status.textContent = `Foto ${i + 1} de ${n}`;
+      const status = el.querySelector<HTMLElement>('[data-slide-status]');
+      if (status) status.textContent = status.dataset.slideStatus!.replace('{i}', String(i + 1)).replace('{n}', String(n));
     };
     // Al cerrar la foto ampliada, el carrusel se queda en la última que se vio.
     el.addEventListener('lb:goto', (e) => go((e as CustomEvent<number>).detail));

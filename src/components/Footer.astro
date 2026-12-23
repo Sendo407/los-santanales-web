@@ -1,29 +1,30 @@
 ---
+import { i18n } from '../i18n';
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-blanco.png';
 import Icon from './Icon.astro';
 import { site, nav } from '../data/site';
-const base = import.meta.env.BASE_URL;
 const year = new Date().getFullYear();
 const current = Astro.url.pathname;
-const isCurrent = (href: string) => current.endsWith('/' + href);
+const isCurrent = (href: string) => current === ruta(href);
+const { t, ruta } = i18n(Astro.url);
 ---
 <footer class="site-footer">
   <div class="wrap top">
-    <a href={base} class="f-logo" aria-label={`${site.shortName}, inicio`}>
+    <a href={ruta('')} class="f-logo" aria-label={`${site.shortName}, ${t('inicio')}`}>
       <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
     </a>
     <div class="cols">
       <div>
-        <p class="h">Visítanos</p>
+        <p class="h">{t('Visítanos')}</p>
         <p>{site.street}<br />{site.postalCode} {site.locality}, {site.region}</p>
       </div>
       <div>
-        <p class="h">Horario</p>
-        <p>{site.hoursText}<br /><span class="muted">{site.closedText}</span></p>
+        <p class="h">{t('Horario')}</p>
+        <p>{t(site.hoursText)}<br /><span class="muted">{t(site.closedText)}</span></p>
       </div>
       <div>
-        <p class="h">Reservas</p>
+        <p class="h">{t('Reservas')}</p>
         <p><a href={site.phoneHref} class="tel">{site.phone}</a></p>
         <p class="social">
           <a href={site.instagram} rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
@@ -33,13 +34,13 @@ const isCurrent = (href: string) => current.endsWith('/' + href);
     </div>
   </div>
   <div class="wrap bottom">
-    <nav aria-label="Pie">
-      {nav.map((item) => <a href={base + item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    <nav aria-label={t('Pie')}>
+      {nav.map((item) => <a href={ruta(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{t(item.label)}</a>)}
     </nav>
     <p class="muted small legal">
-      <a href={base + 'aviso-legal/'} aria-current={isCurrent('aviso-legal/') ? 'page' : undefined}>Aviso legal y privacidad</a>
+      <a href={ruta('aviso-legal/')} aria-current={isCurrent('aviso-legal/') ? 'page' : undefined}>{t('Aviso legal y privacidad')}</a>
       <span class="sep" aria-hidden="true">·</span>
-      <span>© {year} {site.name} · Restaurante en Guadarrama, Sierra de Madrid</span>
+      <span>© {year} {site.name} · {t('Restaurante en Guadarrama, Sierra de Madrid')}</span>
     </p>
   </div>
 </footer>
