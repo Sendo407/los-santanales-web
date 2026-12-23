@@ -7,10 +7,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "pdf": "node tools/pdf.mjs"
+    "pdf": "python3 tools/dividir-carta.py"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/allura": "^5.3.1",
     "@fontsource/montserrat": "^5.3.1",
     "astro": "^7.4.14",
     "leaflet": "^1.9.4",

@@ -28,23 +28,23 @@ colors:
   open-green: "#7fb77e"
 typography:
   display:
-    fontFamily: "Montserrat, Avenir Next, system-ui, sans-serif"
+    fontFamily: "Allura Titulos, Snell Roundhand, cursive"
     fontSize: "clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem)"
-    fontWeight: 300
-    lineHeight: 1.1
-    letterSpacing: "-0.015em"
+    fontWeight: 400
+    lineHeight: 1.25
+    letterSpacing: "0"
   headline:
-    fontFamily: "Montserrat, Avenir Next, system-ui, sans-serif"
+    fontFamily: "Allura Titulos, Snell Roundhand, cursive"
     fontSize: "clamp(2rem, 1.55rem + 1.9vw, 3.25rem)"
-    fontWeight: 300
-    lineHeight: 1.1
-    letterSpacing: "-0.015em"
+    fontWeight: 400
+    lineHeight: 1.25
+    letterSpacing: "0"
   title:
-    fontFamily: "Montserrat, Avenir Next, system-ui, sans-serif"
-    fontSize: "clamp(1.45rem, 1.3rem + 0.6vw, 1.875rem)"
-    fontWeight: 300
-    lineHeight: 1.15
-    letterSpacing: "-0.01em"
+    fontFamily: "Allura Titulos, Snell Roundhand, cursive"
+    fontSize: "clamp(1.8rem, 1.6rem + 0.8vw, 2.3rem)"
+    fontWeight: 400
+    lineHeight: 1.25
+    letterSpacing: "0"
   lead:
     fontFamily: "Montserrat, Avenir Next, system-ui, sans-serif"
     fontSize: "clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem)"
@@ -161,7 +161,7 @@ components:
 
 **Creative North Star: "Night and Linen"**
 
-The house in two lights. By night (the default) it is a near-black room with white type and a single rose hand that points at what you can touch; by day it turns to white linen with the same hand in burgundy. Between the two, the photographs do the talking: real rooms, real wood, real plates, each one sized to fit the screen and revealed as you reach it. Type is one family, Montserrat, set light (300) and large for headings, small and widely tracked for the few controls. Density is low: few words per screen, one idea per section, and no section taller than the viewport.
+The house in two lights. By night (the default) it is a near-black room with white type and a single rose hand that points at what you can touch; by day it turns to white linen with the same hand in burgundy. Between the two, the photographs do the talking: real rooms, real wood, real plates, each one sized to fit the screen and revealed as you reach it. Headings are set in Allura, a script that echoes the logo; everything else is Montserrat, light (300) for text, small and widely tracked for the few controls. Density is low: few words per screen, one idea per section, and no section taller than the viewport.
 
 Structure comes from alignment, tone and hairlines, never boxes. Sections are equal two-column grids: a text panel one tone off the ground beside a photograph, alternating sides down the home page, broken once by a full-bleed photo scene. Lists are rows on 1px rules with a rose arrow. Corners are square; the only circles are small controls floating over photos and the status dot. Photographs carry black gradient veils where text sits on them instead of panels or shadows.
 
@@ -169,7 +169,7 @@ The base is pinned by the owner from the Claude Design file "Los Santanales — 
 
 **Key Characteristics:**
 - Two themes from one token set: night (ink #0b0b0b, white type, rose accent) by default, day (white, near-black type, burgundy accent) via the sun/moon toggle.
-- Montserrat only: 300 for headings and body, 400 for tracked controls and labels, 500 for button labels.
+- Allura for page and section headings. Montserrat for everything else: 300 for body, 400 for tracked controls and labels, 500 for button labels.
 - Burgundy belongs to the phone call alone; rose marks links, labels, focus and the current page.
 - Square corners, flat surfaces, hairlines and tonal steps; veils over photos instead of panels.
 - Every section and every photo fits one screen; grids are equal and aligned.
@@ -211,15 +211,15 @@ Monochrome night and day grounds with two reds: a soft rose that points and a de
 
 ## Typography
 
-**Display Font:** Montserrat (with Avenir Next, system-ui), self-hosted via @fontsource at 300, 400 and 500.
-**Body Font:** Montserrat, same stack.
+**Display Font:** Allura 400 (with Snell Roundhand, cursive), self-hosted via @fontsource and enlarged with `size-adjust: 145%` in `global.css`. Never uppercase, never tracked.
+**Body Font:** Montserrat (with Avenir Next, system-ui), self-hosted via @fontsource at 300, 400 and 500. Also used for tracked uppercase labels, wine regions, the legal page and the PDF menus.
 
-**Character:** One geometric sans in two voices: light, large and quiet for headings and reading text; small, upper case and widely tracked for the few things you press and the house's statement lines.
+**Character:** A script for headings, in the hand of the logo, over one geometric sans in two voices: light and quiet for reading text; small, upper case and widely tracked for the few things you press and the house's statement lines.
 
 ### Hierarchy
-- **Display** (300, clamp(2.5rem → 4.25rem), 1.1, -0.015em): page titles, one H1 per page in the page intro. Sentence case.
-- **Headline** (300, clamp(2rem → 3.25rem), 1.1, -0.015em): section headings. Carta sections step up to clamp(2.25rem → 3.5rem); the groups row steps down to 2.5rem.
-- **Title** (300, clamp(1.45rem → 1.875rem), 1.15, -0.01em): third-level headings.
+- **Display** (Allura 400, clamp(2.5rem → 4.25rem), 1.25, 0): page titles, one H1 per page in the page intro. Sentence case.
+- **Headline** (Allura 400, clamp(2rem → 3.25rem), 1.25, 0): section headings. Carta sections step up to clamp(2.25rem → 3.5rem); the groups row steps down to 2.5rem.
+- **Title** (Allura 400, clamp(1.8rem → 2.3rem), 1.25, 0): third-level headings.
 - **Lead** (300, clamp(1.25rem → 1.6rem), 1.55, max 30ch): the one large paragraph that opens a scene (kitchen).
 - **List row** (300, clamp(1.125rem → 1.375rem)): menu-index rows and drawer links (1.375rem); carta dish names slightly smaller.
 - **Body** (300, 1.0625rem, 1.75): running text, 42–46ch. Intro text 1.125rem in Pale Grey at 44ch. Bold is 500.
@@ -229,7 +229,7 @@ Monochrome night and day grounds with two reds: a soft rose that points and a de
 - **Field label** (400, 0.75rem, 0.3em, uppercase, rose): fact terms (dt) and footer column heads. They name a field directly above its value; they never introduce a heading.
 
 ### Named Rules
-**The Light Weight Rule.** Headings are 300 with slight negative tracking and sentence case; size, not weight, makes hierarchy.
+**The Light Weight Rule.** Headings are Allura 400, untracked and in sentence case; size, not weight, makes hierarchy.
 
 **The Tracking Is For Controls Rule.** Tracked uppercase (0.16–0.45em) appears only on controls (nav, buttons, arrow links, call bar, carta index), on small rose field labels, and on the hero and welcome statement lines. Never as an eyebrow or kicker above a heading.
 
@@ -308,7 +308,7 @@ Square and engraved: a thin outline or a solid burgundy block, tracked small cap
 
 ### Do:
 - **Do** keep burgundy on the phone call only (The One Call Rule) and rose on links, arrows, focus, current page and small field labels.
-- **Do** set headings in Montserrat 300, sentence case, with slight negative tracking.
+- **Do** set headings in Allura 400, sentence case, with no tracking.
 - **Do** build sections as equal, aligned two-column grids; break the rhythm with at most one full-bleed photo scene.
 - **Do** keep every section and photo within one screen (`--section`, `--fit`).
 - **Do** put text on photos over black gradient veils and keep those areas on night tokens in day mode.
@@ -321,5 +321,5 @@ Square and engraved: a thin outline or a solid burgundy block, tracked small cap
 - **Don't** round anything except small controls floating over photos and the status dot.
 - **Don't** add reservation forms; the reservation is a phone call.
 - **Don't** fill the hero box with burgundy; over the photo it is a white outline.
-- **Don't** introduce a second font, or treat Open Green as a palette colour.
+- **Don't** introduce a third font, or treat Open Green as a palette colour.
 - **Don't** stagger or offset grid columns; tops and edges align.

@@ -1,3 +1,5 @@
+// EN DESUSO desde el 23 dic 2026: los PDF salen de la carta del cliente con tools/dividir-carta.py.
+// Ejecutar esto los sobrescribe con el diseño antiguo.
 // Genera las cartas en PDF (public/pdf/) a partir de las páginas /imprimir/*.
 // Uso: `npm run build && npx astro preview` en otra terminal y luego `npm run pdf`;
 // después, `npm run build` otra vez para que los PDF entren en dist.

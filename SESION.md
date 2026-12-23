@@ -231,9 +231,17 @@ Del cliente: número de la calle, acceso a la ficha de Google, rango de precios,
 ## Ajustes del 23 dic 2026 (publicados)
 
 - Menú lateral del móvil translúcido: panel `color-mix(--ink 38%)` con `backdrop-filter: blur(22px)` (sólido si el móvil pide menos transparencias) y velo de fondo al 25 % (antes 55 %). En `Header.astro`.
-- Gastronomía (inicio): fuera las romanitas de cigala; queda «Gambas y zamburiñas a la plancha, pulpo a la gallega u ostras Gillardeau. Y los platos de siempre…». La descripción SEO de la carta sigue diciendo «cigalas» (las romanitas siguen en la carta).
+- Gastronomía (inicio), revertido el mismo día: fuera las romanitas de cigala; quedaba «Gambas y zamburiñas a la plancha, pulpo a la gallega u ostras Gillardeau. Y los platos de siempre…». La descripción SEO de la carta sigue diciendo «cigalas» (las romanitas siguen en la carta).
 - Servidor de desarrollo: el bueno está en el puerto 4331; el 4321 es un `astro preview` viejo.
-- **Próxima sesión (esta noche):** cambiar algunas fotos y tipografías (el usuario dirá cuáles).
+- Tipografías hechas (ver abajo). **Pendiente:** cambiar algunas fotos (el usuario dirá cuáles).
+
+## Tipografía de títulos y PDF nuevos (23 dic 2026, publicado)
+
+- Títulos en Allura (`@fontsource/allura`, agrandada con `size-adjust: 145%` en `global.css`); textos, rótulos en mayúsculas y aviso legal siguen en Montserrat. `DESIGN.md` actualizado. Títulos de los espacios del inicio algo más grandes.
+- Gastronomía (inicio): vuelve el texto con las ostras al principio y las romanitas de cigala.
+- PDF: salen de la carta del cliente (`~/Documents/los santanales/carta-los-santanales.pdf`, A5, 8 páginas) con `tools/dividir-carta.py`: carta (1-4), postres (5), vinos (6-7, con portada «Carta de vinos») y grupos (8). Páginas renumeradas y nota de alérgenos añadida en carta (breve) y postres (completa). Sustituye a `tools/pdf.mjs` y `/imprimir/*`, que quedan en desuso.
+- **Decisión:** los PDF se abren en pestaña nueva, sin visor ni popup (mejor en móvil; para el SEO da igual).
+- Si cambia la carta: PDF nuevo del cliente y `npm run pdf -- "ruta.pdf"` (necesita `pip install pymupdf fonttools brotli`).
 
 ## Pendiente para la próxima sesión (21 dic 2026)
 - Confirmar con el cliente: langostinos fritos y almejas (salen en el carrusel de platos pero no en la carta impresa); origen y derechos de la foto de la portada (gambas en pizarra, 1024 px, parece de banco/IA) y de `bodega/vina-tondonia.jpg` (IA, etiqueta inventada); «lejos del ruido de la calle» y «luz cálida» en Espacios.
