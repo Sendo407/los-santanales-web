@@ -27,6 +27,8 @@ const demoSite = {
   mapsEmbed: 'https://www.google.com/maps?q=Los+Santanales+de+Casado,+Calle+Recaredo+Collar,+28440+Guadarrama&output=embed',
   instagram: 'https://www.instagram.com/restaurantelossantanales/',
   facebook: 'https://www.facebook.com/restaurantelossantanales/',
+  // Solete 2023: solo texto y enlace; el logo necesita permiso de Guía Repsol.
+  soleteUrl: 'https://www.guiarepsol.com/es/fichas/solete/los-santalanes-331811/',
   // Miércoles (3) a domingo (0). Lunes y martes cerrado.
   openDays: [0, 3, 4, 5, 6],
   opens: '12:00',

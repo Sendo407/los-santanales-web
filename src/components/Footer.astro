@@ -11,9 +11,12 @@ const { t, ruta } = i18n(Astro.url);
 ---
 <footer class="site-footer">
   <div class="wrap top">
-    <a href={ruta('')} class="f-logo" aria-label={`${site.shortName}, ${t('inicio')}`}>
-      <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
-    </a>
+    <div class="f-brand">
+      <a href={ruta('')} class="f-logo" aria-label={`${site.shortName}, ${t('inicio')}`}>
+        <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
+      </a>
+      <a href={site.soleteUrl} class="f-solete" target="_blank" rel="noopener">{t('Solete Guía Repsol 2023')}<span class="visually-hidden"> {t('(se abre en una pestaña nueva)')}</span></a>
+    </div>
     <div class="cols">
       <div>
         <p class="h">{t('Visítanos')}</p>
@@ -56,6 +59,26 @@ const { t, ruta } = i18n(Astro.url);
     grid-template-columns: minmax(180px, 1fr) 2.2fr;
     gap: 48px;
     align-items: start;
+  }
+  .f-brand {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+  .f-solete {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--fg-2);
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) {
+    .f-solete:hover {
+      color: var(--accent);
+    }
   }
   .f-logo :global(img) {
     width: 180px;
@@ -176,8 +199,9 @@ const { t, ruta } = i18n(Astro.url);
     .bottom {
       display: contents;
     }
-    .f-logo {
+    .f-brand {
       order: 1;
+      justify-items: center;
     }
     .f-logo :global(img) {
       width: 150px;
@@ -186,7 +210,7 @@ const { t, ruta } = i18n(Astro.url);
       order: 2;
       justify-content: center;
       gap: 0 18px;
-      margin: 36px 0 0;
+      margin: 20px 0 0;
     }
     .bottom nav a {
       font-size: 0.75rem;

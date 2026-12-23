@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
 import Photo from '../components/Photo.astro';
 import { bodega, vinosPorCopas, mostrarPrecios, type Vino } from '../data/carta';
-import Slider from '../components/Slider.astro';
+import { Image, getImage } from 'astro:assets';
 import vinosMesa from '../assets/photos/bodega/vinos-mesa.jpg';
 import tondonia from '../assets/photos/bodega/vina-tondonia.jpg';
 import botellasVitrina from '../assets/photos/bodega/botellas-vitrina.jpg';
@@ -17,14 +17,17 @@ import vinosMesa2 from '../assets/photos/bodega/vinos-mesa-2.webp';
 // Fotos de la sesión nueva (Drive «EDITADAS WEB/BODEGA Y VINOS», 21 dic 2026).
 // La de «Vinos por copas» es «Firefly_Gemini…» (elegida por el usuario). Fuera: «vinosencimadelmantelblanco».
 const fotos = [
-  { src: vinosMesa, alt: 'Botellas de Mauro, Pintia, Arzuaga y Viña Tondonia sobre una mesa de la terraza de Los Santanales', pos: '50% 55%' },
-  { src: botellasVitrina, alt: 'Botellas de Ribera del Duero y Rioja en la vitrina de Los Santanales', pos: '50% 50%' },
-  { src: etiquetas, alt: 'Etiquetas de Viña Ardanza, Pago de Carraovejas y Arzuaga de la bodega', pos: '50% 50%' },
-  { src: vitrina, alt: 'Vitrina de vinos iluminada en el pasillo del restaurante', pos: '50% 55%' },
-  { src: botellero, alt: 'Botellero de madera con botellas tumbadas en la bodega', pos: '50% 50%' },
-  { src: etiquetas2, alt: 'Botellas de Pintia, Pétalos, El Vínculo y Finca Resalso', pos: '50% 50%' },
-  { src: vinosMesa2, alt: 'Botellas de Mauro, Arzuaga y otros tintos sobre una mesa con mantel granate', pos: '50% 55%' },
+  { src: vinosMesa, alt: 'Botellas de Mauro, Pintia, Arzuaga y Viña Tondonia sobre una mesa de la terraza de Los Santanales', pos: '50% 55%', cls: 'grande' },
+  { src: vitrina, alt: 'Vitrina de vinos iluminada en el pasillo del restaurante', pos: '50% 55%', cls: 'alta' },
+  { src: botellero, alt: 'Botellero de madera con botellas tumbadas en la bodega', pos: '50% 50%', cls: 'alta' },
+  { src: botellasVitrina, alt: 'Botellas de Ribera del Duero y Rioja en la vitrina de Los Santanales', pos: '50% 50%', cls: '' },
+  { src: etiquetas, alt: 'Etiquetas de Viña Ardanza, Pago de Carraovejas y Arzuaga de la bodega', pos: '50% 50%', cls: '' },
+  { src: etiquetas2, alt: 'Botellas de Pintia, Pétalos, El Vínculo y Finca Resalso', pos: '50% 50%', cls: '' },
+  { src: vinosMesa2, alt: 'Botellas de Mauro, Arzuaga y otros tintos sobre una mesa con mantel granate', pos: '50% 55%', cls: '' },
 ];
+
+// Versión grande de cada foto para la ventana (Lightbox), sin ampliar las pequeñas.
+const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.src, width: Math.min(2000, f.src.width) })));
 
 const { lang, t, ruta, vino } = i18n(Astro.url);
 const nombre = (v: Vino) => (v.nota ? `${v.nombre} (${vino(v.nota)})` : v.nombre);
@@ -92,9 +95,13 @@ const wineSchema = {
     <p class="to-carta"><a href={ruta('carta/')}>{t('Ver la carta')}</a></p>
   </div>
 
-  <div class="wrap cta-photo">
-    <Slider class="bodega-slider" photos={fotos} label="la bodega" sizes="(min-width: 1400px) 1320px, 100vw" />
-  </div>
+  <section class="wrap galeria" aria-label={t('Galería')} data-lb-group>
+    {fotos.map((f, i) => (
+      <button type="button" class:list={['gf', 'reveal', f.cls]} data-lb-open={i} aria-label={`${t('Ver en grande la foto de')} ${t(f.alt)}`}>
+        <Image src={f.src} alt={t(f.alt)} widths={[320, 480, 800, 1200]} sizes={f.cls === 'grande' ? '(min-width: 800px) 50vw, 100vw' : '(min-width: 800px) 25vw, 50vw'} loading="lazy" style={`object-position:${f.pos}`} data-full={grandes[i].src} />
+      </button>
+    ))}
+  </section>
 </Base>
 
 <style>
@@ -189,14 +196,47 @@ const wineSchema = {
       color: var(--accent-hi);
     }
   }
-  .cta-photo {
+  /* Galería: 4 columnas y 3 filas iguales; arriba una grande y dos verticales, abajo cuatro.
+     Entera cabe en una pantalla. */
+  .galeria {
+    display: grid;
+    --hueco: clamp(8px, 1.2vw, 16px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: min(clamp(120px, 16vw, 230px), calc((var(--fit) - 2 * var(--hueco)) / 3));
+    gap: var(--hueco);
     margin-block: var(--section);
   }
-  /* Carrusel final: 16:9, sin pasar de una pantalla de alto. */
-  .cta-photo :global(.bodega-slider) {
-    width: min(100%, calc(var(--fit) * 16 / 9));
-    aspect-ratio: 16 / 9;
-    margin-inline: auto;
+  .gf {
+    position: relative;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: var(--ink-3);
+    cursor: zoom-in;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gf.grande {
+    grid-area: span 2 / span 2;
+  }
+  .gf.alta {
+    grid-row: span 2;
+  }
+  .gf :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: clip-path 900ms var(--ease-in-out), transform 900ms var(--ease-out);
+  }
+  .gf:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .gf:hover :global(img) {
+      transform: scale(1.03);
+    }
   }
   @media (max-width: 899px) {
     .copas {
@@ -207,8 +247,9 @@ const wineSchema = {
     }
   }
   @media (max-width: 799px) {
-    .cta-photo :global(.bodega-slider) {
-      aspect-ratio: 4 / 3;
+    .galeria {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: min(32vw, calc((var(--fit) - 5 * var(--hueco)) / 6));
     }
     .copas-cols {
       grid-template-columns: 1fr;

@@ -14,7 +14,7 @@
 - Es una demo pero construida como la web final; destino: lossantanales.com.
 - Objetivo principal: SEO local («restaurante Guadarrama», «sierra de Guadarrama», comuniones, terraza).
 - Reservas solo por teléfono (918 54 28 15). Sin formulario ni sistema de reservas.
-- No mostrar Solete Repsol, reseñas ni puntuaciones hasta que el cliente lo confirme.
+- No mostrar reseñas ni puntuaciones hasta que el cliente lo confirme. El Solete se muestra desde el 23 dic 2026 (solo texto y enlace, decisión del usuario; falta el visto bueno del cliente).
 - Diseño (desde el 16 dic 2026): la versión actual del Claude Design «Los Santanales — Web demo» (`project/Main.dc.html`): negro #0B0B0B, Montserrat 300/400/500, granate #7B1E2B solo para el botón de llamar/Reserva, rosa #C9616F para enlaces, rótulos y foco. Modo día = versión «Blanco» (blanco, texto #151515, granate). Elegante, poco texto, moderno y fluido. Skills: impeccable + emil-design-eng.
 - Sin secciones de reserva: se reserva desde la caja «Reserva | 918 54 28 15» de la portada, el botón «Reserva» de la cabecera y la barra fija del móvil. Todo llama por teléfono.
 - Sin rótulos pequeños encima de los títulos («02 · Cocina», «Celebraciones»…): era lo que hacía la web genérica.
@@ -250,6 +250,31 @@ Del cliente: número de la calle, acceso a la ficha de Google, rango de precios,
 - Selector EN/ES en la cabecera y en el menú del móvil; lleva a la misma página en el otro idioma. Sin redirección automática por idioma (perjudica al SEO). `hreflang`, `og:locale`, datos estructurados y mapa del sitio en los dos idiomas.
 - Carta en inglés: debajo de cada plato va su nombre en español, para pedirlo. PDF en inglés (`menu`, `desserts`, `group-menu`, `wine-list`) con el mismo diseño: los genera el mismo `npm run pdf` con las traducciones de `en.ts`. **Si cambia una traducción de la carta, hay que volver a generarlos.**
 - Pendiente de revisar con el cliente: traducción de alérgenos y de carrillera (¿cerdo o ternera?), cabeza de jabalí, pargo, sapito o pixín y zamburiñas.
+
+## Auditoría SEO, competencia y reconocimientos (23 dic 2026) — pendiente de decidir con el usuario
+
+**EMPEZAR AQUÍ LA PRÓXIMA SESIÓN: poner las fotos nuevas (las pasa el usuario) y ajustar lo que falta.** Cambios de esta tanda publicados el 23 dic 2026, por decisión del usuario:
+- 1) Título del Inicio: «Los Santanales · Restaurante en Guadarrama» (el usuario no quiere «de marisco» ahí).
+- 2) h1 más concretos: probados y **descartados por el usuario**; se quedan «La carta», «La bodega», «Nuestros espacios» y «Nosotros». No volver a proponerlos.
+- Pie: enlace «Solete Guía Repsol 2023» bajo el logo, en todas las páginas (dirección en `site.soleteUrl`).
+- 5) Nosotros: sección «Han hablado de nosotros» con Solete 2023 (texto y enlace, sin logo), El Español y Guía del Ocio. Publicado; sigue pendiente: visto bueno del cliente al Solete (también sale en el pie) y abrir a mano los enlaces de Repsol y Guía del Ocio (no se dejan comprobar de forma automática; El Español sí, correcto).
+- Todo en español e inglés. Quedan sin hacer 3) página de grupos y 4) preguntas frecuentes.
+
+- Bodega: el carrusel final pasa a galería (las mismas 7 fotos: una grande, dos verticales y cuatro pequeñas; 2 columnas en móvil); cada foto se abre en grande.
+- Bienvenida del inicio: «Somos un restaurante familiar y la esencia de nuestra cocina…» (en inglés, «family restaurant»).
+
+Documento completo con tareas para marcar (Claude Docs): https://claude.ai/artifact/1hr4XVaKNnozGXpk88iCGK
+
+- Estado: inglés y PDF en inglés publicados (commit 5bc21af). De la auditoría: ver arriba.
+- Los cinco cambios propuestos para la web: 1) «restaurante» en el título del Inicio; 2) h1 más concretos en Carta, Bodega, Espacios y Nosotros; 3) página propia para grupos; 4) preguntas frecuentes; 5) Solete en texto con enlace (sin logo) y prensa, con el visto bueno del cliente.
+- Todo texto nuevo necesita su traducción en `src/i18n/en.ts`. También quedan por cambiar algunas fotos (el usuario dirá cuáles).
+
+
+- **Solete Guía Repsol (2023):** confirmado en prensa (Guía del Ocio 3-abr-2023, El Español 13-abr-2023) y sale una ficha en guiarepsol.com (`/es/fichas/solete/los-santalanes-331811/`; no se pudo abrir de forma automática, comprobar a mano que sigue activa). Falta: visto bueno del cliente y permiso/archivo oficial del distintivo (900 400 505). Sin permiso: solo texto con enlace, no el logo.
+- No encontrados: Michelin, premios de tapas ni sello del Parque Nacional. BuenSolete (sostenibilidad): convocatoria hasta el 25 mar 2027, según el buscador.
+- No poner notas de reseñas (TripAdvisor 3,6-3,8 con ~33 opiniones) ni `aggregateRating`: Google no muestra estrellas de reseñas propias.
+- Web: al título del Inicio en español le falta «restaurante»; h1 genéricos en Carta, Bodega, Espacios y Nosotros; grupos sin página propia; sin preguntas frecuentes; falta el número de la calle y `priceRange`; la demo de github.io es indexable (al pasar al dominio, quitarla o redirigirla).
+- Competencia: Sala (web con blog de gambas, 11.371 opiniones en GastroRanking), La Chimenea (también Solete), Ruge, Carande. Los Santanales no sale en la categoría «marisco» de GastroRanking ni en Con Mucha Gula o Viajeros Ocultos.
 
 ## Pendiente para la próxima sesión (21 dic 2026)
 - Confirmar con el cliente: langostinos fritos y almejas (salen en el carrusel de platos pero no en la carta impresa); origen y derechos de la foto de la portada (gambas en pizarra, 1024 px, parece de banco/IA) y de `bodega/vina-tondonia.jpg` (IA, etiqueta inventada); «lejos del ruido de la calle» y «luz cálida» en Espacios.

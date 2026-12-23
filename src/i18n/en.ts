@@ -54,21 +54,20 @@ export const en: Record<string, string> = {
   'la barra': 'the bar',
   'el salón': 'the dining room',
   'la terraza': 'the terrace',
-  'la bodega': 'the cellar',
   'la fachada': 'the façade',
   'Cargando el mapa…': 'Loading map…',
   'Abrir en Google Maps': 'Open in Google Maps',
   'Mapa: el restaurante y el aparcamiento de la plaza de toros, a unos 3 minutos andando': 'Map: the restaurant and the car park by the bullring, about a 3-minute walk away',
 
   // Inicio
-  'Los Santanales · Marisco e ibéricos en Guadarrama, Madrid': 'Los Santanales · Seafood restaurant in Guadarrama, Madrid',
+  'Los Santanales · Restaurante en Guadarrama': 'Los Santanales · Restaurant in Guadarrama',
   'Marisco, pescado e ibéricos en el centro de Guadarrama: ostras Gillardeau, gambas, zamburiñas y pulpo. Barra, salón y terraza. Reservas: 918 54 28 15.':
     'Seafood, fish and Ibérico ham in the centre of Guadarrama, near Madrid: Gillardeau oysters, prawns and octopus. Bar and terrace. Call +34 918 54 28 15.',
   'Los Santanales de Casado, restaurante de marisco e ibéricos en Guadarrama': 'Los Santanales de Casado, seafood and Ibérico ham restaurant in Guadarrama',
   'Restaurante en Guadarrama': 'Restaurant in Guadarrama',
   'Los Santanales · Gastronomía en la Sierra de Guadarrama': 'Los Santanales · Fine food in the Sierra de Guadarrama',
-  'La esencia de nuestra cocina reside en el respeto por el buen producto. Una cuidada selección de mariscos, pescados, carnes y embutidos, donde la materia prima y la tradición marcan cada detalle. Un homenaje a la buena mesa.':
-    'Our cooking begins with respect for good produce. A careful selection of seafood, fish, meat and cured meats, where ingredients and tradition shape every detail. A tribute to eating well.',
+  'Somos un restaurante familiar y la esencia de nuestra cocina reside en el respeto por el buen producto. Una cuidada selección de mariscos, pescados, carnes y embutidos, donde la materia prima y la tradición marcan cada detalle. Un homenaje a la buena mesa.':
+    'We are a family restaurant, and our cooking begins with respect for good produce. A careful selection of seafood, fish, meat and cured meats, where ingredients and tradition shape every detail. A tribute to eating well.',
   'La barra': 'The bar',
   'Raciones e ibéricos con una caña o un buen vino, viendo cómo se preparan los platos. Cortadores de jamón y tiradores de cerveza.':
     'Sharing plates and Ibérico ham with a cold beer or a good wine, as you watch the dishes being prepared. Ham carved by hand, beer poured properly.',
@@ -255,6 +254,12 @@ export const en: Record<string, string> = {
   '¿Venís en grupo?': 'Coming as a group?',
 
   // Nosotros
+  'Han hablado de nosotros': 'In the press',
+  'Solete 2023': 'Solete award 2023',
+  'Solete Guía Repsol 2023': 'Guía Repsol Solete 2023',
+  'Los nuevos Soletes en los pueblos de Madrid': 'New Solete restaurants in Madrid’s villages (in Spanish)',
+  'De ruta por los nuevos Soletes de Madrid': 'A tour of Madrid’s new Solete restaurants (in Spanish)',
+  '(se abre en una pestaña nueva)': '(opens in a new tab)',
   'Nosotros y cómo llegar · Los Santanales, Guadarrama': 'About us and getting here · Los Santanales, Guadarrama',
   'Restaurante de marisco e ibéricos en el centro de Guadarrama, en la C/ Recaredo Collar. Aparcamiento gratis en la plaza de toros, a 3 minutos andando.':
     'Seafood and Ibérico ham restaurant in the centre of Guadarrama, on Calle Recaredo Collar. Free parking by the bullring, a 3-minute walk away.',

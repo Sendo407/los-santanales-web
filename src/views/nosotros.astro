@@ -25,6 +25,12 @@ const exterior = [
   { src: puerta, alt: 'Puerta de entrada de Los Santanales enmarcada en piedra y guirnalda iluminada', pos: '50% 45%' },
   { src: placa, alt: 'Placa de Los Santanales en la fachada de piedra del restaurante, en Guadarrama', pos: '50% 55%' },
 ];
+// Solo texto y enlace: el logo del Solete necesita permiso de Guía Repsol.
+const prensa = [
+  { medio: 'Guía Repsol', texto: 'Solete 2023', href: site.soleteUrl },
+  { medio: 'El Español', texto: 'Los nuevos Soletes en los pueblos de Madrid', href: 'https://www.elespanol.com/madrid/ocio/20230413/nuevos-restaurantes-repsol-perdidos-pequenos-pueblos-madrid/755674556_0.html' },
+  { medio: 'Guía del Ocio', texto: 'De ruta por los nuevos Soletes de Madrid', href: 'https://guiadelocio.es/madrid/de-ruta-por-los-nuevos-soletes-de-madrid/' },
+];
 const { t } = i18n(Astro.url);
 ---
 <Base
@@ -40,6 +46,15 @@ const { t } = i18n(Astro.url);
         <div><dt>{t(p.t)}</dt><dd>{t(p.d)}</dd></div>
       ))}
     </dl>
+  </section>
+
+  <section class="wrap prensa" aria-labelledby="prensa-t">
+    <h2 id="prensa-t">{t('Han hablado de nosotros')}</h2>
+    <ul>
+      {prensa.map((p) => (
+        <li><a href={p.href} target="_blank" rel="noopener"><span class="medio">{p.medio}</span><span>{t(p.texto)}</span><Icon name="arrow" /><span class="visually-hidden">{t('(se abre en una pestaña nueva)')}</span></a></li>
+      ))}
+    </ul>
   </section>
 
   <section class="wrap llegar-head" id="como-llegar" aria-labelledby="llegar-t">
@@ -96,6 +111,46 @@ const { t } = i18n(Astro.url);
     color: var(--fg-2);
     max-width: 44ch;
   }
+  .prensa {
+    margin-top: var(--section);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 6vw, 96px);
+    align-items: center;
+  }
+  .prensa h2 {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  }
+  .prensa ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-accent);
+  }
+  .prensa a {
+    display: grid;
+    grid-template-columns: 9rem 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line-accent);
+    color: var(--fg-2);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+  .prensa .medio {
+    color: var(--fg);
+  }
+  .prensa a :global(svg) {
+    width: 18px;
+    height: 18px;
+    color: var(--accent);
+  }
+  @media (hover: hover) {
+    .prensa a:hover {
+      color: var(--fg);
+    }
+  }
   .llegar-head {
     margin-top: var(--section);
     padding-bottom: clamp(40px, 5vw, 64px);
@@ -148,8 +203,18 @@ const { t } = i18n(Astro.url);
   }
   @media (max-width: 899px) {
     .casa,
+    .prensa,
     .visit {
       grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .prensa a {
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+    }
+    .prensa .medio {
+      grid-column: 1 / -1;
     }
   }
 </style>
