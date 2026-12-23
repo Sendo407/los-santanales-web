@@ -1,6 +1,6 @@
 # Sesión de trabajo · Los Santanales web
 
-Última actualización: 21 de diciembre de 2026.
+Última actualización: 23 de diciembre de 2026.
 
 ## Dónde está
 
@@ -227,6 +227,13 @@ Del cliente: número de la calle, acceso a la ficha de Google, rango de precios,
 - Portada: vuelta a `gambas-hero.jpg` (gambas en pizarra); se borra `gambas-plato-blanco.jpg`. Carta en PDF: panel «La cocina» con `platos/zamburinas.jpg` («fotos nuevas/zamburiña.jpg», 6024 px reducida a 2400, encuadre 45% 62%); el chuletón ya no se usa ahí.
 - Carta en PDF: los botones de los paneles usan ya las clases de la web (`.btn` con contorno blanco y velo oscuro, los cuatro iguales; el usuario no quiere Carta en granate). Fuera los botones claros de la referencia.
 - Bodega: entradilla del usuario «Una gran selección de vinos elegidos para maridar y realzar cada uno de nuestros platos.» (sale la lista de Ribera, Rioja, blancos, cava y champagne).
+
+## Ajustes del 23 dic 2026 (publicados)
+
+- Menú lateral del móvil translúcido: panel `color-mix(--ink 38%)` con `backdrop-filter: blur(22px)` (sólido si el móvil pide menos transparencias) y velo de fondo al 25 % (antes 55 %). En `Header.astro`.
+- Gastronomía (inicio): fuera las romanitas de cigala; queda «Gambas y zamburiñas a la plancha, pulpo a la gallega u ostras Gillardeau. Y los platos de siempre…». La descripción SEO de la carta sigue diciendo «cigalas» (las romanitas siguen en la carta).
+- Servidor de desarrollo: el bueno está en el puerto 4331; el 4321 es un `astro preview` viejo.
+- **Próxima sesión (esta noche):** cambiar algunas fotos y tipografías (el usuario dirá cuáles).
 
 ## Pendiente para la próxima sesión (21 dic 2026)
 - Confirmar con el cliente: langostinos fritos y almejas (salen en el carrusel de platos pero no en la carta impresa); origen y derechos de la foto de la portada (gambas en pizarra, 1024 px, parece de banco/IA) y de `bodega/vina-tondonia.jpg` (IA, etiqueta inventada); «lejos del ruido de la calle» y «luz cálida» en Espacios.
