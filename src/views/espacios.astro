@@ -7,6 +7,8 @@ import Icon from '../components/Icon.astro';
 import Slider from '../components/Slider.astro';
 import { fotosBarra } from '../data/fotos-barra';
 import { fotosTerraza } from '../data/fotos-terraza';
+import { fotosSalon } from '../data/fotos-salon';
+import { textosEspacios } from '../data/textos-espacios';
 import puerta from '../assets/photos/barra/puerta-entrada.jpg';
 import terrazaIluminada from '../assets/photos/terraza/terraza-iluminada.jpg';
 import tirando from '../assets/photos/barra/tirando-cerveza.jpg';
@@ -19,12 +21,13 @@ import terraza from '../assets/photos/terraza-patio-vertical.jpg';
 
 const carruseles: Record<string, { fotos: typeof fotosBarra; label: string }> = {
   barra: { fotos: fotosBarra, label: 'la barra' },
+  salon: { fotos: fotosSalon, label: 'el salón' },
   terraza: { fotos: fotosTerraza, label: 'la terraza' },
 };
 const espacios = [
-  { id: 'barra', nombre: 'La barra', texto: 'Pensada para el aperitivo y el tapeo sin reloj. Cañas bien tiradas, jamón ibérico de bellota y raciones que salen al momento de la cocina. ¿Unas zamburiñas a la plancha? ¿Unas croquetas de Jabugo con una copa de Ribera? Un ambiente cercano, nada más entrar.', enlace: { href: 'bodega/', label: 'Ver la bodega' }, src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
-  { id: 'salon', nombre: 'Salón comedor', texto: 'Un espacio con encanto para celebrar ocasiones especiales y compartir buenos momentos alrededor de la mesa, en familia o con amigos. Mesas vestidas y un servicio atento a cada detalle. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.', enlace: { href: 'carta/#menu-grupos', label: 'Menú para grupos' }, src: salon, alt: 'Salón comedor de Los Santanales con mesas vestidas y escalera de forja', pos: '50% 50%' },
-  { id: 'terraza', nombre: 'Terraza interior', texto: 'Un patio amplio y tranquilo al fondo del restaurante, lejos del ruido de la calle. Plantas, la chimenea y mesas preparadas para alargar la sobremesa. ¿Un café después del chuletón? ¿Una copa de champagne para cerrar la comida? Un rincón con encanto en pleno centro de Guadarrama.', enlace: { href: 'carta/', label: 'Ver la carta' }, src: terraza, alt: 'Terraza interior con hiedra y mesa preparada en Los Santanales, Guadarrama', pos: '50% 60%' },
+  { id: 'barra', nombre: 'La barra', texto: textosEspacios.barra, enlace: { href: 'bodega/', label: 'Ver la bodega' }, src: barra, alt: 'Barra de madera de Los Santanales, restaurante en el centro de Guadarrama', pos: '50% 50%' },
+  { id: 'salon', nombre: 'Salón comedor', texto: textosEspacios.salon, enlace: { href: 'carta/#menu-grupos', label: 'Menú para grupos' }, src: salon, alt: 'Salón comedor de Los Santanales con mesas vestidas y escalera de forja', pos: '50% 50%' },
+  { id: 'terraza', nombre: 'Terraza interior', texto: textosEspacios.terraza, enlace: { href: 'carta/', label: 'Ver la carta' }, src: terraza, alt: 'Terraza interior con hiedra y mesa preparada en Los Santanales, Guadarrama', pos: '50% 60%' },
 ];
 // Galería con fotos nuevas: un poco de cada rincón (entrada, terraza, barra, bodega).
 const galeria = [
@@ -85,15 +88,18 @@ const { t, ruta } = i18n(Astro.url);
   .item {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: min(clamp(380px, 38vw, 560px), calc(100svh - var(--header-h) - 40px));
+    /* Mínima, no fija: si el texto es largo (tablet), la fila crece y la foto la acompaña. */
+    min-height: min(clamp(380px, 38vw, 560px), calc(100svh - var(--header-h) - 40px));
     scroll-margin-top: calc(var(--header-h) + 24px);
   }
   .item :global(.photo),
   .item :global(.item-slider) {
-    height: 100%;
+    height: auto;
+    contain: size;
     max-height: none;
   }
-  .item.flip :global(.photo) {
+  .item.flip :global(.photo),
+  .item.flip :global(.item-slider) {
     order: 2;
   }
   .txt {
@@ -161,14 +167,15 @@ const { t, ruta } = i18n(Astro.url);
     .item,
     .item.flip {
       grid-template-columns: minmax(0, 1fr);
-      height: auto;
+      min-height: 0;
     }
     .item + .item {
       margin-top: 20px;
     }
     .item :global(.photo),
     .item :global(.item-slider),
-    .item.flip :global(.photo) {
+    .item.flip :global(.photo),
+    .item.flip :global(.item-slider) {
       order: 0;
       height: min(340px, 46svh);
     }

@@ -1,6 +1,6 @@
 # Sesión de trabajo · Los Santanales web
 
-Última actualización: 23 de diciembre de 2026.
+Última actualización: 24 de diciembre de 2026.
 
 ## Dónde está
 
@@ -275,6 +275,23 @@ Documento completo con tareas para marcar (Claude Docs): https://claude.ai/artif
 - No poner notas de reseñas (TripAdvisor 3,6-3,8 con ~33 opiniones) ni `aggregateRating`: Google no muestra estrellas de reseñas propias.
 - Web: al título del Inicio en español le falta «restaurante»; h1 genéricos en Carta, Bodega, Espacios y Nosotros; grupos sin página propia; sin preguntas frecuentes; falta el número de la calle y `priceRange`; la demo de github.io es indexable (al pasar al dominio, quitarla o redirigirla).
 - Competencia: Sala (web con blog de gambas, 11.371 opiniones en GastroRanking), La Chimenea (también Solete), Ruge, Carande. Los Santanales no sale en la categoría «marisco» de GastroRanking ni en Con Mucha Gula o Viajeros Ocultos.
+
+## Fotos nuevas, Gastronomía, La carta e historia (publicado el 24 dic 2026)
+
+- Fotos del usuario en `~/Documents/los santanales/PLATOS/` y, suelta, `Firefly_quita las velas. 861789.png`.
+- Portada: `platos/pulpo-hero.jpg` (pulpo a la gallega; sustituye a `gambas-hero.jpg`).
+- Barra: la primera foto pasa a `barra/barra-iluminada.jpg` (sin velas); fuera la 7 (mesa alta). Quedan 6.
+- Terraza: fuera la 3 (`terraza-iluminada`, sigue en la galería de Espacios) y la 8 (`mesa-detalle`). Quedan 8. La antigua 6 (rincón), ahora 5, reencuadrada más arriba (`pos` 50% 32%).
+
+- Salón comedor: carrusel nuevo de 5 fotos en Inicio y Espacios (`src/data/fotos-salon.ts`; carpeta «SALON», orden del usuario 1, 2, 6, 3, 4).
+- Textos de los espacios: los mismos en Inicio y Espacios, en un solo sitio (`src/data/textos-espacios.ts`). El del salón, nuevo a petición de la socia del usuario: «Nuestro espacio más íntimo. El salón principal, en la planta de arriba…».
+
+- Salón: solo hay uno; el texto con «salón principal» lo ha dado por bueno el usuario.
+- Gastronomía (inicio): carrusel con 19 platos por categorías (`src/data/fotos-platos.ts`): Marisco y pescado 6, Ibéricos y embutidos 4, Platos de siempre 4, Carnes 5. Índice encima que salta a cada categoría y se marca solo al deslizar. Solo platos de la carta impresa: salen langostinos fritos y almejas. Fuera también los puerros (quitados el 21 dic).
+- La carta (inicio), en prueba: foto de la mesa fija a pantalla completa (`position: fixed` recortada con `clip-path` en `.menu-band`) y caja oscura centrada que pasa por encima. Con «reducir movimiento», la foto se desplaza normal.
+
+- Bodega: fuera de la galería la 1 (`vinos-mesa`) y la 7 (`vinos-mesa-2`); quedan 5, con rejilla nueva (dos verticales a los lados, una ancha y dos pequeñas en medio).
+- Nosotros: sección «Nuestra historia» (jamonería familiar → traslado → restaurante; datos del usuario, sin fechas) con la fachada entera y el árbol de Navidad; esa foto sale del carrusel de debajo (quedan 3). Cambiarla pasada la Navidad si molesta.
 
 ## Pendiente para la próxima sesión (21 dic 2026)
 - Confirmar con el cliente: langostinos fritos y almejas (salen en el carrusel de platos pero no en la carta impresa); origen y derechos de la foto de la portada (gambas en pizarra, 1024 px, parece de banco/IA) y de `bodega/vina-tondonia.jpg` (IA, etiqueta inventada); «lejos del ruido de la calle» y «luz cálida» en Espacios.

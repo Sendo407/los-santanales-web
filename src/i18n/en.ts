@@ -219,6 +219,29 @@ export const en: Record<string, string> = {
   'Café y chupito': 'Coffee and a liqueur shot',
 
   // Carrusel de platos del inicio
+  'Categorías de platos': 'Dish categories',
+  'Marisco y pescado': 'Seafood and fish',
+  'Ibéricos y embutidos': 'Cured meats',
+  'Platos de siempre': 'Traditional dishes',
+  'Carrillera al Pedro Ximénez': 'Braised cheek in Pedro Ximénez sauce',
+  'Gambas a la plancha con limón en plato blanco': 'Grilled prawns with lemon on a white plate',
+  'Zamburiñas a la plancha en su concha, con limón': 'Grilled baby scallops in the shell, with lemon',
+  'Sepia a la plancha con alioli y ensalada': 'Grilled cuttlefish with aioli and salad',
+  'Lonchas de salmón noruego con aceite de oliva': 'Slices of Norwegian salmon with olive oil',
+  'Plato de cecina de León con aceite de oliva': 'Plate of cured beef from León with olive oil',
+  'Plato de cabeza de jabalí en lonchas finas': 'Plate of thinly sliced head cheese',
+  'Cazuela de barro con judiones de La Granja': 'Clay pot of La Granja butter bean stew',
+  'Cazuela de barro con callos a la madrileña': 'Clay pot of Madrid-style tripe',
+  'Croquetas de paletilla de Jabugo en una fuente blanca': 'Jabugo ham croquettes on a white dish',
+  'Entrecot de lomo alto cortado, con patatas fritas': 'Sliced rib-eye steak with chips',
+  'Chuletillas de cordero lechal con patatas fritas': 'Suckling lamb cutlets with chips',
+  'Pluma de cerdo ibérico con patatas fritas y pimientos verdes': 'Ibérico pork pluma steak with chips and green peppers',
+  'Nuestra historia': 'Our story',
+  'Somos una familia y empezamos con una jamonería, vendiendo jamones y embutidos. Tuvo tanto éxito que tuvimos que trasladarnos, y con el traslado llegó la idea de montar un restaurante.':
+    'We are a family, and we started out with a ham shop, selling hams and cured meats. It did so well that we had to move, and with the move came the idea of opening a restaurant.',
+  'Así nació Los Santanales. Hoy tenemos el placer de seguir creciendo, con el mismo cariño por el buen producto y gracias a quienes se sientan a nuestra mesa.':
+    'That is how Los Santanales was born. Today we have the pleasure of continuing to grow, with the same love of good produce and thanks to everyone who sits at our table.',
+  'Fachada de Los Santanales en Navidad, con el cartel iluminado, guirnaldas de luces y el árbol en la terraza': 'The façade of Los Santanales at Christmas, with the sign lit up, string lights and the tree on the terrace',
   'Langostinos fritos': 'Fried king prawns',
   'Pulpo a la gallega': 'Galician-style octopus',
   Almejas: 'Clams',
@@ -246,8 +269,8 @@ export const en: Record<string, string> = {
   'Pensada para el aperitivo y el tapeo sin reloj. Cañas bien tiradas, jamón ibérico de bellota y raciones que salen al momento de la cocina. ¿Unas zamburiñas a la plancha? ¿Unas croquetas de Jabugo con una copa de Ribera? Un ambiente cercano, nada más entrar.':
     'Made for aperitifs and tapas with no eye on the clock. Well-poured beer, acorn-fed Ibérico ham and plates straight from the kitchen. Grilled baby scallops? Jabugo ham croquettes with a glass of Ribera? A friendly spot, right as you walk in.',
   'Ver la bodega': 'See the wines',
-  'Un espacio con encanto para celebrar ocasiones especiales y compartir buenos momentos alrededor de la mesa, en familia o con amigos. Mesas vestidas y un servicio atento a cada detalle. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.':
-    'A charming room for special occasions and good times around the table, with family or friends. Linen-dressed tables and attentive service. Coming as a group? We have a menu made for sharing: starters, rib steak from the Sierra de Guadarrama, homemade desserts, drinks and coffee.',
+  'Nuestro espacio más íntimo. El salón principal, en la planta de arriba, tiene mesas vestidas de blanco, ladrillo visto y techos de madera: un ambiente tranquilo para comer sin prisa o celebrar algo especial, en familia o con amigos. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.':
+    'Our most intimate space. The main dining room, upstairs, has tables dressed in white, exposed brick and wooden ceilings: a peaceful setting for an unhurried meal or a special celebration, with family or friends. Coming as a group? We have a menu made for sharing: starters, rib steak from the Sierra de Guadarrama, homemade desserts, drinks and coffee.',
   'Un patio amplio y tranquilo al fondo del restaurante, lejos del ruido de la calle. Plantas, la chimenea y mesas preparadas para alargar la sobremesa. ¿Un café después del chuletón? ¿Una copa de champagne para cerrar la comida? Un rincón con encanto en pleno centro de Guadarrama.':
     'A large, quiet patio at the back of the restaurant, away from the noise of the street. Plants, the fireplace and tables where you can linger after the meal. Coffee after your steak? A glass of champagne to finish? A charming corner right in the centre of Guadarrama.',
   Galería: 'Gallery',
@@ -312,6 +335,11 @@ export const en: Record<string, string> = {
   'Jamones ibéricos colgados junto al botellero de Los Santanales, Guadarrama': 'Ibérico hams hanging beside the wine rack at Los Santanales, Guadarrama',
   'Mesa vestida con pan y copas en el salón de Los Santanales': 'Table set with bread and glasses in the dining room at Los Santanales',
   'Salón comedor de Los Santanales en Guadarrama, con escalera de forja': 'Dining room at Los Santanales in Guadarrama, with a wrought-iron staircase',
+  'Salón comedor de Los Santanales en Guadarrama, con mesas vestidas, ladrillo visto y techo de madera': 'Dining room at Los Santanales in Guadarrama, with dressed tables, exposed brick and a wooden ceiling',
+  'Salón comedor con mesas de mantel blanco, celosía de forja y escalera': 'Dining room with white tablecloths, wrought-iron screens and a staircase',
+  'Salón comedor con mesas preparadas y luz natural en las ventanas': 'Dining room with tables set and daylight from the windows',
+  'Mesa puesta con copas y una orquídea en el salón comedor': 'Table set with glasses and an orchid in the dining room',
+  'Mesas del salón comedor junto a un espejo de marco dorado': 'Dining room tables beside a gilt-framed mirror',
   'Barra de Los Santanales iluminada, con taburetes y botellero, en el centro de Guadarrama': 'The bar at Los Santanales lit up, with stools and bottle shelves, in the centre of Guadarrama',
   'Tirando una caña de cerveza en el grifo de la barra': 'Pouring a draught beer at the bar',
   'Grifos de cerveza de latón en la barra de Los Santanales': 'Brass beer taps on the bar at Los Santanales',

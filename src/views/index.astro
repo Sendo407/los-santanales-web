@@ -8,37 +8,21 @@ import MapEmbed from '../components/MapEmbed.astro';
 import Slider from '../components/Slider.astro';
 import { fotosBarra } from '../data/fotos-barra';
 import { fotosTerraza } from '../data/fotos-terraza';
+import { platosPorCategoria } from '../data/fotos-platos';
+import { fotosSalon } from '../data/fotos-salon';
+import { textosEspacios } from '../data/textos-espacios';
 import OpenStatus from '../components/OpenStatus.astro';
 import { site } from '../data/site';
 import logo from '../assets/brand/logo-blanco.png';
-// Prueba (21 dic 2026): pulpo a la gallega de la sesión nueva. Antes: barra-restaurante-guadarrama.jpg.
-import heroImg from '../assets/photos/platos/gambas-hero.jpg';
-import salon from '../assets/photos/salon-comedor.jpg';
-import salon2 from '../assets/photos/salon-comedor-2.jpg';
+// Portada elegida por el usuario (24 dic 2026): pulpo a la gallega. Antes: gambas-hero.jpg.
+import heroImg from '../assets/photos/platos/pulpo-hero.jpg';
 import jamones from '../assets/photos/barra/jamones-botellas.jpg';
 import mesa from '../assets/photos/mesa-salon.jpg';
 import escalera from '../assets/photos/salon-escalera.jpg';
-import langostinos from '../assets/photos/platos/langostinos.jpg';
-import almejas from '../assets/photos/platos/almejas.jpg';
-import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
-import sepia from '../assets/photos/carta/sepia-plancha.jpg';
-import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
-import jamon from '../assets/photos/carta/jamon-iberico-bellota.jpg';
-import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
-import alcachofas from '../assets/photos/carta/flores-alcachofa.jpg';
 
 
-// Platos de la sesión de fotos nueva (21 dic 2026). Primero el marisco: es lo que el restaurante quiere destacar.
-const platos = [
-  { src: langostinos, nombre: 'Langostinos fritos', alt: 'Langostinos fritos en tempura con salsa alioli', pos: '50% 50%' },
-  { src: pulpo, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera', pos: '50% 50%' },
-  { src: almejas, nombre: 'Almejas', alt: 'Almejas en plato azul con limón', pos: '50% 50%' },
-  { src: sepia, nombre: 'Sepia a la plancha', alt: 'Sepia a la plancha con alioli y limón', pos: '50% 50%' },
-  { src: anchoas, nombre: 'Anchoas de Santoña', alt: 'Anchoas de Santoña sobre tomate con aceitunas', pos: '50% 50%' },
-  { src: jamon, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota cortado a cuchillo', pos: '50% 50%' },
-  { src: chuleton, nombre: 'Chuletón de vaca', alt: 'Chuletón de vaca cortado con patatas fritas', pos: '50% 50%' },
-  { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha', pos: '50% 50%' },
-];
+// Carrusel de Gastronomía: todas las fotos seguidas, con un índice por categorías que salta a cada una.
+const platos = platosPorCategoria.flatMap((c) => c.fotos.map((p, i) => ({ ...p, cat: c.id, primera: i === 0 })));
 const platosFull = await Promise.all(platos.map((p) => getImage({ src: p.src, width: Math.min(2000, p.src.width) })));
 const carta = [
   { label: 'Entrantes fríos', href: 'carta/#entrantes-frios' },
@@ -87,7 +71,7 @@ const { t, ruta } = i18n(Astro.url);
     <div class="zz">
       <div class="zt">
         <h3>{t('La barra')}</h3>
-        <p>{t('Raciones e ibéricos con una caña o un buen vino, viendo cómo se preparan los platos. Cortadores de jamón y tiradores de cerveza.')}</p>
+        <p>{t(textosEspacios.barra)}</p>
         <a class="link" href={ruta('espacios/#barra')}>{t('Ver la barra')} <Icon name="arrow" /></a>
       </div>
       <Slider class="zp" photos={fotosBarra} label="la barra" sizes="(min-width: 900px) 50vw, 100vw" />
@@ -96,19 +80,16 @@ const { t, ruta } = i18n(Astro.url);
     <div class="zz rev">
       <div class="zt">
         <h3>{t('Salón comedor')}</h3>
-        <p>{t('Exquisitamente decorado, pensado para celebraciones, eventos especiales y comidas sin prisa.')}</p>
+        <p>{t(textosEspacios.salon)}</p>
         <a class="link" href={ruta('espacios/#salon')}>{t('Ver el salón')} <Icon name="arrow" /></a>
       </div>
-      <Slider class="zp" label="el salón" sizes="(min-width: 900px) 50vw, 100vw" photos={[
-        { src: salon, alt: 'Salón comedor de Los Santanales en Guadarrama' },
-        { src: salon2, alt: 'Mesas vestidas en el salón comedor de Los Santanales' },
-      ]} />
+      <Slider class="zp" photos={fotosSalon} label="el salón" sizes="(min-width: 900px) 50vw, 100vw" />
     </div>
 
     <div class="zz">
       <div class="zt">
         <h3>{t('Terraza interior')}</h3>
-        <p>{t('Al fondo del restaurante, un amplio patio tranquilo para largas comidas y cenas.')}</p>
+        <p>{t(textosEspacios.terraza)}</p>
         <a class="link" href={ruta('espacios/#terraza')}>{t('Ver la terraza')} <Icon name="arrow" /></a>
       </div>
       <Slider class="zp" photos={fotosTerraza} label="la terraza" sizes="(min-width: 900px) 50vw, 100vw" />
@@ -126,11 +107,16 @@ const { t, ruta } = i18n(Astro.url);
   </section>
 
   <section class="dishes" aria-label={t('Algunos de nuestros platos')} data-reel data-lb-group>
+    <div class="wrap reel-cats" role="group" aria-label={t('Categorías de platos')}>
+      {platosPorCategoria.map((c, i) => (
+        <button class="reel-cat" type="button" data-cat-go={c.id} aria-current={i === 0 ? 'true' : undefined}>{t(c.titulo)}</button>
+      ))}
+    </div>
     <div class="reel" data-track tabindex="0" role="group" aria-roledescription={t('carrusel')} aria-label={t('Fotos de platos')}>
       {platos.map((p, k) => (
-        <figure class="reel-item">
+        <figure class="reel-item" data-cat={p.cat}>
           <button class="reel-img" type="button" data-lb-open={k} aria-label={`${t('Ver en grande:')} ${t(p.nombre)}`}>
-            <Image src={p.src} alt={t(p.alt)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 78vw" loading="lazy" style={`object-position:${p.pos}`} data-full={platosFull[k].src} data-cap={t(p.nombre)} />
+            <Image src={p.src} alt={t(p.alt)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 78vw" loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} data-full={platosFull[k].src} data-cap={t(p.nombre)} />
           </button>
           <figcaption>{t(p.nombre)}</figcaption>
         </figure>
@@ -146,7 +132,9 @@ const { t, ruta } = i18n(Astro.url);
   </section>
 
   <section class="menu-band" aria-labelledby="menu-title">
-    <Photo class="menu-photo" src={mesa} alt="Mesa vestida con pan y copas en el salón de Los Santanales" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" position="35% 50%" />
+    <div class="menu-bg" aria-hidden="true">
+      <Image src={mesa} alt="" widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="lazy" />
+    </div>
     <div class="menu-text">
       <h2 id="menu-title">{t('La carta')}</h2>
       <p class="muted">{t('De las ostras y el marisco a la plancha al chuletón de vaca, con una bodega de Ribera del Duero, Rioja y champagne.')}</p>
@@ -198,7 +186,29 @@ const { t, ruta } = i18n(Astro.url);
     const track = el.querySelector<HTMLElement>('[data-track]')!;
     const bar = el.querySelector<HTMLElement>('[data-progress]');
     const [prev, next] = el.querySelectorAll<HTMLButtonElement>('[data-step]');
+    // Índice de categorías: salta a la primera foto de cada una y marca la que se está viendo.
+    const cats = [...el.querySelectorAll<HTMLButtonElement>('[data-cat-go]')];
+    const items = [...track.querySelectorAll<HTMLElement>('.reel-item')];
+    const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startX = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const mark = (id?: string) => cats.forEach((c) => (c.dataset.catGo === id ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current')));
+    // Mientras dura el salto no se van encendiendo las categorías intermedias.
+    let jumping = 0;
+    cats.forEach((c) => c.addEventListener('click', () => {
+      const first = items.find((it) => it.dataset.cat === c.dataset.catGo);
+      if (!first) return;
+      mark(c.dataset.catGo);
+      clearTimeout(jumping);
+      jumping = window.setTimeout(() => (jumping = 0), 900);
+      track.scrollTo({ left: first.offsetLeft - items[0].offsetLeft, behavior: calm() ? 'auto' : 'smooth' });
+    }));
     const sync = () => {
+      if (!jumping) {
+        const x = track.getBoundingClientRect().left + startX();
+        const atEnd = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+        const cur = atEnd ? items[items.length - 1] : items.find((it) => it.getBoundingClientRect().right > x + it.offsetWidth / 2);
+        mark(cur?.dataset.cat);
+      }
       const max = track.scrollWidth - track.clientWidth;
       const f = max > 0 ? track.scrollLeft / max : 1;
       // La barra arranca con el trozo visible y se llena al llegar al final.
@@ -212,7 +222,7 @@ const { t, ruta } = i18n(Astro.url);
         const item = track.querySelector<HTMLElement>('.reel-item');
         const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
         const step = item ? item.offsetWidth + gap : track.clientWidth;
-        track.scrollBy({ left: Number(b.dataset.step) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        track.scrollBy({ left: Number(b.dataset.step) * step, behavior: calm() ? 'auto' : 'smooth' });
       }),
     );
     track.addEventListener('scroll', sync, { passive: true });
@@ -389,7 +399,8 @@ const { t, ruta } = i18n(Astro.url);
   .zz {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: min(clamp(340px, 32vw, 460px), calc(100svh - var(--header-h) - 40px));
+    /* Mínima, no fija: si el texto es largo (tablet), la fila crece y la foto la acompaña. */
+    min-height: min(clamp(340px, 32vw, 460px), calc(100svh - var(--header-h) - 40px));
   }
   .zz.rev > .zt {
     order: 2;
@@ -412,12 +423,13 @@ const { t, ruta } = i18n(Astro.url);
     margin-top: 6px;
   }
   .zz :global(.zp) {
-    height: 100%;
+    height: auto;
+    contain: size;
     max-height: none;
     aspect-ratio: auto !important;
   }
   .groups.zz {
-    height: min(clamp(380px, 34vw, 480px), calc(100svh - var(--header-h) - 40px));
+    min-height: min(clamp(380px, 34vw, 480px), calc(100svh - var(--header-h) - 40px));
   }
   .groups h2 {
     font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
@@ -460,6 +472,53 @@ const { t, ruta } = i18n(Astro.url);
   .dishes {
     margin-top: min(clamp(48px, 6vw, 80px), 9svh);
     padding-bottom: var(--section);
+  }
+  .reel-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(24px, 3vw, 44px);
+    margin-bottom: 20px;
+  }
+  .reel-cat {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 10px;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+  .reel-cat[aria-current] {
+    color: var(--fg);
+    text-decoration-color: var(--accent);
+  }
+  .reel-cat:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 4px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .reel-cat:hover {
+      color: var(--fg);
+    }
+  }
+  @media (max-width: 600px) {
+    .reel-cats {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      justify-content: space-between;
+      gap: 0 16px;
+    }
+    .reel-cat {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+    }
   }
   .reel {
     --start: max(var(--gutter), env(safe-area-inset-left, 0px), (100% - var(--max)) / 2 + var(--gutter));
@@ -586,35 +645,63 @@ const { t, ruta } = i18n(Astro.url);
     }
   }
 
-  /* La carta: foto a media pantalla y el índice de secciones como filas. */
+  /* La carta: la foto queda quieta de fondo (fija, recortada por la sección) y la caja pasa por encima al bajar. */
   .menu-band {
+    position: relative;
+    clip-path: inset(0);
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* Altura mínima, no fija: con siete filas el texto no cabía en 680 px, se salía por abajo
-       y se comía la separación con Celebraciones. */
-    min-height: min(680px, calc(100svh - var(--header-h)));
+    place-items: center;
+    min-height: 100svh;
+    padding: 22svh var(--gutter);
   }
-  .menu-band :global(.menu-photo) {
+  .menu-bg {
+    position: fixed;
+    inset: 0 0 auto;
+    /* lvh: en el móvil no salta cuando se esconde la barra del navegador. */
+    height: 100vh;
+    height: 100lvh;
+    background: var(--ink-3);
+  }
+  .menu-bg :global(img) {
+    width: 100%;
     height: 100%;
-    max-height: none;
-    aspect-ratio: auto !important;
+    object-fit: cover;
+    object-position: 35% 50%;
+  }
+  .menu-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.25);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-bg {
+      position: absolute;
+      height: 100%;
+    }
   }
   .menu-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: clamp(40px, 5svh, 80px) clamp(28px, 7vw, 110px);
+    position: relative;
+    width: min(600px, 100%);
+    padding: clamp(32px, 5svh, 56px) clamp(24px, 4vw, 60px);
+    background: color-mix(in srgb, var(--ink) 92%, transparent);
+  }
+  .menu-text h2 {
+    text-align: center;
   }
   .menu-text > p {
-    margin: 18px 0 min(36px, 4svh);
-    max-width: 40ch;
+    margin: 14px auto min(28px, 3svh);
+    max-width: 44ch;
+    text-align: center;
+    text-wrap: balance;
   }
   .mrow {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: min(18px, 2svh) 4px min(18px, 2svh) 0;
+    padding: min(10px, 1.2svh) 4px min(10px, 1.2svh) 0;
+    min-height: 44px;
     border-bottom: 1px solid var(--line);
     font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
     font-weight: 300;
@@ -654,10 +741,10 @@ const { t, ruta } = i18n(Astro.url);
       padding-block: 28px;
     }
     .menu-text > p {
-      margin: 12px 0 20px;
+      margin: 10px auto 16px;
     }
     .mrow {
-      padding-block: min(14px, 1.6svh);
+      padding-block: min(8px, 1svh);
       font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.25rem);
     }
   }
@@ -735,7 +822,7 @@ const { t, ruta } = i18n(Astro.url);
     .zz,
     .groups.zz {
       grid-template-columns: minmax(0, 1fr);
-      height: auto;
+      min-height: 0;
     }
     .zz > .zt,
     .zz.rev > .zt {
@@ -756,20 +843,6 @@ const { t, ruta } = i18n(Astro.url);
     }
     .contact-inner {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .menu-band {
-      grid-template-columns: minmax(0, 1fr);
-      height: auto;
-      min-height: 0;
-    }
-    .menu-band :global(.menu-photo) {
-      height: min(200px, 26svh);
-    }
-    .menu-text {
-      padding: 32px var(--gutter) 40px;
-    }
-    .mrow {
-      padding-block: 12px;
     }
     /* El mapa vive en Cómo llegar; en el móvil basta el enlace. */
     .contact :global(.map) {

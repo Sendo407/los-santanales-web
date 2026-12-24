@@ -6,13 +6,14 @@ import Icon from '../components/Icon.astro';
 import OpenStatus from '../components/OpenStatus.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import Slider from '../components/Slider.astro';
+import Photo from '../components/Photo.astro';
 import placa from '../assets/photos/placa-fachada.jpg';
 import cartel from '../assets/photos/barra/cartel-fachada.jpg';
 import fachadaNoche from '../assets/photos/barra/fachada-noche.jpg';
 import puerta from '../assets/photos/barra/puerta-entrada.jpg';
 import { site } from '../data/site';
 
-// Textos de la web actual del restaurante (lossantanales.com). La historia de la casa irá aquí cuando la tengamos del cliente.
+// Textos de la web actual del restaurante (lossantanales.com).
 const pilares = [
   { t: 'El mejor ambiente', d: 'Hemos cuidado hasta el último detalle para que disfrutes de cada segundo en la casa.' },
   { t: 'Nuestra oferta', d: 'Buscamos por todo el país la mejor calidad: ostras, gambas y zamburiñas, jamones y quesos de lo mejor que hayas probado.' },
@@ -21,7 +22,6 @@ const pilares = [
 // Exterior del restaurante (sesión nueva, carpeta BARRA ENTRADA; luces de Navidad en la fachada).
 const exterior = [
   { src: cartel, alt: 'Cartel de Los Santanales, terraza jardín, en la fachada de piedra iluminada de noche' },
-  { src: fachadaNoche, alt: 'Fachada de Los Santanales de noche, con balcón, guirnaldas de luces y la terraza a pie de calle', pos: '50% 40%' },
   { src: puerta, alt: 'Puerta de entrada de Los Santanales enmarcada en piedra y guirnalda iluminada', pos: '50% 45%' },
   { src: placa, alt: 'Placa de Los Santanales en la fachada de piedra del restaurante, en Guadarrama', pos: '50% 55%' },
 ];
@@ -38,6 +38,15 @@ const { t } = i18n(Astro.url);
   description="Restaurante de marisco e ibéricos en el centro de Guadarrama, en la C/ Recaredo Collar. Aparcamiento gratis en la plaza de toros, a 3 minutos andando."
 >
   <PageIntro title="Nosotros" text="Restaurante de marisco e ibéricos en el centro de Guadarrama, en la Sierra de Madrid. Calidad, servicio y un ambiente cuidado al detalle para que siempre quieras volver." />
+
+  <section class="wrap historia" aria-labelledby="historia-t">
+    <div class="historia-text">
+      <h2 id="historia-t">{t('Nuestra historia')}</h2>
+      <p>{t('Somos una familia y empezamos con una jamonería, vendiendo jamones y embutidos. Tuvo tanto éxito que tuvimos que trasladarnos, y con el traslado llegó la idea de montar un restaurante.')}</p>
+      <p>{t('Así nació Los Santanales. Hoy tenemos el placer de seguir creciendo, con el mismo cariño por el buen producto y gracias a quienes se sientan a nuestra mesa.')}</p>
+    </div>
+    <Photo class="historia-photo" src={fachadaNoche} alt="Fachada de Los Santanales en Navidad, con el cartel iluminado, guirnaldas de luces y el árbol en la terraza" ratio="1603 / 2400" sizes="(min-width: 900px) 520px, 100vw" />
+  </section>
 
   <section class="wrap casa" aria-label={t('La casa')}>
     <Slider class="casa-slider" photos={exterior} label="la fachada" sizes="(min-width: 900px) 45vw, 100vw" />
@@ -80,6 +89,31 @@ const { t } = i18n(Astro.url);
 </Base>
 
 <style>
+  /* Historia: la foto de la fachada se ve entera (vertical, sin recortar) y nunca es más alta que la pantalla. */
+  .historia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 6vw, 96px);
+    align-items: center;
+    margin-bottom: var(--section);
+  }
+  .historia :global(.historia-photo) {
+    width: min(100%, 520px, calc(var(--fit) * 1603 / 2400));
+    justify-self: center;
+  }
+  .historia-text {
+    display: grid;
+    gap: 22px;
+  }
+  .historia-text h2 {
+    font-size: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  }
+  .historia-text p {
+    max-width: 46ch;
+    font-size: 1.0625rem;
+    color: var(--fg-2);
+    text-wrap: pretty;
+  }
   .casa :global(.casa-slider) {
     aspect-ratio: 4 / 3;
   }
@@ -202,6 +236,7 @@ const { t } = i18n(Astro.url);
     gap: 14px;
   }
   @media (max-width: 899px) {
+    .historia,
     .casa,
     .prensa,
     .visit {
