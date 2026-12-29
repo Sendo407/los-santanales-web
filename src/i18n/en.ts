@@ -279,7 +279,7 @@ export const en: Record<string, string> = {
 
   // Nosotros
   'Han hablado de nosotros': 'In the press',
-  'Solete 2023': 'Solete award 2023',
+  'Reconocimiento de la Guía Repsol': 'Awarded by Guía Repsol, Spain’s restaurant guide',
   'Solete Guía Repsol 2023': 'Guía Repsol Solete 2023',
   'Los nuevos Soletes en los pueblos de Madrid': 'New Solete restaurants in Madrid’s villages (in Spanish)',
   'De ruta por los nuevos Soletes de Madrid': 'A tour of Madrid’s new Solete restaurants (in Spanish)',

@@ -25,9 +25,8 @@ const exterior = [
   { src: puerta, alt: 'Puerta de entrada de Los Santanales enmarcada en piedra y guirnalda iluminada', pos: '50% 45%' },
   { src: placa, alt: 'Placa de Los Santanales en la fachada de piedra del restaurante, en Guadarrama', pos: '50% 55%' },
 ];
-// Solo texto y enlace: el logo del Solete necesita permiso de Guía Repsol.
+// El Solete va destacado con un sol de línea propio: el distintivo oficial necesita permiso de Guía Repsol.
 const prensa = [
-  { medio: 'Guía Repsol', texto: 'Solete 2023', href: site.soleteUrl },
   { medio: 'El Español', texto: 'Los nuevos Soletes en los pueblos de Madrid', href: 'https://www.elespanol.com/madrid/ocio/20230413/nuevos-restaurantes-repsol-perdidos-pequenos-pueblos-madrid/755674556_0.html' },
   { medio: 'Guía del Ocio', texto: 'De ruta por los nuevos Soletes de Madrid', href: 'https://guiadelocio.es/madrid/de-ruta-por-los-nuevos-soletes-de-madrid/' },
 ];
@@ -60,6 +59,7 @@ const { t } = i18n(Astro.url);
   <section class="wrap prensa" aria-labelledby="prensa-t">
     <h2 id="prensa-t">{t('Han hablado de nosotros')}</h2>
     <ul>
+      <li><a class="solete" href={site.soleteUrl} target="_blank" rel="noopener"><span class="sol"><Icon name="sun" /></span><span class="solete-txt"><span class="solete-t">{t('Solete Guía Repsol 2023')}</span><span>{t('Reconocimiento de la Guía Repsol')}</span></span><Icon name="arrow" /><span class="visually-hidden">{t('(se abre en una pestaña nueva)')}</span></a></li>
       {prensa.map((p) => (
         <li><a href={p.href} target="_blank" rel="noopener"><span class="medio">{p.medio}</span><span>{t(p.texto)}</span><Icon name="arrow" /><span class="visually-hidden">{t('(se abre en una pestaña nueva)')}</span></a></li>
       ))}
@@ -146,6 +146,7 @@ const { t } = i18n(Astro.url);
     max-width: 44ch;
   }
   .prensa {
+    --sol: #d9b36a;
     margin-top: var(--section);
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -179,6 +180,35 @@ const { t } = i18n(Astro.url);
     width: 18px;
     height: 18px;
     color: var(--accent);
+  }
+  .prensa .solete {
+    grid-template-columns: auto 1fr auto;
+    gap: clamp(18px, 2vw, 28px);
+    padding: 30px 0;
+  }
+  .solete .sol {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border: 1px solid color-mix(in srgb, var(--sol) 45%, transparent);
+    border-radius: 50%;
+  }
+  .prensa .sol :global(svg) {
+    width: 46px;
+    height: 46px;
+    stroke-width: 1;
+    color: var(--sol);
+  }
+  .solete-txt {
+    display: grid;
+    gap: 6px;
+  }
+  .solete-t {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--fg);
   }
   @media (hover: hover) {
     .prensa a:hover {
@@ -244,7 +274,7 @@ const { t } = i18n(Astro.url);
     }
   }
   @media (max-width: 480px) {
-    .prensa a {
+    .prensa a:not(.solete) {
       grid-template-columns: 1fr auto;
       gap: 4px 16px;
     }

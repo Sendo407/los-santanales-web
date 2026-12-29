@@ -15,7 +15,7 @@ const { t, ruta } = i18n(Astro.url);
       <a href={ruta('')} class="f-logo" aria-label={`${site.shortName}, ${t('inicio')}`}>
         <Image src={logo} alt={site.shortName} width={220} densities={[1, 2]} />
       </a>
-      <a href={site.soleteUrl} class="f-solete" target="_blank" rel="noopener">{t('Solete Guía Repsol 2023')}<span class="visually-hidden"> {t('(se abre en una pestaña nueva)')}</span></a>
+      <a href={site.soleteUrl} class="f-solete" target="_blank" rel="noopener"><Icon name="sun" />{t('Solete Guía Repsol 2023')}<span class="visually-hidden"> {t('(se abre en una pestaña nueva)')}</span></a>
     </div>
     <div class="cols">
       <div>
@@ -65,8 +65,15 @@ const { t, ruta } = i18n(Astro.url);
     gap: 14px;
     justify-items: start;
   }
+  .f-solete :global(svg) {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: #d9b36a;
+  }
   .f-solete {
     display: inline-flex;
+    gap: 10px;
     align-items: center;
     min-height: 44px;
     font-size: 0.8125rem;
