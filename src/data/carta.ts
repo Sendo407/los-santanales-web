@@ -13,6 +13,12 @@ import carrillera from '../assets/photos/carta/carrillera.jpg';
 import oreja from '../assets/photos/carta/oreja-crujiente.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
+import mejillones from '../assets/photos/platos/mejillones.jpg';
+import puerros from '../assets/photos/platos/puerros-confitados.jpg';
+import sapito from '../assets/photos/platos/sapito-bilbaina.jpg';
+import tartaQueso from '../assets/photos/postres/tarta-de-queso.jpg';
+import arrozLeche from '../assets/photos/postres/arroz-con-leche.jpg';
+import trufitas from '../assets/photos/postres/trufitas-chocolate.jpg';
 
 /** Si es false, la web no muestra precios (siguen en los datos). */
 export const mostrarPrecios = false;
@@ -39,7 +45,7 @@ const demoCarta: Seccion[] = [
       { nombre: 'Cabeza de jabalí', media: '8,50', precio: '16,00' },
       { nombre: 'Salmón noruego superior', precio: '19,00' },
       { nombre: 'Anchoas de Santoña', media: '10,50', precio: '17,50', foto: { src: anchoas, alt: 'Anchoas de Santoña sobre tomate con aceitunas y aceite de oliva' } },
-      { nombre: 'Mejillones de ría gallega', nota: 'En conserva, 6/8 piezas', precio: '17,00' },
+      { nombre: 'Mejillones de ría gallega', nota: 'En conserva, 6/8 piezas', precio: '17,00', foto: { src: mejillones, alt: 'Mejillones de ría gallega en conserva con patatas fritas de bolsa' } },
       { nombre: 'Degustación de quesos', precio: '18,00' },
       { nombre: 'Mojama de atún', nota: 'Por unidad', precio: '3,50' },
     ],
@@ -71,7 +77,7 @@ const demoCarta: Seccion[] = [
       { nombre: 'Judiones de La Granja', precio: '19,00' },
       { nombre: 'Callos a la madrileña', precio: '19,00' },
       { nombre: 'Albóndigas a la jardinera', precio: '19,00' },
-      { nombre: 'Puerros confitados', precio: '16,00' },
+      { nombre: 'Puerros confitados', precio: '16,00', foto: { src: puerros, alt: 'Puerros confitados y dorados con su salsa' } },
       { nombre: 'Romanitas de cigala en tempura', precio: '22,00' },
       { nombre: 'Carrillera a la reducción de Pedro Ximénez', precio: '21,50', foto: { src: carrillera, alt: 'Carrillera en salsa de Pedro Ximénez con patatas fritas' } },
       { nombre: 'Oreja crujiente a la plancha', precio: '18,00', foto: { src: oreja, alt: 'Oreja crujiente a la plancha con limón' } },
@@ -84,7 +90,7 @@ const demoCarta: Seccion[] = [
       { nombre: 'Pijotas del Golfo de Cádiz', precio: '20,00' },
       { nombre: 'Rodaballo a la plancha', precio: '25,00' },
       { nombre: 'Lenguado a la plancha', precio: '29,50' },
-      { nombre: 'Sapito o pixín a la bilbaína', precio: '31,00' },
+      { nombre: 'Sapito o pixín a la bilbaína', precio: '31,00', foto: { src: sapito, alt: 'Sapito a la bilbaína con ajos dorados, patatas y pimientos' } },
       { nombre: 'Pargo a la bilbaína', precio: '23,00' },
       { nombre: 'Taquitos de merluza a la romana', precio: '22,00' },
       { nombre: 'Chipirones de potera', precio: '22,00' },
@@ -108,14 +114,14 @@ const demoCarta: Seccion[] = [
     id: 'postres',
     titulo: 'Postres',
     platos: [
-      { nombre: 'Tarta de queso La Viña', precio: '7,50' },
+      { nombre: 'Tarta de queso La Viña', precio: '7,50', foto: { src: tartaQueso, alt: 'Porción de tarta de queso La Viña en plato blanco' } },
       { nombre: 'Ponche segoviano', precio: '7,50' },
       { nombre: 'Brownie con helado de vainilla', precio: '8,50' },
-      { nombre: 'Arroz con leche', nota: 'Azúcar quemado o canela', precio: '7,50' },
+      { nombre: 'Arroz con leche', nota: 'Azúcar quemado o canela', precio: '7,50', foto: { src: arrozLeche, alt: 'Arroz con leche con canela' } },
       { nombre: 'Flan casero', precio: '6,50' },
       { nombre: 'Vasito de dulce de leche', precio: '7,50' },
       { nombre: 'Tiramisú', precio: '7,50' },
-      { nombre: 'Trufitas de chocolate', nota: 'Por unidad', precio: '2,00' },
+      { nombre: 'Trufitas de chocolate', nota: 'Por unidad', precio: '2,00', foto: { src: trufitas, alt: 'Dos trufitas de chocolate' } },
     ],
   },
   {

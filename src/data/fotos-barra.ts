@@ -7,16 +7,22 @@ import tirando from '../assets/photos/barra/tirando-cerveza.jpg';
 import grifos from '../assets/photos/barra/grifos-cerveza.jpg';
 import grifos2 from '../assets/photos/barra/grifos-cerveza-2.jpg';
 import tomates from '../assets/photos/barra/producto-tomates.jpg';
+import vitrina from '../assets/photos/barra/vitrina-producto.jpg';
+import cortando from '../assets/photos/barra/cortando-jamon.jpg';
+import cortando2 from '../assets/photos/barra/cortando-jamon-2.jpg';
 import jamones from '../assets/photos/barra/jamones-botellas.jpg';
 
 export const fotosBarra: Slide[] = [
   { src: iluminada, alt: 'Barra de Los Santanales iluminada, con taburetes y botellero, en el centro de Guadarrama', pos: '50% 55%' },
+  { src: vitrina, alt: 'Mostrador de la barra con quesos, conservas e ibéricos, y los jamones colgados al fondo', pos: '50% 55%' },
   { src: tirando, alt: 'Tirando una caña de cerveza en el grifo de la barra', pos: '50% 45%' },
   { src: grifos, alt: 'Grifos de cerveza de latón en la barra de Los Santanales', pos: '50% 50%' },
   { src: grifos2, alt: 'Grifos de cerveza y copas preparadas en la barra', pos: '50% 50%' },
   { src: canas, alt: 'Bandeja con cañas de cerveza recién tiradas sobre la barra de madera', pos: '50% 50%' },
   { src: tomates, alt: 'Tomates y producto de la casa expuestos en la barra', pos: '50% 60%' },
   { src: jamones, alt: 'Jamones ibéricos colgados junto al botellero de la barra', pos: '60% 45%' },
+  { src: cortando, alt: 'Cortando jamón a cuchillo en la barra', pos: '50% 50%' },
+  { src: cortando2, alt: 'Lonchas de jamón recién cortado en el plato', pos: '50% 65%' },
 ];
 
 // Quitadas por el usuario (24 dic 2026): barra-entrada-iluminada (sustituida por barra-iluminada, sin velas) y entrada-mesa-alta.
