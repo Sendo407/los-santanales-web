@@ -13,6 +13,7 @@ import alcachofas from '../assets/photos/platos/flores-alcachofa.jpg';
 import croquetas from '../assets/photos/platos/croquetas-jabugo.jpg';
 import judiones from '../assets/photos/platos/judiones-la-granja.jpg';
 import callos from '../assets/photos/platos/callos-madrilena.jpg';
+import chuletonEntero from '../assets/photos/carta/chuleton-vaca.jpg';
 import chuleton from '../assets/photos/platos/chuleton-vaca.jpg';
 import entrecot from '../assets/photos/platos/entrecot.jpg';
 import chuletillas from '../assets/photos/platos/chuletillas-cordero.jpg';
@@ -39,7 +40,6 @@ import jamonEsquina from '../assets/photos/platos/jamon-esquina.jpg';
 import combinadoQueso from '../assets/photos/platos/combinado-queso.jpg';
 import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
-import pan from '../assets/photos/platos/pan.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
@@ -93,13 +93,13 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: callos, nombre: 'Callos a la madrileña', alt: 'Cazuela de barro con callos a la madrileña' },
       { src: puerros, nombre: 'Puerros confitados', alt: 'Puerros confitados y dorados con su salsa' },
       { src: foie, nombre: 'Foie', alt: 'Foie a la plancha en plato azul', pos: '50% 70%' },
-      { src: pan, nombre: 'Pan', alt: 'Pan rústico sobre una mesa con mantel granate' },
     ],
   },
   {
     id: 'carnes',
     titulo: 'Carnes',
     fotos: [
+      { src: chuletonEntero, nombre: 'Chuletón de vaca', alt: 'Chuletón de vaca cortado con patatas fritas sobre tabla de madera' },
       { src: chuleton, nombre: 'Chuletón de vaca', alt: 'Chuletón de vaca cortado con patatas fritas' },
       { src: entrecot, nombre: 'Entrecot de lomo alto', alt: 'Entrecot de lomo alto cortado, con patatas fritas' },
       { src: chuletillas, nombre: 'Chuletillas de cordero lechal', alt: 'Chuletillas de cordero lechal con patatas fritas' },
