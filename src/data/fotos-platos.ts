@@ -36,7 +36,7 @@ import langostinos from '../assets/photos/platos/langostinos.jpg';
 import cazon from '../assets/photos/platos/cazon-frito.jpg';
 import jamonCerca from '../assets/photos/platos/jamon-cerca.jpg';
 import jamonEsquina from '../assets/photos/platos/jamon-esquina.jpg';
-import combinadoCerca from '../assets/photos/platos/combinado-cerca.jpg';
+import combinadoQueso from '../assets/photos/platos/combinado-queso.jpg';
 import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
 import pan from '../assets/photos/platos/pan.jpg';
@@ -45,7 +45,7 @@ import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
 // Las gambas del plato blanco (gambas-plancha) no van aquí: son la foto de Gastronomía, justo encima.
 // Callos y judiones, separados: se parecen mucho (usuario, 29 dic 2026).
-// Quitadas por el usuario (29 dic 2026): combinado-queso, judiones-arriba, pulpo-a-la-gallega.webp, almejas-cerca, mollejas-lado y el jamón entero (sigue en La carta).
+// Quitadas por el usuario (29 dic 2026): combinado-cerca, judiones-arriba, pulpo-a-la-gallega.webp, almejas-cerca, mollejas-lado y el jamón entero (sigue en La carta).
 // chipirones-plancha se llamaba sepia-plancha: el usuario cree que son chipirones (confirmar con el cliente).
 type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string };
 export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[] = [
@@ -77,7 +77,7 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: jamonCerca, nombre: 'Jamón ibérico de bellota', alt: 'Lonchas de jamón ibérico de bellota, de cerca' },
       { src: jamonEsquina, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota sobre mesa de madera' },
       { src: combinado, nombre: 'Combinado de la casa', alt: 'Plato de jamón ibérico, lomo ibérico y queso curado' },
-      { src: combinadoCerca, nombre: 'Combinado de la casa', alt: 'Jamón, lomo ibérico y queso, de cerca' },
+      { src: combinadoQueso, nombre: 'Combinado de la casa', alt: 'Cuñas de queso curado junto al jamón y el lomo' },
       { src: cecina, nombre: 'Cecina de León', alt: 'Plato de cecina de León con aceite de oliva' },
       { src: cabeza, nombre: 'Cabeza de jabalí', alt: 'Plato de cabeza de jabalí en lonchas finas' },
       { src: cabeza2, nombre: 'Cabeza de jabalí', alt: 'Lonchas de cabeza de jabalí en plato blanco' },
