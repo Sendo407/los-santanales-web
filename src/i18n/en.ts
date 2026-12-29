@@ -316,6 +316,7 @@ export const en: Record<string, string> = {
   Fotografías: 'Photographs',
 
   // Textos alternativos de las fotos
+  'Chipirones a la plancha con alioli y ensalada': 'Grilled baby squid with aioli and salad',
   'Gambas a la plancha con limón en Los Santanales, Guadarrama': 'Grilled prawns with lemon at Los Santanales, Guadarrama',
   'Fuente de gambas a la plancha con limón': 'Platter of grilled prawns with lemon',
   'Pulpo a la gallega con pimentón, de cerca': 'Galician-style octopus with paprika, close up',

@@ -19,7 +19,7 @@ import heroImg from '../assets/photos/platos/pulpo-hero.jpg';
 // Foto de Gastronomía (29 dic 2026): gambas en lugar de los jamones, que ya salen en la barra. Plato blanco, elegida por el usuario; por eso no está en el carrusel de debajo.
 import gambas from '../assets/photos/platos/gambas-plancha.jpg';
 import mesa from '../assets/photos/mesa-salon.jpg';
-import escalera from '../assets/photos/salon-escalera.jpg';
+import cartaMesa from '../assets/photos/terraza/carta-mesa.jpg';
 
 
 // Carrusel de Gastronomía: todas las fotos seguidas, con un índice por categorías que salta a cada una.
@@ -154,7 +154,7 @@ const { t, ruta } = i18n(Astro.url);
         <p>{t('Entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.')}</p>
         <a class="link" href={ruta('carta/#menu-grupos')}>{t('Ver el menú')} <Icon name="arrow" /></a>
       </div>
-      <Photo class="zp" src={escalera} alt="Salón comedor de Los Santanales en Guadarrama, con escalera de forja" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" />
+      <Photo class="zp" src={cartaMesa} alt="La carta de Los Santanales sobre una mesa de la terraza con mantel granate" ratio="auto" sizes="(min-width: 900px) 70vw, 120vw" />
     </div>
   </section>
 

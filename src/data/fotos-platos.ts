@@ -3,10 +3,9 @@
 import type { ImageMetadata } from 'astro';
 import zamburinas from '../assets/photos/platos/zamburinas.jpg';
 import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
-import sepia from '../assets/photos/platos/sepia-plancha.jpg';
+import chipirones from '../assets/photos/platos/chipirones-plancha.jpg';
 import salmon from '../assets/photos/platos/salmon-noruego.jpg';
 import anchoas from '../assets/photos/carta/anchoas-santona.jpg';
-import jamon from '../assets/photos/carta/jamon-iberico-bellota.jpg';
 import combinado from '../assets/photos/carta/combinado-de-la-casa.jpg';
 import cecina from '../assets/photos/platos/cecina-leon.jpg';
 import cabeza from '../assets/photos/platos/cabeza-jabali.jpg';
@@ -29,12 +28,10 @@ import helado from '../assets/photos/postres/helado.jpg';
 // 29 dic 2026: el usuario pidió poner toda la carpeta «EDITADAS WEB», también otras tomas y platos que no están en la carta impresa.
 import gambasBlancas from '../assets/photos/platos/gambas-blancas.jpg';
 import pulpoCerca from '../assets/photos/platos/pulpo-cerca.jpg';
-import pulpoEntero from '../assets/photos/platos/pulpo-a-la-gallega.webp';
 import sepiaAlioli from '../assets/photos/platos/sepia-alioli.jpg';
 import anchoas2 from '../assets/photos/platos/anchoas-2.jpg';
 import pescado from '../assets/photos/platos/pescado-temporada.jpg';
 import almejas from '../assets/photos/platos/almejas.jpg';
-import almejasCerca from '../assets/photos/platos/almejas-cerca.jpg';
 import langostinos from '../assets/photos/platos/langostinos.jpg';
 import cazon from '../assets/photos/platos/cazon-frito.jpg';
 import jamonCerca from '../assets/photos/platos/jamon-cerca.jpg';
@@ -44,12 +41,12 @@ import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
 import pan from '../assets/photos/platos/pan.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
-import mollejasLado from '../assets/photos/platos/mollejas-lado.jpg';
 import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
 // Las gambas del plato blanco (gambas-plancha) no van aquí: son la foto de Gastronomía, justo encima.
 // Callos y judiones, separados: se parecen mucho (usuario, 29 dic 2026).
-// Quitadas por el usuario (29 dic 2026): combinado-queso y judiones-arriba.
+// Quitadas por el usuario (29 dic 2026): combinado-queso, judiones-arriba, pulpo-a-la-gallega.webp, almejas-cerca, mollejas-lado y el jamón entero (sigue en La carta).
+// chipirones-plancha se llamaba sepia-plancha: el usuario cree que son chipirones (confirmar con el cliente).
 type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string };
 export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[] = [
   {
@@ -60,8 +57,7 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: gambasBlancas, nombre: 'Gambas a la plancha', alt: 'Fuente de gambas a la plancha con limón', pos: '50% 60%' },
       { src: pulpo, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera' },
       { src: pulpoCerca, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con pimentón, de cerca' },
-      { src: pulpoEntero, nombre: 'Pulpo a la gallega', alt: 'Ración de pulpo a la gallega servida en tabla de madera' },
-      { src: sepia, nombre: 'Sepia a la plancha', alt: 'Sepia a la plancha con alioli y ensalada' },
+      { src: chipirones, nombre: 'Chipirones de potera', alt: 'Chipirones a la plancha con alioli y ensalada' },
       { src: sepiaAlioli, nombre: 'Sepia a la plancha', alt: 'Sepia a la plancha en plato oscuro con alioli y limón', pos: '50% 70%' },
       { src: salmon, nombre: 'Salmón noruego superior', alt: 'Lonchas de salmón noruego con aceite de oliva' },
       { src: anchoas, nombre: 'Anchoas de Santoña', alt: 'Anchoas de Santoña sobre tomate con aceitunas' },
@@ -70,7 +66,6 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: mejillones, nombre: 'Mejillones de ría gallega', alt: 'Mejillones de ría gallega en conserva con patatas fritas de bolsa' },
       { src: pescado, nombre: 'Pescado fresco de temporada', alt: 'Pescado blanco a la plancha con patatas y pimientos' },
       { src: almejas, nombre: 'Almejas', alt: 'Almejas con limón en plato azul' },
-      { src: almejasCerca, nombre: 'Almejas', alt: 'Almejas abiertas con limón, de cerca' },
       { src: langostinos, nombre: 'Langostinos fritos', alt: 'Langostinos fritos con salsa en plato azul' },
       { src: cazon, nombre: 'Cazón frito', alt: 'Cazón frito con patatas fritas y salsa' },
     ],
@@ -79,7 +74,6 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
     id: 'ibericos',
     titulo: 'Ibéricos y embutidos',
     fotos: [
-      { src: jamon, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota cortado a cuchillo' },
       { src: jamonCerca, nombre: 'Jamón ibérico de bellota', alt: 'Lonchas de jamón ibérico de bellota, de cerca' },
       { src: jamonEsquina, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota sobre mesa de madera' },
       { src: combinado, nombre: 'Combinado de la casa', alt: 'Plato de jamón ibérico, lomo ibérico y queso curado' },
@@ -112,7 +106,6 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: pluma, nombre: 'Pluma de cerdo ibérico', alt: 'Pluma de cerdo ibérico con patatas fritas y pimientos verdes' },
       { src: carrillera, nombre: 'Carrillera al Pedro Ximénez', alt: 'Carrillera en salsa de Pedro Ximénez con patatas fritas' },
       { src: mollejas, nombre: 'Mollejas de cordero nacional', alt: 'Mollejas de cordero con patatas fritas, brócoli y limón' },
-      { src: mollejasLado, nombre: 'Mollejas de cordero nacional', alt: 'Mollejas de cordero doradas con brócoli y limón, de cerca', pos: '70% 50%' },
     ],
   },
   {
