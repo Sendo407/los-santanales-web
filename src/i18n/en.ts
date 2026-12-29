@@ -266,13 +266,13 @@ export const en: Record<string, string> = {
   'Nuestros espacios': 'Our spaces',
   'Tres ambientes y una misma forma de entender la buena mesa: del aperitivo en la barra a la sobremesa en la terraza.':
     'Three settings and one idea of eating well: from an aperitif at the bar to a long after-lunch chat on the terrace.',
-  'Pensada para el aperitivo y el tapeo sin reloj. Cañas bien tiradas, jamón ibérico de bellota y raciones que salen al momento de la cocina. ¿Unas zamburiñas a la plancha? ¿Unas croquetas de Jabugo con una copa de Ribera? Un ambiente cercano, nada más entrar.':
-    'Made for aperitifs and tapas with no eye on the clock. Well-poured beer, acorn-fed Ibérico ham and plates straight from the kitchen. Grilled baby scallops? Jabugo ham croquettes with a glass of Ribera? A friendly spot, right as you walk in.',
+  'La primera bienvenida a Los Santanales. Un espacio para disfrutar de un buen aperitivo junto a la barra o en nuestras mesas altas, con una cuidada selección de ibéricos, mariscos y raciones. El lugar perfecto para empezar a disfrutar de la buena gastronomía.':
+    'Your first welcome to Los Santanales. A place to enjoy a good aperitif at the bar or at our high tables, with a careful selection of Ibérico cuts, seafood and sharing plates. The perfect spot to start enjoying good food.',
   'Ver la bodega': 'See the wines',
-  'Nuestro espacio más íntimo. El salón principal, en la planta de arriba, tiene mesas vestidas de blanco, ladrillo visto y techos de madera: un ambiente tranquilo para comer sin prisa o celebrar algo especial, en familia o con amigos. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.':
-    'Our most intimate space. The main dining room, upstairs, has tables dressed in white, exposed brick and wooden ceilings: a peaceful setting for an unhurried meal or a special celebration, with family or friends. Coming as a group? We have a menu made for sharing: starters, rib steak from the Sierra de Guadarrama, homemade desserts, drinks and coffee.',
-  'Un patio amplio y tranquilo al fondo del restaurante, lejos del ruido de la calle. Plantas, la chimenea y mesas preparadas para alargar la sobremesa. ¿Un café después del chuletón? ¿Una copa de champagne para cerrar la comida? Un rincón con encanto en pleno centro de Guadarrama.':
-    'A large, quiet patio at the back of the restaurant, away from the noise of the street. Plants, the fireplace and tables where you can linger after the meal. Coffee after your steak? A glass of champagne to finish? A charming corner right in the centre of Guadarrama.',
+  'En la planta superior, nuestro espacio más íntimo. Amplio y acogedor donde la calidez y la tranquilidad se unen para disfrutar de cada ocasión. Ideal para celebraciones, reuniones familiares y encuentros especiales alrededor de una buena mesa.':
+    'Upstairs, our most intimate space. Roomy and welcoming, where warmth and calm come together to make the most of every occasion. Ideal for celebrations, family gatherings and special get-togethers around a good table.',
+  'Nuestra terraza interior es un lugar para disfrutar de la buena mesa en cualquier época del año. Su amplitud permite compartir comidas y encuentros con tranquilidad, mientras las estufas acompañan los días de invierno y el sol invita a disfrutar de la terraza durante los meses más cálidos. Porque en Los Santanales, siempre hay un buen momento para sentarse a la mesa.':
+    'Our indoor terrace is a place to enjoy good food at any time of year. There is plenty of room to share meals and get-togethers in peace, with heaters for the winter days and sunshine to draw you out in the warmer months. Because at Los Santanales, it is always a good time to sit down at the table.',
   Galería: 'Gallery',
   '¿Venís en grupo?': 'Coming as a group?',
 

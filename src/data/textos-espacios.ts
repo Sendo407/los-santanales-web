@@ -1,7 +1,7 @@
 // Textos de los tres espacios: los mismos en el inicio y en la página Espacios.
 // Si se cambia uno, hay que cambiar también su traducción en src/i18n/en.ts.
 export const textosEspacios = {
-  barra: 'Pensada para el aperitivo y el tapeo sin reloj. Cañas bien tiradas, jamón ibérico de bellota y raciones que salen al momento de la cocina. ¿Unas zamburiñas a la plancha? ¿Unas croquetas de Jabugo con una copa de Ribera? Un ambiente cercano, nada más entrar.',
-  salon: 'Nuestro espacio más íntimo. El salón principal, en la planta de arriba, tiene mesas vestidas de blanco, ladrillo visto y techos de madera: un ambiente tranquilo para comer sin prisa o celebrar algo especial, en familia o con amigos. ¿Venís en grupo? Tenemos un menú pensado para compartir: entrantes, chuletón de la Sierra de Guadarrama, postres caseros, bebida y café.',
-  terraza: 'Un patio amplio y tranquilo al fondo del restaurante, lejos del ruido de la calle. Plantas, la chimenea y mesas preparadas para alargar la sobremesa. ¿Un café después del chuletón? ¿Una copa de champagne para cerrar la comida? Un rincón con encanto en pleno centro de Guadarrama.',
+  barra: 'La primera bienvenida a Los Santanales. Un espacio para disfrutar de un buen aperitivo junto a la barra o en nuestras mesas altas, con una cuidada selección de ibéricos, mariscos y raciones. El lugar perfecto para empezar a disfrutar de la buena gastronomía.',
+  salon: 'En la planta superior, nuestro espacio más íntimo. Amplio y acogedor donde la calidez y la tranquilidad se unen para disfrutar de cada ocasión. Ideal para celebraciones, reuniones familiares y encuentros especiales alrededor de una buena mesa.',
+  terraza: 'Nuestra terraza interior es un lugar para disfrutar de la buena mesa en cualquier época del año. Su amplitud permite compartir comidas y encuentros con tranquilidad, mientras las estufas acompañan los días de invierno y el sol invita a disfrutar de la terraza durante los meses más cálidos. Porque en Los Santanales, siempre hay un buen momento para sentarse a la mesa.',
 };
