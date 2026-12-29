@@ -238,10 +238,16 @@ export const en: Record<string, string> = {
   'Chuletillas de cordero lechal con patatas fritas': 'Suckling lamb cutlets with chips',
   'Pluma de cerdo ibérico con patatas fritas y pimientos verdes': 'Ibérico pork pluma steak with chips and green peppers',
   'Nuestra historia': 'Our story',
-  'Somos una familia y empezamos con una jamonería, vendiendo jamones y embutidos. Tuvo tanto éxito que tuvimos que trasladarnos, y con el traslado llegó la idea de montar un restaurante.':
-    'We are a family, and we started out with a ham shop, selling hams and cured meats. It did so well that we had to move, and with the move came the idea of opening a restaurant.',
-  'Así nació Los Santanales. Hoy tenemos el placer de seguir creciendo, con el mismo cariño por el buen producto y gracias a quienes se sientan a nuestra mesa.':
-    'That is how Los Santanales was born. Today we have the pleasure of continuing to grow, with the same love of good produce and thanks to everyone who sits at our table.',
+  'Los Santanales nace de una historia familiar, del esfuerzo y de la ilusión por compartir nuestra pasión por el buen producto.':
+    'Los Santanales grew out of a family story, hard work and the desire to share our passion for good produce.',
+  'Nuestros comienzos fueron en una pequeña jamonería, donde el jamón y los embutidos fueron el punto de partida de un proyecto que, gracias a la confianza de nuestros clientes, fue creciendo hasta dar paso a lo que hoy es nuestro restaurante.':
+    'We started out in a small ham shop, where ham and cured meats were the starting point for a project that, thanks to the trust of our customers, kept growing until it became the restaurant we are today.',
+  'Así comenzó una nueva etapa, con la misma esencia de siempre: el cariño por las cosas bien hechas, la apuesta por la calidad y el placer de reunir a las personas alrededor de una buena mesa.':
+    'So began a new chapter, true to the same spirit as ever: a love of things done well, a commitment to quality and the pleasure of bringing people together around a good table.',
+  'Hoy seguimos creciendo sin perder aquello que nos trajo hasta aquí, cuidando cada detalle y manteniendo vivo el espíritu familiar con el que comenzó todo.':
+    'Today we keep growing without losing sight of what brought us here, looking after every detail and keeping alive the family spirit with which it all began.',
+  'Porque hay historias que se construyen alrededor de una mesa, y nos encanta que formes parte de la nuestra.':
+    'Because some stories are built around a table, and we love that you are part of ours.',
   'Fachada de Los Santanales en Navidad, con el cartel iluminado, guirnaldas de luces y el árbol en la terraza': 'The façade of Los Santanales at Christmas, with the sign lit up, string lights and the tree on the terrace',
   'Langostinos fritos': 'Fried king prawns',
   'Pulpo a la gallega': 'Galician-style octopus',
