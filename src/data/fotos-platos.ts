@@ -40,9 +40,7 @@ import cazon from '../assets/photos/platos/cazon-frito.jpg';
 import jamonCerca from '../assets/photos/platos/jamon-cerca.jpg';
 import jamonEsquina from '../assets/photos/platos/jamon-esquina.jpg';
 import combinadoCerca from '../assets/photos/platos/combinado-cerca.jpg';
-import combinadoQueso from '../assets/photos/platos/combinado-queso.jpg';
 import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
-import judiones2 from '../assets/photos/platos/judiones-arriba.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
 import pan from '../assets/photos/platos/pan.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
@@ -51,6 +49,7 @@ import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
 // Las gambas del plato blanco (gambas-plancha) no van aquí: son la foto de Gastronomía, justo encima.
 // Callos y judiones, separados: se parecen mucho (usuario, 29 dic 2026).
+// Quitadas por el usuario (29 dic 2026): combinado-queso y judiones-arriba.
 type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string };
 export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[] = [
   {
@@ -85,7 +84,6 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: jamonEsquina, nombre: 'Jamón ibérico de bellota', alt: 'Plato de jamón ibérico de bellota sobre mesa de madera' },
       { src: combinado, nombre: 'Combinado de la casa', alt: 'Plato de jamón ibérico, lomo ibérico y queso curado' },
       { src: combinadoCerca, nombre: 'Combinado de la casa', alt: 'Jamón, lomo ibérico y queso, de cerca' },
-      { src: combinadoQueso, nombre: 'Combinado de la casa', alt: 'Cuñas de queso curado junto al jamón y el lomo' },
       { src: cecina, nombre: 'Cecina de León', alt: 'Plato de cecina de León con aceite de oliva' },
       { src: cabeza, nombre: 'Cabeza de jabalí', alt: 'Plato de cabeza de jabalí en lonchas finas' },
       { src: cabeza2, nombre: 'Cabeza de jabalí', alt: 'Lonchas de cabeza de jabalí en plato blanco' },
@@ -96,7 +94,6 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
     titulo: 'Platos de siempre',
     fotos: [
       { src: judiones, nombre: 'Judiones de La Granja', alt: 'Cazuela de barro con judiones de La Granja' },
-      { src: judiones2, nombre: 'Judiones de La Granja', alt: 'Cazuela de judiones de La Granja vista desde arriba', pos: '50% 50%' },
       { src: croquetas, nombre: 'Croquetas de paletilla de Jabugo', alt: 'Croquetas de paletilla de Jabugo en una fuente blanca', pos: '50% 70%' },
       { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha' },
       { src: callos, nombre: 'Callos a la madrileña', alt: 'Cazuela de barro con callos a la madrileña' },
