@@ -186,6 +186,7 @@ export const en: Record<string, string> = {
   'Pluma de cerdo ibérico': 'Ibérico pork pluma steak',
 
   Postres: 'Desserts',
+  'Postres (caseros)': 'Desserts (homemade)',
   'Tarta de queso La Viña': 'La Viña cheesecake',
   'Ponche segoviano': 'Segovian custard and marzipan cake',
   'Brownie con helado de vainilla': 'Brownie with vanilla ice cream',
@@ -315,6 +316,7 @@ export const en: Record<string, string> = {
   Fotografías: 'Photographs',
 
   // Textos alternativos de las fotos
+  'Gambas a la plancha con limón en Los Santanales, Guadarrama': 'Grilled prawns with lemon at Los Santanales, Guadarrama',
   'Fuente de gambas a la plancha con limón': 'Platter of grilled prawns with lemon',
   'Pulpo a la gallega con pimentón, de cerca': 'Galician-style octopus with paprika, close up',
   'Ración de pulpo a la gallega servida en tabla de madera': 'Serving of Galician-style octopus on a wooden board',

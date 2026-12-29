@@ -1,7 +1,6 @@
 // Carrusel de Gastronomía (inicio): los mejores platos, por categorías (24 dic 2026).
 // Los que están en la carta impresa llevan el mismo nombre. Primero el marisco: es lo que el restaurante quiere destacar.
 import type { ImageMetadata } from 'astro';
-import gambas from '../assets/photos/platos/gambas-plancha.jpg';
 import zamburinas from '../assets/photos/platos/zamburinas.jpg';
 import pulpo from '../assets/photos/carta/pulpo-gallega.jpg';
 import sepia from '../assets/photos/platos/sepia-plancha.jpg';
@@ -50,15 +49,16 @@ import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import mollejasLado from '../assets/photos/platos/mollejas-lado.jpg';
 import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
+// Las gambas del plato blanco (gambas-plancha) no van aquí: son la foto de Gastronomía, justo encima.
+// Callos y judiones, separados: se parecen mucho (usuario, 29 dic 2026).
 type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string };
 export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[] = [
   {
     id: 'marisco',
     titulo: 'Marisco y pescado',
     fotos: [
-      { src: gambas, nombre: 'Gambas a la plancha', alt: 'Gambas a la plancha con limón en plato blanco' },
-      { src: gambasBlancas, nombre: 'Gambas a la plancha', alt: 'Fuente de gambas a la plancha con limón', pos: '50% 60%' },
       { src: zamburinas, nombre: 'Zamburiñas a la plancha', alt: 'Zamburiñas a la plancha en su concha, con limón', pos: '50% 62%' },
+      { src: gambasBlancas, nombre: 'Gambas a la plancha', alt: 'Fuente de gambas a la plancha con limón', pos: '50% 60%' },
       { src: pulpo, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera' },
       { src: pulpoCerca, nombre: 'Pulpo a la gallega', alt: 'Pulpo a la gallega con pimentón, de cerca' },
       { src: pulpoEntero, nombre: 'Pulpo a la gallega', alt: 'Ración de pulpo a la gallega servida en tabla de madera' },
@@ -97,9 +97,9 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
     fotos: [
       { src: judiones, nombre: 'Judiones de La Granja', alt: 'Cazuela de barro con judiones de La Granja' },
       { src: judiones2, nombre: 'Judiones de La Granja', alt: 'Cazuela de judiones de La Granja vista desde arriba', pos: '50% 50%' },
-      { src: callos, nombre: 'Callos a la madrileña', alt: 'Cazuela de barro con callos a la madrileña' },
       { src: croquetas, nombre: 'Croquetas de paletilla de Jabugo', alt: 'Croquetas de paletilla de Jabugo en una fuente blanca', pos: '50% 70%' },
       { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha' },
+      { src: callos, nombre: 'Callos a la madrileña', alt: 'Cazuela de barro con callos a la madrileña' },
       { src: puerros, nombre: 'Puerros confitados', alt: 'Puerros confitados y dorados con su salsa' },
       { src: foie, nombre: 'Foie', alt: 'Foie a la plancha en plato azul', pos: '50% 70%' },
       { src: pan, nombre: 'Pan', alt: 'Pan rústico sobre una mesa con mantel granate' },

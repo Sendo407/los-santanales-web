@@ -82,7 +82,7 @@ const original = (nombre: string) => lang === 'en' && t(nombre) !== nombre;
     <div class="sections">
       {secciones.map((s) => (
         <section id={s.id} class="sec" aria-labelledby={`${s.id}-t`}>
-          <h2 id={`${s.id}-t`}>{t(s.titulo)}</h2>
+          <h2 id={`${s.id}-t`}>{t(s.rotulo ?? s.titulo)}</h2>
           <ul>
             {s.platos.map((p) => (
               <li>

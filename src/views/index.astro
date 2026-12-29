@@ -16,7 +16,8 @@ import { site } from '../data/site';
 import logo from '../assets/brand/logo-blanco.png';
 // Portada elegida por el usuario (24 dic 2026): pulpo a la gallega. Antes: gambas-hero.jpg.
 import heroImg from '../assets/photos/platos/pulpo-hero.jpg';
-import jamones from '../assets/photos/barra/jamones-botellas.jpg';
+// Foto de Gastronomía (29 dic 2026): gambas en lugar de los jamones, que ya salen en la barra. Plato blanco, elegida por el usuario; por eso no está en el carrusel de debajo.
+import gambas from '../assets/photos/platos/gambas-plancha.jpg';
 import mesa from '../assets/photos/mesa-salon.jpg';
 import escalera from '../assets/photos/salon-escalera.jpg';
 
@@ -103,7 +104,7 @@ const { t, ruta } = i18n(Astro.url);
       <p class="kitchen-dishes">{t('Ostras Gillardeau, gambas y zamburiñas a la plancha, pulpo a la gallega o romanitas de cigala. Y los platos de siempre: jamón de bellota, judiones de La Granja y chuletón.')}</p>
       <a class="link" href={ruta('carta/')}>{t('Ver la carta')} <Icon name="arrow" /></a>
     </div>
-    <Photo class="kitchen-photo" src={jamones} alt="Jamones ibéricos colgados junto al botellero de Los Santanales, Guadarrama" ratio="auto" sizes="(min-width: 900px) 55vw, 100vw" position="62% 45%" />
+    <Photo class="kitchen-photo" src={gambas} alt="Gambas a la plancha con limón en Los Santanales, Guadarrama" ratio="auto" sizes="(min-width: 900px) 55vw, 100vw" position="50% 55%" />
   </section>
 
   <section class="dishes" aria-label={t('Algunos de nuestros platos')} data-reel data-lb-group>

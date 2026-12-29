@@ -25,7 +25,8 @@ export const mostrarPrecios = false;
 
 /** `foto`: si el plato la tiene, en la carta se puede pulsar para verla. */
 export type Plato = { nombre: string; nota?: string; precio?: string; media?: string; foto?: { src: ImageMetadata; alt: string } };
-export type Seccion = { id: string; titulo: string; platos: Plato[] };
+/** `rotulo`: título que se ve en la carta si es distinto de `titulo` (el del índice y los datos estructurados). */
+export type Seccion = { id: string; titulo: string; rotulo?: string; platos: Plato[] };
 
 const demoCarta: Seccion[] = [
   {
@@ -113,6 +114,7 @@ const demoCarta: Seccion[] = [
   {
     id: 'postres',
     titulo: 'Postres',
+    rotulo: 'Postres (caseros)',
     platos: [
       { nombre: 'Tarta de queso La Viña', precio: '7,50', foto: { src: tartaQueso, alt: 'Porción de tarta de queso La Viña en plato blanco' } },
       { nombre: 'Ponche segoviano', precio: '7,50' },
