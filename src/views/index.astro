@@ -6,6 +6,8 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import Slider from '../components/Slider.astro';
+import Clip from '../components/Clip.astro';
+import ClipToggle from '../components/ClipToggle.astro';
 import { fotosBarra } from '../data/fotos-barra';
 import { fotosTerraza } from '../data/fotos-terraza';
 import { platosPorCategoria } from '../data/fotos-platos';
@@ -100,7 +102,7 @@ const { t, ruta } = i18n(Astro.url);
   <section class="kitchen wrap" aria-labelledby="kitchen-title">
     <div class="kitchen-text">
       <h2 id="kitchen-title">{t('Gastronomía')}</h2>
-      <p class="lead">{t('Marisco, pescado e ibéricos que buscamos por todo el país para traerlos a nuestra mesa.')}</p>
+      <p class="lead">{t('Marisco, pescado, carne e ibéricos que buscamos por todo el país para traerlos a nuestra mesa.')}</p>
       <p class="kitchen-dishes">{t('Ostras Gillardeau, gambas y zamburiñas a la plancha, pulpo a la gallega o romanitas de cigala. Y los platos de siempre: jamón de bellota, judiones de La Granja y chuletón.')}</p>
       <a class="link" href={ruta('carta/')}>{t('Ver la carta')} <Icon name="arrow" /></a>
     </div>
@@ -115,10 +117,12 @@ const { t, ruta } = i18n(Astro.url);
     </div>
     <div class="reel" data-track tabindex="0" role="group" aria-roledescription={t('carrusel')} aria-label={t('Fotos de platos')}>
       {platos.map((p, k) => (
-        <figure class="reel-item" data-cat={p.cat}>
+        <figure class="reel-item" data-cat={p.cat} data-clip-root>
           <button class="reel-img" type="button" data-lb-open={k} aria-label={`${t('Ver en grande:')} ${t(p.nombre)}`}>
-            <Image src={p.src} alt={t(p.alt)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 78vw" loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} data-full={platosFull[k].src} data-cap={t(p.nombre)} />
+            <Image src={p.src} alt={t(p.alt)} widths={[480, 720, 960]} sizes="(min-width: 900px) 460px, 78vw" loading="lazy" style={p.pos ? `object-position:${p.pos}` : undefined} data-video={p.video} data-full={platosFull[k].src} data-cap={t(p.nombre)} />
+            {p.video && <Clip src={p.video} pos={p.pos} />}
           </button>
+          {p.video && <ClipToggle />}
           <figcaption>{t(p.nombre)}</figcaption>
         </figure>
       ))}
@@ -542,11 +546,13 @@ const { t, ruta } = i18n(Astro.url);
     outline-offset: 6px;
   }
   .reel-item {
+    position: relative;
     flex: 0 0 min(78vw, 460px);
     margin: 0;
     scroll-snap-align: start;
   }
   .reel-img {
+    position: relative;
     display: block;
     width: 100%;
     padding: 0;

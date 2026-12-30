@@ -1,0 +1,62 @@
+---
+// Vídeo corto en bucle y sin sonido, encima de su foto fija (que se ve hasta que arranca).
+// No se descarga hasta que se ve en pantalla. El botón de pausa es ClipToggle, en el mismo [data-clip-root].
+interface Props { src: string; pos?: string }
+const { src, pos } = Astro.props;
+---
+<video class="clip" src={src} muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true" data-clip style={pos ? `object-position:${pos}` : undefined}></video>
+
+<script>
+  document.querySelectorAll<HTMLVideoElement>('video[data-clip]').forEach((video) => {
+    if (video.dataset.bound) return;
+    video.dataset.bound = '1';
+    video.muted = true;
+    const btn = video.closest('[data-clip-root]')?.querySelector<HTMLButtonElement>('[data-clip-toggle]');
+    // Con las animaciones reducidas no arranca solo: se queda la foto y el botón de reproducir.
+    let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    let covered = false;
+    const paint = () => {
+      if (!btn) return;
+      btn.dataset.playing = String(!video.paused);
+      btn.setAttribute('aria-label', (video.paused ? btn.dataset.play : btn.dataset.pause)!);
+    };
+    const sync = () => {
+      if (wanted && visible && !covered) video.play().catch(paint);
+      else video.pause();
+    };
+    video.addEventListener('playing', () => video.classList.add('is-on'));
+    video.addEventListener('play', paint);
+    video.addEventListener('pause', paint);
+    btn?.addEventListener('click', () => {
+      wanted = video.paused;
+      sync();
+    });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      sync();
+    }, { threshold: 0.4 }).observe(video);
+    // Mientras está abierta la ventana de fotos, el de la página se para.
+    document.addEventListener('lb:toggle', (e) => {
+      covered = (e as CustomEvent<boolean>).detail;
+      sync();
+    });
+    paint();
+  });
+</script>
+
+<style>
+  .clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .clip.is-on {
+    opacity: 1;
+  }
+</style>

@@ -40,14 +40,17 @@ import jamonEsquina from '../assets/photos/platos/jamon-esquina.jpg';
 import combinadoQueso from '../assets/photos/platos/combinado-queso.jpg';
 import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
+// Vídeo del foie (30 dic 2026): entero, sin sonido y comprimido; el .jpg es un fotograma suyo.
+import foieSalsa from '../assets/videos/foie-salsa.jpg';
+import foieSalsaVideo from '../assets/videos/foie-salsa.mp4';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
 // Las gambas del plato blanco (gambas-plancha) no van aquí: son la foto de Gastronomía, justo encima.
 // Callos y judiones, separados: se parecen mucho (usuario, 29 dic 2026).
 // Quitadas por el usuario (29 dic 2026): combinado-cerca, judiones-arriba, pulpo-a-la-gallega.webp, almejas-cerca, mollejas-lado y el jamón entero (sigue en La carta).
-// chipirones-plancha se llamaba sepia-plancha: el usuario cree que son chipirones (confirmar con el cliente).
-type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string };
+// chipirones-plancha se llamaba sepia-plancha: son chipirones (confirmado por el usuario, 30 dic 2026).
+type Foto = { src: ImageMetadata; nombre: string; alt: string; pos?: string; video?: string };
 export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[] = [
   {
     id: 'marisco',
@@ -92,6 +95,7 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: alcachofas, nombre: 'Flores de alcachofa', alt: 'Flores de alcachofa confitadas y doradas a la plancha' },
       { src: callos, nombre: 'Callos a la madrileña', alt: 'Cazuela de barro con callos a la madrileña' },
       { src: puerros, nombre: 'Puerros confitados', alt: 'Puerros confitados y dorados con su salsa' },
+      { src: foieSalsa, video: foieSalsaVideo, nombre: 'Foie', alt: 'Terminando un plato de foie con un hilo de salsa', pos: '50% 72%' },
       { src: foie, nombre: 'Foie', alt: 'Foie a la plancha en plato azul', pos: '50% 70%' },
     ],
   },

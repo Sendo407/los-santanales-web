@@ -13,11 +13,27 @@ import carrillera from '../assets/photos/carta/carrillera.jpg';
 import oreja from '../assets/photos/carta/oreja-crujiente.jpg';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import chuleton from '../assets/photos/carta/chuleton-vaca.jpg';
+// Platos del carrusel del inicio que también están en la carta (30 dic 2026): misma foto y mismo texto.
+import cecina from '../assets/photos/platos/cecina-leon.jpg';
+import cabeza from '../assets/photos/platos/cabeza-jabali.jpg';
+import salmon from '../assets/photos/platos/salmon-noruego.jpg';
+import gambas from '../assets/photos/platos/gambas-blancas.jpg';
+import zamburinas from '../assets/photos/platos/zamburinas.jpg';
+import croquetas from '../assets/photos/platos/croquetas-jabugo.jpg';
+import judiones from '../assets/photos/platos/judiones-la-granja.jpg';
+import callos from '../assets/photos/platos/callos-madrilena.jpg';
+import chipirones from '../assets/photos/platos/chipirones-plancha.jpg';
+import pescado from '../assets/photos/platos/pescado-temporada.jpg';
+import entrecot from '../assets/photos/platos/entrecot.jpg';
+import chuletillas from '../assets/photos/platos/chuletillas-cordero.jpg';
+import pluma from '../assets/photos/platos/pluma-iberica.jpg';
 import mejillones from '../assets/photos/platos/mejillones.jpg';
 import puerros from '../assets/photos/platos/puerros-confitados.jpg';
 import sapito from '../assets/photos/platos/sapito-bilbaina.jpg';
 import tartaQueso from '../assets/photos/postres/tarta-de-queso.jpg';
 import arrozLeche from '../assets/photos/postres/arroz-con-leche.jpg';
+// Sabor supuesto por el usuario (30 dic 2026): si no es dulce de leche, se cambia de plato.
+import helado from '../assets/photos/postres/helado.jpg';
 import trufitas from '../assets/photos/postres/trufitas-chocolate.jpg';
 
 /** Si es false, la web no muestra precios (siguen en los datos). */
@@ -42,9 +58,9 @@ const demoCarta: Seccion[] = [
       { nombre: 'Combinado de la casa', nota: 'Jamón, lomo y queso', precio: '24,00', foto: { src: combinado, alt: 'Plato de jamón ibérico, lomo ibérico y queso curado' } },
       { nombre: 'Jamón ibérico de bellota', media: '13,50', precio: '25,00', foto: { src: jamon, alt: 'Plato de jamón ibérico de bellota cortado a cuchillo' } },
       { nombre: 'Lomo ibérico de bellota', media: '12,00', precio: '22,00' },
-      { nombre: 'Cecina de León', media: '10,00', precio: '19,00' },
-      { nombre: 'Cabeza de jabalí', media: '8,50', precio: '16,00' },
-      { nombre: 'Salmón noruego superior', precio: '19,00' },
+      { nombre: 'Cecina de León', media: '10,00', precio: '19,00', foto: { src: cecina, alt: 'Plato de cecina de León con aceite de oliva' } },
+      { nombre: 'Cabeza de jabalí', media: '8,50', precio: '16,00', foto: { src: cabeza, alt: 'Plato de cabeza de jabalí en lonchas finas' } },
+      { nombre: 'Salmón noruego superior', precio: '19,00', foto: { src: salmon, alt: 'Lonchas de salmón noruego con aceite de oliva' } },
       { nombre: 'Anchoas de Santoña', media: '10,50', precio: '17,50', foto: { src: anchoas, alt: 'Anchoas de Santoña sobre tomate con aceitunas y aceite de oliva' } },
       { nombre: 'Mejillones de ría gallega', nota: 'En conserva, 6/8 piezas', precio: '17,00', foto: { src: mejillones, alt: 'Mejillones de ría gallega en conserva con patatas fritas de bolsa' } },
       { nombre: 'Degustación de quesos', precio: '18,00' },
@@ -68,15 +84,15 @@ const demoCarta: Seccion[] = [
     titulo: 'Entrantes calientes',
     platos: [
       { nombre: 'Flores de alcachofa confitadas', media: '9,00', precio: '18,00', foto: { src: alcachofas, alt: 'Flores de alcachofa confitadas y doradas a la plancha' } },
-      { nombre: 'Gambas a la plancha', nota: '¼ kg', precio: '28,00' },
-      { nombre: 'Gambas a la plancha', nota: '½ kg', precio: '55,00' },
-      { nombre: 'Zamburiñas a la plancha', precio: '21,00' },
+      { nombre: 'Gambas a la plancha', nota: '¼ kg', precio: '28,00', foto: { src: gambas, alt: 'Fuente de gambas a la plancha con limón' } },
+      { nombre: 'Gambas a la plancha', nota: '½ kg', precio: '55,00', foto: { src: gambas, alt: 'Fuente de gambas a la plancha con limón' } },
+      { nombre: 'Zamburiñas a la plancha', precio: '21,00', foto: { src: zamburinas, alt: 'Zamburiñas a la plancha en su concha, con limón' } },
       { nombre: 'Pulpo a la gallega con cachelos', media: '14,00', precio: '26,00', foto: { src: pulpo, alt: 'Pulpo a la gallega con cachelos y pimentón sobre tabla de madera' } },
       { nombre: 'Calamares de potera a la andaluza', precio: '21,00' },
       { nombre: 'Sepia a la plancha con alioli', precio: '19,50', foto: { src: sepia, alt: 'Sepia a la plancha con alioli y limón' } },
-      { nombre: 'Croquetas de paletilla de Jabugo', precio: '12,00' },
-      { nombre: 'Judiones de La Granja', precio: '19,00' },
-      { nombre: 'Callos a la madrileña', precio: '19,00' },
+      { nombre: 'Croquetas de paletilla de Jabugo', precio: '12,00', foto: { src: croquetas, alt: 'Croquetas de paletilla de Jabugo en una fuente blanca' } },
+      { nombre: 'Judiones de La Granja', precio: '19,00', foto: { src: judiones, alt: 'Cazuela de barro con judiones de La Granja' } },
+      { nombre: 'Callos a la madrileña', precio: '19,00', foto: { src: callos, alt: 'Cazuela de barro con callos a la madrileña' } },
       { nombre: 'Albóndigas a la jardinera', precio: '19,00' },
       { nombre: 'Puerros confitados', precio: '16,00', foto: { src: puerros, alt: 'Puerros confitados y dorados con su salsa' } },
       { nombre: 'Romanitas de cigala en tempura', precio: '22,00' },
@@ -94,21 +110,21 @@ const demoCarta: Seccion[] = [
       { nombre: 'Sapito o pixín a la bilbaína', precio: '31,00', foto: { src: sapito, alt: 'Sapito a la bilbaína con ajos dorados, patatas y pimientos' } },
       { nombre: 'Pargo a la bilbaína', precio: '23,00' },
       { nombre: 'Taquitos de merluza a la romana', precio: '22,00' },
-      { nombre: 'Chipirones de potera', precio: '22,00' },
+      { nombre: 'Chipirones de potera', precio: '22,00', foto: { src: chipirones, alt: 'Chipirones a la plancha con alioli y ensalada' } },
       { nombre: 'Delicias de bacalao', precio: '19,50' },
-      { nombre: 'Pescado fresco de temporada', nota: 'Precio según mercado' },
+      { nombre: 'Pescado fresco de temporada', nota: 'Precio según mercado', foto: { src: pescado, alt: 'Pescado blanco a la plancha con patatas y pimientos' } },
     ],
   },
   {
     id: 'carnes',
     titulo: 'Carnes',
     platos: [
-      { nombre: 'Entrecot de lomo alto', nota: 'Rib eye', precio: '25,00' },
+      { nombre: 'Entrecot de lomo alto', nota: 'Rib eye', precio: '25,00', foto: { src: entrecot, alt: 'Entrecot de lomo alto cortado, con patatas fritas' } },
       { nombre: 'Chuletón de vaca', nota: '750 g', precio: '54,00', foto: { src: chuleton, alt: 'Chuletón de vaca cortado con patatas fritas sobre tabla de madera' } },
       { nombre: 'Solomillo premium', precio: '25,00' },
-      { nombre: 'Chuletillas de cordero lechal', precio: '25,00' },
+      { nombre: 'Chuletillas de cordero lechal', precio: '25,00', foto: { src: chuletillas, alt: 'Chuletillas de cordero lechal con patatas fritas' } },
       { nombre: 'Mollejas de cordero nacional', precio: '21,50', foto: { src: mollejas, alt: 'Mollejas de cordero con patatas fritas, brócoli y limón' } },
-      { nombre: 'Pluma de cerdo ibérico', precio: '22,00' },
+      { nombre: 'Pluma de cerdo ibérico', precio: '22,00', foto: { src: pluma, alt: 'Pluma de cerdo ibérico con patatas fritas y pimientos verdes' } },
     ],
   },
   {
@@ -134,7 +150,7 @@ const demoCarta: Seccion[] = [
       { nombre: 'After Eight', precio: '7,00' },
       { nombre: 'Ferrero Rocher', precio: '7,00' },
       { nombre: 'Vainilla', precio: '7,00' },
-      { nombre: 'Dulce de leche', precio: '7,00' },
+      { nombre: 'Dulce de leche', precio: '7,00', foto: { src: helado, alt: 'Copa con dos bolas de helado y un barquillo' } },
       { nombre: 'Tramontana', precio: '7,00' },
       { nombre: 'Chocolate', precio: '7,00' },
       { nombre: 'Leche merengada', precio: '7,00' },

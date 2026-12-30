@@ -79,7 +79,7 @@ export const en: Record<string, string> = {
   'Al fondo del restaurante, un amplio patio tranquilo para largas comidas y cenas.': 'At the back of the restaurant, a large, quiet patio for long lunches and dinners.',
   'Ver la terraza': 'See the terrace',
   Gastronomía: 'Our food',
-  'Marisco, pescado e ibéricos que buscamos por todo el país para traerlos a nuestra mesa.': 'Seafood, fish and Ibérico ham, sourced all over Spain and brought to our table.',
+  'Marisco, pescado, carne e ibéricos que buscamos por todo el país para traerlos a nuestra mesa.': 'Seafood, fish, meat and Ibérico ham, sourced all over Spain and brought to our table.',
   'Ostras Gillardeau, gambas y zamburiñas a la plancha, pulpo a la gallega o romanitas de cigala. Y los platos de siempre: jamón de bellota, judiones de La Granja y chuletón.':
     'Gillardeau oysters, grilled prawns and baby scallops, Galician-style octopus or langoustine tempura. And the classics: acorn-fed ham, La Granja butter beans and rib steak.',
   'Ver la carta': 'See the menu',
@@ -89,6 +89,8 @@ export const en: Record<string, string> = {
   'Ver en grande:': 'Enlarge:',
   'Fotos anteriores': 'Previous photos',
   'Fotos siguientes': 'Next photos',
+  'Reproducir el vídeo': 'Play video',
+  'Pausar el vídeo': 'Pause video',
   'La carta': 'The menu',
   'De las ostras y el marisco a la plancha al chuletón de vaca, con una bodega de Ribera del Duero, Rioja y champagne.':
     'From oysters and grilled seafood to rib steak, with a cellar of Ribera del Duero, Rioja and champagne.',
@@ -293,8 +295,8 @@ export const en: Record<string, string> = {
   'Nosotros y cómo llegar · Los Santanales, Guadarrama': 'About us and getting here · Los Santanales, Guadarrama',
   'Restaurante de marisco e ibéricos en el centro de Guadarrama, en la C/ Recaredo Collar. Aparcamiento gratis en la plaza de toros, a 3 minutos andando.':
     'Seafood and Ibérico ham restaurant in the centre of Guadarrama, on Calle Recaredo Collar. Free parking by the bullring, a 3-minute walk away.',
-  'Restaurante de marisco e ibéricos en el centro de Guadarrama, en la Sierra de Madrid. Calidad, servicio y un ambiente cuidado al detalle para que siempre quieras volver.':
-    'A seafood and Ibérico ham restaurant in the centre of Guadarrama, in the mountains near Madrid. Quality, service and a setting cared for down to the last detail, so you will always want to come back.',
+  'Restaurante de marisco, carne e ibéricos en el centro de Guadarrama, en la Sierra de Madrid. Calidad, servicio y un ambiente cuidado al detalle para que siempre quieras volver.':
+    'A seafood, meat and Ibérico ham restaurant in the centre of Guadarrama, in the mountains near Madrid. Quality, service and a setting cared for down to the last detail, so you will always want to come back.',
   'La casa': 'The restaurant',
   'El mejor ambiente': 'A great atmosphere',
   'Hemos cuidado hasta el último detalle para que disfrutes de cada segundo en la casa.': 'We have looked after every last detail so you enjoy every second with us.',
@@ -340,6 +342,7 @@ export const en: Record<string, string> = {
   'Cuñas de queso curado junto al jamón y el lomo': 'Wedges of cured cheese beside ham and pork loin',
   'Lonchas de cabeza de jabalí en plato blanco': 'Slices of wild boar head cheese on a white plate',
   'Cazuela de judiones de La Granja vista desde arriba': 'Casserole of La Granja butter beans from above',
+  'Terminando un plato de foie con un hilo de salsa': 'Finishing a plate of foie with a drizzle of sauce',
   'Foie a la plancha en plato azul': 'Grilled foie on a blue plate',
   'Pan rústico sobre una mesa con mantel granate': 'Rustic bread on a table with burgundy linen',
   'Mollejas de cordero doradas con brócoli y limón, de cerca': 'Golden lamb sweetbreads with broccoli and lemon, close up',
@@ -389,6 +392,7 @@ export const en: Record<string, string> = {
   'Mesa puesta con copas y una orquídea en el salón comedor': 'Table set with glasses and an orchid in the dining room',
   'Mesas del salón comedor junto a un espejo de marco dorado': 'Dining room tables beside a gilt-framed mirror',
   'Barra de Los Santanales iluminada, con taburetes y botellero, en el centro de Guadarrama': 'The bar at Los Santanales lit up, with stools and bottle shelves, in the centre of Guadarrama',
+  'Llenando copas de cerveza en los grifos de la barra': 'Filling beer glasses at the bar taps',
   'Tirando una caña de cerveza en el grifo de la barra': 'Pouring a draught beer at the bar',
   'Grifos de cerveza de latón en la barra de Los Santanales': 'Brass beer taps on the bar at Los Santanales',
   'Grifos de cerveza y copas preparadas en la barra': 'Beer taps and glasses ready on the bar',

@@ -10,6 +10,7 @@ const { t } = i18n(Astro.url);
 <dialog class="lightbox" aria-label={t('Foto ampliada')} data-lightbox>
   <figure class="lb-figure">
     <img class="lb-img" alt="" decoding="async" data-lb-img />
+    <video class="lb-img lb-video" controls muted loop playsinline preload="none" hidden data-lb-video></video>
     <figcaption class="lb-cap">
       <span data-lb-cap></span>
       <span class="lb-count" data-lb-count></span>
@@ -23,11 +24,12 @@ const { t } = i18n(Astro.url);
 </dialog>
 
 <script>
-  type Item = { src: string; alt: string; cap: string };
+  type Item = { src: string; alt: string; cap: string; video?: string; ratio: string };
   const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
   if (dialog && !dialog.dataset.bound) {
     dialog.dataset.bound = '1';
     const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const video = dialog.querySelector<HTMLVideoElement>('[data-lb-video]')!;
     const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
     const count = dialog.querySelector<HTMLElement>('[data-lb-count]')!;
     let items: Item[] = [];
@@ -43,9 +45,22 @@ const { t } = i18n(Astro.url);
       const it = items[i];
       img.classList.remove('is-ready');
       img.onload = () => img.classList.add('is-ready');
-      img.src = it.src;
-      img.alt = it.alt;
-      if (img.complete) img.classList.add('is-ready');
+      img.hidden = !!it.video;
+      video.hidden = !it.video;
+      video.pause();
+      if (it.video) {
+        video.style.aspectRatio = it.ratio;
+        video.poster = it.src;
+        video.setAttribute('aria-label', it.alt);
+        if (video.getAttribute('src') !== it.video) video.src = it.video;
+        video.classList.add('is-ready');
+        // Con las animaciones reducidas espera a que se pulse reproducir.
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
+      } else {
+        img.src = it.src;
+        img.alt = it.alt;
+        if (img.complete) img.classList.add('is-ready');
+      }
       cap.textContent = it.cap;
       count.textContent = items.length > 1 ? `${i + 1} / ${items.length}` : '';
       dialog.classList.toggle('is-single', items.length < 2);
@@ -60,10 +75,11 @@ const { t } = i18n(Astro.url);
       group = opener.closest<HTMLElement>('[data-lb-group]');
       if (!group) return;
       const els = [...group.querySelectorAll<HTMLElement>('[data-full]')];
-      items = els.map((el) => ({ src: el.dataset.full!, alt: el.getAttribute('alt') ?? '', cap: el.dataset.cap ?? el.getAttribute('alt') ?? '' }));
+      items = els.map((el) => ({ src: el.dataset.full!, alt: el.getAttribute('alt') ?? '', cap: el.dataset.cap ?? el.getAttribute('alt') ?? '', video: el.dataset.video, ratio: `${el.getAttribute('width')} / ${el.getAttribute('height')}` }));
       const at = opener.dataset.lbOpen === 'current' ? Number(group.dataset.index ?? 0) : Number(opener.dataset.lbOpen);
-      show(at);
       dialog.showModal();
+      show(at);
+      document.dispatchEvent(new CustomEvent('lb:toggle', { detail: true }));
     });
 
     dialog.querySelectorAll<HTMLButtonElement>('[data-lb-go]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.lbGo))));
@@ -78,12 +94,16 @@ const { t } = i18n(Astro.url);
     });
     // Al cerrar, el carrusel de la página se queda en la última foto vista.
     dialog.addEventListener('close', () => {
+      video.pause();
+      document.dispatchEvent(new CustomEvent('lb:toggle', { detail: false }));
       group?.dispatchEvent(new CustomEvent('lb:goto', { detail: i }));
     });
     // Deslizar con el dedo cambia de foto; hacia abajo, cierra.
     let x0: number | null = null;
     let y0: number | null = null;
     dialog.addEventListener('touchstart', (e) => {
+      // Sobre los controles del vídeo el dedo mueve la barra de tiempo, no cambia de foto.
+      if (e.target === video && e.touches[0].clientY > video.getBoundingClientRect().bottom - 64) return;
       x0 = e.touches[0]?.clientX ?? null;
       y0 = e.touches[0]?.clientY ?? null;
     }, { passive: true });
@@ -173,6 +193,12 @@ const { t } = i18n(Astro.url);
     transition: opacity 260ms var(--ease-out), transform 360ms var(--ease-out);
     user-select: none;
     -webkit-user-drag: none;
+  }
+  .lb-video {
+    height: 100svh;
+  }
+  .lb-img[hidden] {
+    display: none;
   }
   .lb-img.is-ready {
     opacity: 1;

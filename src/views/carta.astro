@@ -48,9 +48,10 @@ const menuSchema = {
     },
   ],
 };
-const conFoto = secciones.flatMap((s) => s.platos.filter((p) => p.foto).map((p, i) => ({ ...p, id: `foto-${s.id}-${i}` })));
+const conFoto = secciones.flatMap((s) => s.platos.filter((p) => p.foto).map((p, i) => ({ ...p, plato: p, id: `foto-${s.id}-${i}` })));
 const base = import.meta.env.BASE_URL;
-const fotoId = (nombre: string) => conFoto.find((p) => p.nombre === nombre)?.id;
+// Por plato y no por nombre: las gambas están dos veces (¼ y ½ kg).
+const fotoId = (plato: Plato) => conFoto.find((p) => p.plato === plato)?.id;
 const pdf = (es: string, en: string) => `${base}pdf/los-santanales-${lang === 'en' ? en : es}.pdf`;
 // En inglés, debajo de cada plato va su nombre en español: es el que se usa al pedir.
 const original = (nombre: string) => lang === 'en' && t(nombre) !== nombre;
@@ -87,7 +88,7 @@ const original = (nombre: string) => lang === 'en' && t(nombre) !== nombre;
             {s.platos.map((p) => (
               <li>
                 {p.foto ? (
-                  <button type="button" class="name dish" data-foto={fotoId(p.nombre)} aria-haspopup="dialog">
+                  <button type="button" class="name dish" data-foto={fotoId(p)} aria-haspopup="dialog">
                     {t(p.nombre)}<Icon name="camera" class="dish-ico" /><span class="visually-hidden">{t('. Ver foto')}</span>
                   </button>
                 ) : (
