@@ -40,9 +40,11 @@ import jamonEsquina from '../assets/photos/platos/jamon-esquina.jpg';
 import combinadoQueso from '../assets/photos/platos/combinado-queso.jpg';
 import cabeza2 from '../assets/photos/platos/cabeza-jabali-2.jpg';
 import foie from '../assets/photos/platos/foie.jpg';
-// Vídeo del foie (30 dic 2026): entero, sin sonido y comprimido; el .jpg es un fotograma suyo.
+// Vídeos del foie y de las almejas (31 dic 2026): enteros, sin sonido, a 1080×1920; el .jpg es un fotograma suyo.
 import foieSalsa from '../assets/videos/foie-salsa.jpg';
 import foieSalsaVideo from '../assets/videos/foie-salsa.mp4';
+import almejasSarten from '../assets/videos/almejas-sarten.jpg';
+import almejasSartenVideo from '../assets/videos/almejas-sarten.mp4';
 import mollejas from '../assets/photos/carta/mollejas-cordero.jpg';
 import tartaSantiago from '../assets/photos/postres/tarta-de-santiago.jpg';
 
@@ -69,6 +71,7 @@ export const platosPorCategoria: { id: string; titulo: string; fotos: Foto[] }[]
       { src: mejillones, nombre: 'Mejillones de ría gallega', alt: 'Mejillones de ría gallega en conserva con patatas fritas de bolsa' },
       { src: pescado, nombre: 'Pescado fresco de temporada', alt: 'Pescado blanco a la plancha con patatas y pimientos' },
       { src: almejas, nombre: 'Almejas', alt: 'Almejas con limón en plato azul' },
+      { src: almejasSarten, video: almejasSartenVideo, nombre: 'Almejas', alt: 'Almejas abriéndose en la sartén, al fuego', pos: '50% 72%' },
       { src: langostinos, nombre: 'Langostinos fritos', alt: 'Langostinos fritos con salsa en plato azul' },
       { src: cazon, nombre: 'Cazón frito', alt: 'Cazón frito con patatas fritas y salsa' },
     ],

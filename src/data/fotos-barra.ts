@@ -11,7 +11,7 @@ import vitrina from '../assets/photos/barra/vitrina-producto.jpg';
 import cortando from '../assets/photos/barra/cortando-jamon.jpg';
 import cortando2 from '../assets/photos/barra/cortando-jamon-2.jpg';
 import jamones from '../assets/photos/barra/jamones-botellas.jpg';
-// Vídeo de las cañas (30 dic 2026): entero, sin sonido y con la calidad original (sin recomprimir); va el último; el .jpg es un fotograma suyo.
+// Vídeo de las cañas (31 dic 2026, del original en 4K): entero, sin sonido, a 1080×1920; va el último; el .jpg es un fotograma suyo.
 import canasGrifo from '../assets/videos/canas-grifo.jpg';
 import canasGrifoVideo from '../assets/videos/canas-grifo.mp4';
 

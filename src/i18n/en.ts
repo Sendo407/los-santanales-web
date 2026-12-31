@@ -333,6 +333,7 @@ export const en: Record<string, string> = {
   'Fuente de anchoas de Santoña con tomate, aceitunas y aceite de oliva': 'Platter of Santoña anchovies with tomato, olives and olive oil',
   'Pescado blanco a la plancha con patatas y pimientos': 'Grilled white fish with potatoes and peppers',
   'Almejas con limón en plato azul': 'Clams with lemon on a blue plate',
+  'Almejas abriéndose en la sartén, al fuego': 'Clams opening in the pan over the flame',
   'Almejas abiertas con limón, de cerca': 'Open clams with lemon, close up',
   'Langostinos fritos con salsa en plato azul': 'Fried king prawns with sauce on a blue plate',
   'Cazón frito con patatas fritas y salsa': 'Fried dogfish with chips and sauce',
