@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-plugin/
 .astro/
 .DS_Store
 .impeccable/review/
