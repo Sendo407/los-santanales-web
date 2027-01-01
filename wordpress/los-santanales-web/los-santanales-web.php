@@ -16,8 +16,11 @@ const LSW_ESTADOS = ['apagado', 'prueba', 'publicado'];
 const LSW_COOKIE = 'ls_prueba';
 
 register_activation_hook(__FILE__, 'lsw_activar');
+// Camino normal, para las visitas que no salen por el rápido (final del archivo).
 // Después de wp_loaded:20 para no dejar sin arrancar las tareas programadas (copias de UpdraftPlus).
 add_action('wp_loaded', 'lsw_atender', 99);
+add_filter('pre_update_option_active_plugins', 'lsw_primero');
+add_action('admin_init', 'lsw_asegurar_orden');
 add_action('admin_menu', 'lsw_menu');
 add_action('admin_post_lsw_guardar', 'lsw_guardar');
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'lsw_enlace_ajustes');
@@ -27,6 +30,34 @@ function lsw_activar()
     // add_option no pisa un valor existente: reactivar conserva el estado y el enlace.
     add_option('lsw_estado', 'apagado');
     add_option('lsw_clave', wp_generate_password(24, false));
+}
+
+/** Pone este plugin el primero de la lista: así responde sin esperar a que carguen los demás. */
+function lsw_primero($plugins)
+{
+    $yo = plugin_basename(__FILE__);
+    if (!is_array($plugins) || !in_array($yo, $plugins, true)) {
+        return $plugins;
+    }
+    return array_merge([$yo], array_values(array_diff($plugins, [$yo])));
+}
+
+/** Al actualizar con un zip no se vuelve a activar, así que el orden se revisa al entrar en el panel. */
+function lsw_asegurar_orden()
+{
+    $plugins = get_option('active_plugins', []);
+    if (is_array($plugins) && lsw_primero($plugins) !== array_values($plugins)) {
+        update_option('active_plugins', $plugins);
+    }
+}
+
+/** ¿Hay tareas programadas por lanzar? Entonces WordPress tiene que cargar entero. */
+function lsw_tareas_pendientes()
+{
+    if (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON) {
+        return false;
+    }
+    return !function_exists('wp_get_ready_cron_jobs') || wp_get_ready_cron_jobs() !== [];
 }
 
 function lsw_estado()
@@ -278,4 +309,9 @@ function lsw_pantalla()
         </form>
     </div>
     <?php
+}
+
+// Camino rápido: responder ya, antes de que carguen el resto de plugins y el tema.
+if (!lsw_tareas_pendientes()) {
+    lsw_atender();
 }
