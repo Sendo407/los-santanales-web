@@ -5,8 +5,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
 import Lightbox from '../components/Lightbox.astro';
+import Cookies from '../components/Cookies.astro';
 import DataToggle from '../components/dev/DataToggle.astro';
-import { site } from '../data/site';
+import { site, medir } from '../data/site';
 import ogDefault from '../assets/photos/barra-restaurante-guadarrama.jpg';
 import { getImage } from 'astro:assets';
 
@@ -88,6 +89,8 @@ const ld = [restaurant, ...schema];
       </>
     )}
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    {/* Verificación de Google Search Console: no quitar, o se pierde el acceso a los datos. */}
+    <meta name="google-site-verification" content="ivJ8Zv46Ho4JcRQnq_NnRNBpcnVIf3XQRXbyiwQlz6k" />
     <meta name="theme-color" content="#0b0b0b" />
     <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" />
     <link rel="sitemap" href={base + 'sitemap-index.xml'} />
@@ -121,6 +124,7 @@ const ld = [restaurant, ...schema];
   </head>
   <body>
     <a class="skip" href="#contenido">{t('Saltar al contenido')}</a>
+    {medir && <Cookies />}
     <Header overlay={overlayHeader} />
     <main id="contenido">
       <slot />

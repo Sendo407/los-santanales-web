@@ -1,0 +1,158 @@
+---
+import { i18n } from '../i18n';
+import { site } from '../data/site';
+const { t, ruta } = i18n(Astro.url);
+---
+<!-- Aviso de cookies. Analytics no se carga hasta que alguien acepta. Se vuelve a abrir desde el pie (data-cookies-abrir). -->
+<section class="cookies" aria-label={t('Cookies')} tabindex="-1" data-cookies={site.gaId} hidden>
+  <p>{t('Usamos cookies de Google Analytics para saber cuánta gente visita la web.')} <a href={ruta('aviso-legal/#cookies')}>{t('Más información')}</a></p>
+  <div class="acciones">
+    <button type="button" class="btn" data-cookies-elegir="no">{t('Rechazar')}</button>
+    <button type="button" class="btn" data-cookies-elegir="si">{t('Aceptar')}</button>
+  </div>
+</section>
+
+<script>
+  const CLAVE = 'ls-cookies';
+  const UN_ANO = 365 * 24 * 60 * 60;
+  const aviso = document.querySelector<HTMLElement>('[data-cookies]')!;
+  const id = aviso.dataset.cookies!;
+  const w = window as unknown as Record<string, unknown> & { dataLayer?: unknown[] };
+  let activo = false;
+  let cargado = false;
+
+  // gtag necesita el objeto `arguments` tal cual: con una lista normal, Google no lo entiende.
+  function gtag(..._: unknown[]) {
+    (w.dataLayer ??= []).push(arguments);
+  }
+
+  function leer(): string | null {
+    try {
+      const { valor, fecha } = JSON.parse(localStorage.getItem(CLAVE) ?? '{}');
+      return Date.now() - fecha < UN_ANO * 1000 ? valor : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function guardar(valor: string) {
+    try {
+      localStorage.setItem(CLAVE, JSON.stringify({ valor, fecha: Date.now() }));
+    } catch {
+      // Sin almacenamiento (navegación privada): se volverá a preguntar.
+    }
+  }
+
+  function activar() {
+    w[`ga-disable-${id}`] = false;
+    if (activo) return;
+    activo = true;
+    if (cargado) return;
+    cargado = true;
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: UN_ANO });
+    // Solo se mide la web de verdad, no las pruebas en el ordenador.
+    if (location.hostname !== 'lossantanales.com') return;
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.append(s);
+  }
+
+  function desactivar() {
+    w[`ga-disable-${id}`] = true;
+    activo = false;
+    document.cookie.split('; ').forEach((c) => {
+      const nombre = c.split('=')[0];
+      if (!/^_ga(_|$)/.test(nombre)) return;
+      for (const dominio of ['', `; domain=.${location.hostname}`]) document.cookie = `${nombre}=; max-age=0; path=/${dominio}`;
+    });
+  }
+
+  const eleccion = leer();
+  if (eleccion === 'si') activar();
+  else if (eleccion !== 'no') aviso.hidden = false;
+
+  let volver: HTMLElement | null = null;
+  document.addEventListener('click', (e) => {
+    const el = e.target instanceof Element ? e.target : null;
+
+    const abrir = el?.closest<HTMLElement>('[data-cookies-abrir]');
+    if (abrir) {
+      volver = abrir;
+      aviso.hidden = false;
+      aviso.focus({ preventScroll: true });
+      return;
+    }
+
+    const boton = el?.closest<HTMLElement>('[data-cookies-elegir]');
+    if (boton) {
+      const valor = boton.dataset.cookiesElegir!;
+      guardar(valor);
+      if (valor === 'si') activar();
+      else desactivar();
+      aviso.hidden = true;
+      volver?.focus({ preventScroll: true });
+      volver = null;
+      return;
+    }
+
+    // Lo que importa al restaurante: llamadas, cómo llegar y cartas descargadas.
+    const enlace = el?.closest<HTMLAnchorElement>('a[href]');
+    if (!activo || !enlace) return;
+    const lugar = enlace.closest('[data-callbar]') ? 'boton_movil' : enlace.closest('header') ? 'cabecera' : enlace.closest('footer') ? 'pie' : 'pagina';
+    if (enlace.protocol === 'tel:') gtag('event', 'clic_telefono', { lugar });
+    else if (/^https:\/\/www\.google\.[a-z.]+\/maps/.test(enlace.href)) gtag('event', 'clic_como_llegar', { lugar });
+    else if (enlace.pathname.endsWith('.pdf')) gtag('event', 'descarga_carta', { archivo: enlace.pathname.split('/').pop() });
+  });
+</script>
+
+<style>
+  .cookies {
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left, 0px));
+    /* En el móvil queda por encima del botón de reservar, sin taparlo. */
+    bottom: calc(16px + var(--callbar, 0px) + env(safe-area-inset-bottom, 0px));
+    z-index: 39;
+    width: min(400px, calc(100vw - 32px));
+    padding: 18px 20px 20px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.8);
+    color: var(--fg-2);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    animation: cookies-in 400ms var(--ease-out);
+  }
+  .cookies[hidden],
+  :global(.capture) .cookies {
+    display: none;
+  }
+  .cookies:focus {
+    outline: none;
+  }
+  .acciones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .acciones .btn {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+  }
+  @keyframes cookies-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cookies {
+      animation: none;
+    }
+  }
+</style>

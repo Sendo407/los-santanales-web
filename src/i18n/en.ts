@@ -321,6 +321,28 @@ export const en: Record<string, string> = {
   Cookies: 'Cookies',
   'Esta web no usa cookies propias ni de analítica. El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.':
     'This website uses no first-party or analytics cookies. The map uses OpenStreetMap, which sets no cookies; when you view it, your browser downloads the map images from its servers. The “Open in Google Maps” button takes you to Google, which applies its own privacy policy.',
+  'Esta web no tiene formularios. Si nos llamas para reservar, usamos tu nombre y teléfono solo para gestionar la reserva. Si aceptas las cookies de analítica, se recogen además datos de tu visita, como se explica abajo.':
+    'This website has no forms. If you call us to book, we use your name and phone number only to manage your booking. If you accept analytics cookies, data about your visit is also collected, as explained below.',
+  'Solo si las aceptas, esta web usa Google Analytics para contar las visitas y saber qué páginas se ven y cuántas personas pulsan el teléfono, «Cómo llegar» o la carta en PDF. Instala las cookies «_ga» y «_ga_» seguida de un código, que duran hasta un año y distinguen un navegador de otro. No las usamos para publicidad.':
+    'Only if you accept them, this website uses Google Analytics to count visits and to learn which pages are viewed and how many people tap the phone number, the directions link or the PDF menu. It sets the cookies “_ga” and “_ga_” followed by a code, which last up to one year and tell one browser from another. We do not use them for advertising.',
+  'El servicio lo presta Google Ireland Limited, que puede tratar los datos también en Estados Unidos.':
+    'The service is provided by Google Ireland Limited, which may also process the data in the United States.',
+  'Guardamos tu elección en tu navegador durante un año. Puedes cambiarla cuando quieras:':
+    'We store your choice in your browser for one year. You can change it at any time:',
+  'El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.':
+    'The map uses OpenStreetMap, which sets no cookies; when you view it, your browser downloads the map images from its servers. The “Open in Google Maps” button takes you to Google, which applies its own privacy policy.',
+  'Política de privacidad de Google':
+    'Google privacy policy',
+  'Configurar cookies':
+    'Cookie settings',
+  'Usamos cookies de Google Analytics para saber cuánta gente visita la web.':
+    'We use Google Analytics cookies to see how many people visit this website.',
+  'Más información':
+    'More information',
+  'Rechazar':
+    'Reject',
+  'Aceptar':
+    'Accept',
   Fotografías: 'Photographs',
 
   // Textos alternativos de las fotos

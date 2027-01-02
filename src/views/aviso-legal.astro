@@ -2,7 +2,7 @@
 import { i18n } from '../i18n';
 import Base from '../layouts/Base.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { site } from '../data/site';
+import { site, medir } from '../data/site';
 // PENDIENTE: datos fiscales del titular (razón social, CIF, registro) a facilitar por el cliente.
 const { t } = i18n(Astro.url);
 ---
@@ -15,11 +15,20 @@ const { t } = i18n(Astro.url);
     </section>
     <section>
       <h2>{t('Datos personales')}</h2>
-      <p>{t('Esta web no tiene formularios ni recoge datos personales. Si nos llamas para reservar, usamos tu nombre y teléfono solo para gestionar la reserva.')}</p>
+      <p>{medir ? t('Esta web no tiene formularios. Si nos llamas para reservar, usamos tu nombre y teléfono solo para gestionar la reserva. Si aceptas las cookies de analítica, se recogen además datos de tu visita, como se explica abajo.') : t('Esta web no tiene formularios ni recoge datos personales. Si nos llamas para reservar, usamos tu nombre y teléfono solo para gestionar la reserva.')}</p>
     </section>
-    <section>
+    <section id="cookies">
       <h2>{t('Cookies')}</h2>
-      <p>{t('Esta web no usa cookies propias ni de analítica. El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.')}</p>
+      {medir ? (
+        <>
+          <p>{t('Solo si las aceptas, esta web usa Google Analytics para contar las visitas y saber qué páginas se ven y cuántas personas pulsan el teléfono, «Cómo llegar» o la carta en PDF. Instala las cookies «_ga» y «_ga_» seguida de un código, que duran hasta un año y distinguen un navegador de otro. No las usamos para publicidad.')}</p>
+          <p>{t('El servicio lo presta Google Ireland Limited, que puede tratar los datos también en Estados Unidos.')} <a href="https://policies.google.com/privacy" rel="noopener">{t('Política de privacidad de Google')}</a></p>
+          <p>{t('Guardamos tu elección en tu navegador durante un año. Puedes cambiarla cuando quieras:')} <button type="button" data-cookies-abrir>{t('Configurar cookies')}</button></p>
+          <p>{t('El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.')}</p>
+        </>
+      ) : (
+        <p>{t('Esta web no usa cookies propias ni de analítica. El mapa usa OpenStreetMap, que no instala cookies; al verlo, tu navegador descarga las imágenes del mapa de sus servidores. El botón «Abrir en Google Maps» te lleva a Google, que aplica su propia política de privacidad.')}</p>
+      )}
     </section>
     <section>
       <h2>{t('Fotografías')}</h2>
@@ -45,5 +54,18 @@ const { t } = i18n(Astro.url);
   .legal p {
     color: var(--fg-2);
     max-width: 65ch;
+  }
+  .legal p + p {
+    margin-top: 14px;
+  }
+  .legal button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    text-underline-offset: 0.24em;
   }
 </style>

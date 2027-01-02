@@ -41,11 +41,16 @@ const demoSite = {
   openDates: [] as string[],
   // Días de vacaciones o cierre puntual:
   closedDates: [] as string[],
+  // ID de medición de Google Analytics (G-XXXXXXXXXX). Vacío: sin Analytics ni aviso de cookies.
+  gaId: '' as string,
 };
 
 /** Solo en desarrollo con PUBLIC_DATA=worst se sustituyen los datos (break-ui). */
 const worst = import.meta.env.DEV && import.meta.env.PUBLIC_DATA === 'worst';
 export const site = worst ? { ...demoSite, ...worstSite } : demoSite;
+
+/** Analytics y su aviso de cookies: solo en la web definitiva, no en la demo de GitHub Pages. */
+export const medir = site.gaId !== '' && new URL(import.meta.env.SITE).hostname === 'lossantanales.com';
 
 export type NavItem = { href: string; label: string };
 
